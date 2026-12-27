@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" role="img" aria-labelledby="literal-t literal-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="literal-t">O mesmo pedido, antes e depois: uma leitura em vez de três</title>
+<desc id="literal-d">Um pedido vago com três dúvidas ao lado de um literal, com o pedido, a data e o motivo.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="452" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">O mesmo pedido, antes e depois: uma leitura em vez de três</text>
+<g transform="translate(0 54)">
+<rect x="12" y="0" width="356" height="322" rx="16" fill="#f87171" fill-opacity="0.05" stroke="#f87171" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<rect x="392" y="0" width="356" height="322" rx="16" fill="#6ee7b7" fill-opacity="0.05" stroke="#6ee7b7" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<text x="28" y="24" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="start">Antes</text>
+<text x="408" y="24" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">Depois</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="32" y="44" width="316" height="74" rx="12" fill="#14181b"/>
+<rect x="32" y="44" width="316" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="38" y="54" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="52" y="76" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">“Seria ótimo ter as tabelas em</text>
+<text x="52" y="95" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">breve.”</text>
+<path transform="translate(317 54) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="32" y="134" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="134" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="144" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="161.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">É um pedido ou um desejo?</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="32" y="192" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="192" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="202" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="219.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Quando é “em breve”?</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="32" y="250" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="250" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="260" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="277.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Quais tabelas?</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="412" y="44" width="316" height="74" rx="12" fill="#14181b"/>
+<rect x="412" y="44" width="316" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="418" y="54" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="432" y="76" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">“Lena, libere a leitura até</text>
+<text x="432" y="95" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">quarta-feira, 22 de outubro.”</text>
+<path transform="translate(697 54) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="412" y="134" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="134" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="144" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="153" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">O quê:</text>
+<text x="432" y="172" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">duas tabelas, contas e contatos</text>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="412" y="192" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="192" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="202" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="211" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Por quê:</text>
+<text x="432" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o painel não tem nomes para mostrar</text>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="412" y="250" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="250" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="260" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="269" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Onde:</text>
+<text x="432" y="288" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">tíquete OPS-41</text>
+</g>
+<line x1="20" y1="398" x2="740" y2="398" stroke="#2a3036"/>
+<text x="20" y="418" font-size="13" fill="#b9c3ca">Comparação. À esquerda: o que uma indireta deixa em aberto. À direita: quem, o quê e até quando, na primeira</text>
+<text x="20" y="436" font-size="13" fill="#b9c3ca">frase.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" role="img" aria-labelledby="saving-t saving-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="saving-t">A new fact closes the old one and deletes nothing</title>
+<desc id="saving-d">You tell the assistant about a decision; it writes the fact with its source; the server checks it, closes the old fact and answers.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="522" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">A new fact closes the old one and deletes nothing</text>
+<g transform="translate(0 54)">
+<line x1="95" y1="46" x2="95" y2="406" stroke="#f472b6" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="285" y1="46" x2="285" y2="406" stroke="#a1a1aa" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="475" y1="46" x2="475" y2="406" stroke="#c084fc" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="665" y1="46" x2="665" y2="406" stroke="#6ee7b7" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<path d="M95 98L285 98" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(285 98) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.00s" repeatCount="indefinite" path="M95 98L285 98"/></circle>
+<path d="M285 144L475 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(475 144) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.40s" repeatCount="indefinite" path="M285 144L475 144"/></circle>
+<path d="M475 236L665 236" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(665 236) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.80s" repeatCount="indefinite" path="M475 236L665 236"/></circle>
+<path d="M475 282L665 282" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(665 282) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-1.20s" repeatCount="indefinite" path="M475 282L665 282"/></circle>
+<path d="M475 328L285 328" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(285 328) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-1.60s" repeatCount="indefinite" path="M475 328L285 328"/></circle>
+<path d="M285 374L95 374" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(95 374) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-2.00s" repeatCount="indefinite" path="M285 374L95 374"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="16" y="10" width="4" height="26" rx="2" fill="#f472b6"/>
+</g>
+<text x="30" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">You</text>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="206" y="10" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="220" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Assistant</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="396" y="10" width="4" height="26" rx="2" fill="#c084fc"/>
+</g>
+<text x="410" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">SOPA server</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="586" y="10" width="4" height="26" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="600" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Graph files</text>
+<rect class="breathe" x="387.455" y="170" width="175.09" height="28" rx="8" fill="#14181b" stroke="#bef264"/>
+<text x="475" y="188.5" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="middle">source given? no secret?</text>
+<rect x="100.735" y="73" width="178.53" height="20" rx="6" fill="#0b0d0e"/>
+<text x="190" y="87.5" font-size="13" fill="#f2f4f3" text-anchor="middle">“It opens on 8 December”</text>
+<rect x="312.9" y="119" width="134.2" height="20" rx="6" fill="#0b0d0e"/>
+<text x="380" y="133.5" font-size="13" fill="#f2f4f3" text-anchor="middle">fact + source + date</text>
+<rect x="522.335" y="211" width="95.33" height="20" rx="6" fill="#0b0d0e"/>
+<text x="570" y="225.5" font-size="13" fill="#f2f4f3" text-anchor="middle">adds one line</text>
+<rect x="501.08" y="257" width="137.84" height="20" rx="6" fill="#0b0d0e"/>
+<text x="570" y="271.5" font-size="13" fill="#f2f4f3" text-anchor="middle">closes 24 November</text>
+<rect x="297.885" y="303" width="164.23" height="20" rx="6" fill="#0b0d0e"/>
+<text x="380" y="317.5" font-size="13" fill="#f2f4f3" text-anchor="middle">saved, replaced FT-006</text>
+<rect x="141.425" y="349" width="97.15" height="20" rx="6" fill="#0b0d0e"/>
+<text x="190" y="363.5" font-size="13" fill="#f2f4f3" text-anchor="middle">what changed</text>
+</g>
+<line x1="20" y1="486" x2="740" y2="486" stroke="#2a3036"/>
+<text x="20" y="506" font-size="13" fill="#b9c3ca">Sequence. Top to bottom. Dashed arrows are answers; the green note is work inside the server.</text>
+</svg>

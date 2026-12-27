@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" width="760" role="img" aria-labelledby="anatomy-t anatomy-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="anatomy-t">One fact answers four questions</title>
+<desc id="anatomy-d">The fact about the opening date, linked to its source, its date, the text it replaced and the check it passed.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="434" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">One fact answers four questions</text>
+<g transform="translate(0 54)">
+<path d="M135 82L135 150.8L235 150.8" fill="none" stroke="#fb923c" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(235 150.8) rotate(0)" fill="#fb923c"/>
+<circle class="dot" r="4.2" fill="#fb923c" aria-hidden="true"><animateMotion dur="2.41s" begin="-0.00s" repeatCount="indefinite" path="M135 82L135 150.8L235 150.8"/></circle>
+<path d="M625 82L625 150.8L525 150.8" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(525 150.8) rotate(180)" fill="#38bdf8"/>
+<circle class="dot" r="4.2" fill="#38bdf8" aria-hidden="true"><animateMotion dur="2.41s" begin="-0.40s" repeatCount="indefinite" path="M625 82L625 150.8L525 150.8"/></circle>
+<path d="M135 246L135 181.6L235 181.6" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(235 181.6) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="2.35s" begin="-0.80s" repeatCount="indefinite" path="M135 246L135 181.6L235 181.6"/></circle>
+<path d="M625 246L625 181.6L525 181.6" fill="none" stroke="#bef264" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(525 181.6) rotate(180)" fill="#bef264"/>
+<circle class="dot" r="4.2" fill="#bef264" aria-hidden="true"><animateMotion dur="2.35s" begin="-1.20s" repeatCount="indefinite" path="M625 246L625 181.6L525 181.6"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="235" y="120" width="290" height="88" rx="12" fill="#14181b"/>
+<rect x="235" y="120" width="290" height="88" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="241" y="130" width="4" height="68" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="255" y="150.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">The pilot opens on 8</text>
+<text x="255" y="169.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">December 2025</text>
+<text x="255" y="188.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">FT-045 · pilot.open-date</text>
+<path transform="translate(494 130) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="20" y="10" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="20" y="10" width="230" height="72" rx="12" fill="#fb923c" fill-opacity="0.13" stroke="#fb923c" stroke-width="1.4"/>
+<rect x="26" y="20" width="4" height="52" rx="2" fill="#fb923c"/>
+</g>
+<text x="40" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Where from?</text>
+<text x="40" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">decision DEC-005</text>
+<path transform="translate(219 20) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="510" y="10" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="510" y="10" width="230" height="72" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="516" y="20" width="4" height="52" rx="2" fill="#38bdf8"/>
+</g>
+<text x="530" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Since when?</text>
+<text x="530" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">14 October 2025, 10:50 UTC</text>
+<path transform="translate(709 20) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="20" y="246" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="20" y="246" width="230" height="72" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="26" y="256" width="4" height="52" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="40" y="278" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">What did it replace?</text>
+<text x="40" y="297" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">24 November, still readable</text>
+<path transform="translate(219 256) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="510" y="246" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="510" y="246" width="230" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="516" y="256" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="530" y="278" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Does it hold together?</text>
+<text x="530" y="297" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">one current fact per topic</text>
+<path transform="translate(709 256) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="398" x2="740" y2="398" stroke="#2a3036"/>
+<text x="20" y="418" font-size="13" fill="#b9c3ca">Concept map. The fact is in the middle. Each box is something the memory keeps with it.</text>
+</svg>

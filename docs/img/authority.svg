@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" role="img" aria-labelledby="authority-t authority-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="authority-t">When two texts disagree, the rule outranks the note</title>
+<desc id="authority-d">Weights from the charter, 1.30, down to raw sources, 0.85.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="320" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">When two texts disagree, the rule outranks the note</text>
+<g transform="translate(0 54)">
+<text x="24" y="24" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">the charter</text>
+<rect class="breathe" x="254" y="8" width="392" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="654" y="24" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1.30</text>
+<text x="24" y="58" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">decision records (ADRs)</text>
+<rect class="breathe" x="254" y="42" width="376.923" height="22" rx="5" fill="#bef264" fill-opacity="0.85"/>
+<text x="638.923" y="58" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1.25</text>
+<text x="24" y="92" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">repository documents</text>
+<rect class="breathe" x="254" y="76" width="331.692" height="22" rx="5" fill="#38bdf8" fill-opacity="0.85"/>
+<text x="593.692" y="92" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1.10</text>
+<text x="24" y="126" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">decisions of the project</text>
+<rect class="breathe" x="254" y="110" width="331.692" height="22" rx="5" fill="#c084fc" fill-opacity="0.85"/>
+<text x="593.692" y="126" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1.10</text>
+<text x="24" y="160" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">analysis</text>
+<rect class="breathe" x="254" y="144" width="301.538" height="22" rx="5" fill="#facc15" fill-opacity="0.85"/>
+<text x="563.538" y="160" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1.00</text>
+<text x="24" y="194" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">raw sources</text>
+<rect class="breathe" x="254" y="178" width="256.308" height="22" rx="5" fill="#a1a1aa" fill-opacity="0.85"/>
+<text x="518.308" y="194" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">0.85</text>
+</g>
+<line x1="20" y1="284" x2="740" y2="284" stroke="#2a3036"/>
+<text x="20" y="304" font-size="13" fill="#b9c3ca">Bar chart. Longer bar, more weight in the ranking. The weights are the ones in the code.</text>
+</svg>

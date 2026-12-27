@@ -1,0 +1,37 @@
+{
+ "tools": 39,
+ "visuals": 45,
+ "skills": 12,
+ "tests": [
+  24,
+  24
+ ],
+ "test_seconds": 0.1,
+ "facts": 55,
+ "facts_current": 50,
+ "relations": 55,
+ "layers": {
+  "source": 15,
+  "input": 3,
+  "research": 2,
+  "rules": 21,
+  "work": 5,
+  "inference": 2,
+  "personal": 2
+ },
+ "errors": 0,
+ "questions": [
+  22,
+  22
+ ],
+ "search_ms": 0.46,
+ "searches": 110,
+ "weights": [
+  1.3,
+  1.25,
+  1.1,
+  1.1,
+  1.0,
+  0.85
+ ]
+}

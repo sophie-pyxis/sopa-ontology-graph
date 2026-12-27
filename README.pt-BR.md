@@ -1,0 +1,146 @@
+[English](README.md) | **Português**
+
+![À noite, à beira de um porto, papéis caem numa panela acesa de sopa de letrinhas, e o vapor vira uma constelação de fatos ligados](docs/img/pt/hero.svg)
+
+# SOPA: uma memória que sabe desde quando
+
+Uma memória local e open source para assistentes de IA. Ela sabe dizer de onde veio um fato, desde quando ele vale e o que ele substituiu.
+
+> **Projeto open source** de Sophie Pyxis. A empresa da demonstração, Quillhaven Logistics, a plataforma TIDE e todas as pessoas são fictícias.
+
+**[Abrir a página interativa](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)**, em português e em inglês: todas as figuras, e uma parte em que você escolhe um dia e vê o que a memória sabia naquela data.
+
+## Em um minuto
+
+Você pergunta a um assistente quando um projeto abre. Ele responde na hora: 24 de novembro. A data mudou há duas semanas, e a resposta veio de uma anotação antiga.
+
+A anotação antiga não é o problema. No dia dela, estava certa. O problema é uma memória que guarda frases e perde as datas.
+
+O SOPA guarda as duas coisas. Um fato novo encerra o antigo e não apaga nada. Assim, a pergunta de hoje recebe a resposta de hoje, e "o que a gente achava em 20 de setembro?" recebe a resposta daquele dia.
+
+![Cinco assuntos, cada um com uma resposta antiga e uma nova; na pergunta sobre 20 de setembro, as cinco respostas são outras](docs/img/pt/history.svg)
+
+O nome diz como: **S**hape-validated **O**ntology with **P**rovenance and **A**s-of facts.
+
+| Letra | Em palavras simples |
+|---|---|
+| **S**hape-validated | A memória é conferida por regras, como "um fato atual por assunto". |
+| **O**ntology | Pessoas, fontes e decisões têm tipo, e as relações entre elas têm nome. |
+| **P**rovenance | Cada fato diz a sua fonte. Sem fonte, ele é recusado. |
+| **A**s-of facts | Cada fato tem data, e um fato substituído continua legível. |
+
+![Um fato ligado à fonte, à data, ao texto que ele substituiu e à checagem pela qual passou](docs/img/pt/anatomy.svg)
+
+## Instalar
+
+Você precisa do [uv](https://docs.astral.sh/uv/getting-started/installation/). Ele baixa o Python e as bibliotecas sozinho. Os geradores de páginas e um hook também usam `python3`, 3.11 ou mais novo.
+
+```bash
+npx plugins add sophie-pyxis/sopa-ontology-graph
+```
+
+Esse comando atende o Claude Code, o Codex e o VS Code. Um cliente por vez:
+
+| Cliente | Comando | Testado no macOS, a partir deste endereço |
+|---|---|---|
+| Claude Code | `claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph` | sim: instalou e conectou |
+| Codex | `codex plugin marketplace add sophie-pyxis/sopa-ontology-graph && codex plugin add sopa-ontology-graph@sopa` | sim: instalou e apareceu na lista; nenhum chat foi rodado |
+| Gemini CLI | `gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph` | sim: instalou e conectou |
+| VS Code | `npx plugins add sophie-pyxis/sopa-ontology-graph -t vscode` | não testado: ficou registrado, mas o VS Code não foi aberto |
+| Qualquer outro cliente MCP | a configuração abaixo | com um cliente automático que chama todas as ferramentas |
+
+<details>
+<summary>Configuração para qualquer outro cliente MCP</summary>
+
+Clone o repositório e coloque o seu caminho:
+
+```json
+{
+  "mcpServers": {
+    "sopa": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--script", "/caminho/para/sopa-ontology-graph/server/kb.py", "serve"]
+    }
+  }
+}
+```
+
+Isso dá acesso às ferramentas. As skills são pastas comuns em `skills/`: copie para onde o seu cliente procura skills.
+
+</details>
+
+O primeiro uso copia a demonstração para `~/.sopa/workspace` e baixa em segundo plano um modelo de embeddings de cerca de 220 MB. As respostas funcionam antes do fim. `SOPA_NO_EMBED=1` dispensa o modelo.
+
+## Cinco minutos com a demonstração
+
+A demonstração funciona como se hoje fosse 17 de outubro de 2025. Pergunte ao seu assistente, nesta ordem:
+
+1. **"Quem constrói o Customs Gateway, e quem construía em 20 de setembro?"** Mei Tanaka agora, Owen Baptiste naquele dia.
+2. **"Quando o piloto abre? E antes, qual era a data?"** 8 de dezembro de 2025. Era 24 de novembro, até a decisão DEC-005.
+3. **"Por que as leituras de temperatura deixaram de ser um fluxo e viraram arquivos?"** A resposta cita a ADR-0004 e a nota de custo F011.
+4. **"O que pode mudar a data de abertura?"** Uma inferência, marcada como inferência, com os fatos em que se apoia e confiança de 0,7.
+5. **"Desenhe o mapa da iniciativa."** Uma figura interativa.
+6. **"Confira a memória."** Nenhum erro, e todas as perguntas dela respondidas.
+
+Para começar a sua própria memória, rode isto duas vezes: na primeira, ele cria um arquivo para os seus nomes; na segunda, monta um espaço vazio.
+
+```bash
+uv run --script server/kb.py init --empty
+```
+
+## Como funciona
+
+![Seus arquivos e a carta de regras alimentam o grafo e o índice no servidor SOPA; só as respostas saem do seu computador](docs/img/pt/parts.svg)
+
+![Um fato novo é conferido, entra como uma linha e encerra o antigo](docs/img/pt/saving.svg)
+
+![Pesos na ordenação, da carta de regras até as fontes brutas](docs/img/pt/authority.svg)
+
+## Escrito também para quem lê ao pé da letra
+
+Muito texto de trabalho esconde o sentido em indiretas. Algumas pessoas decifram sem esforço. Muitas não: quem lê ao pé da letra, quem trabalha em outra língua, quem está cansado.
+
+Por isso, o SOPA diz o pedido primeiro, dá nome ao que é ambíguo, usa datas completas, dá um próximo passo e marca palpite como palpite. As [nove regras](docs/neuroinclusive-design.md) estão escritas, em inglês.
+
+![Um pedido vago com três dúvidas ao lado de um literal, com o pedido, a data e o motivo](docs/img/pt/literal.svg)
+
+## Resultados
+
+Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava [docs/results.json](docs/results.json). `--check` compara esta tabela com aquele arquivo.
+
+| Medida | Valor |
+|---|---|
+| Ferramentas que respondem via MCP | 39 |
+| Tipos de figura que ele desenha | 45 |
+| Skills | 12 |
+| Fatos na demonstração, atuais e substituídos | 50 + 5 |
+| Perguntas que a demonstração precisa responder, e responde | 22 / 22 |
+| Erros na checagem da demonstração | 0 |
+| Autoteste, checagens aprovadas | 24 / 24 |
+
+Uma busca ordenada no grafo levou 0,46 ms, mediana de 110 buscas, em um computador Apple. A demonstração é pequena: leia isso como "rápido o bastante para perguntar sempre", e não como um benchmark.
+
+## Limites
+
+- Testado só no macOS. Windows e Linux não foram testados.
+- As respostas vão para o seu assistente e, portanto, para a empresa que roda o modelo. Não guarde na memória o que ela não pode ver.
+- A checagem de senhas pega as formas comuns, não todas, e os arquivos não são criptografados.
+- A memória é tão boa quanto as fontes. Ela guarda uma anotação errada com a mesma fidelidade de uma certa.
+
+## Para saber mais
+
+Estes documentos estão em inglês.
+
+| Documento | Responde |
+|---|---|
+| [Ontologia](docs/ontology.md) | Que tipos, relações, camadas e checagens existem? |
+| [Formato dos dados](docs/data-schema.md) | O que há em cada arquivo? |
+| [Ferramentas](docs/tools.md) | O que o servidor faz? |
+| [Skills](docs/skills.md) | O que fazem as 12 skills? |
+| [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
+| [Privacidade](docs/privacy.md) | O que sai do meu computador? |
+| [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |
+
+## Licença e créditos
+
+[MIT](LICENSE). Escrito por Sophie Pyxis. Ícones e marcas: [NOTICE](NOTICE). Os ícones da AWS não vêm junto; `python3 scripts/fetch_aws_icons.py` busca na AWS, se você quiser.

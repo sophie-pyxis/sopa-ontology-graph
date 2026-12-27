@@ -1,0 +1,702 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOPA: uma memória que sabe desde quando</title><meta name="description" content="Assistentes de IA respondem rápido. O SOPA é uma memória local e open source que os deixa dizer de onde veio um fato, desde quando vale e o que ele substituiu."><link rel="canonical" href="https://sophie-pyxis.github.io/sopa-ontology-graph/pt/"><link rel="alternate" hreflang="en" href="https://sophie-pyxis.github.io/sopa-ontology-graph/"><link rel="alternate" hreflang="pt-BR" href="https://sophie-pyxis.github.io/sopa-ontology-graph/pt/">
+<meta property="og:title" content="SOPA: uma memória que sabe desde quando"><meta property="og:description" content="Assistentes de IA respondem rápido. O SOPA é uma memória local e open source que os deixa dizer de onde veio um fato, desde quando vale e o que ele substituiu."><meta property="og:type" content="website"><meta property="og:url" content="https://sophie-pyxis.github.io/sopa-ontology-graph/pt/">
+<style>/* Colours, once, with the same names as tools/figures.py. */
+:root { --bg: #0b0d0e; --panel: #14181b; --line: #2a3036; --ink: #f2f4f3; --soft: #b9c3ca; --mint: #6ee7b7; --sky: #8fd3ff; }
+/* Padding stays inside the width, so nothing grows by surprise. */
+* { box-sizing: border-box; }
+/* Smooth jumps from the menu, with room for the sticky bar. */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; background: var(--bg); }
+/* Light text on dark needs a generous size and line height. */
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.65 Inter, "Segoe UI", Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+/* One readable column for all parts of the page. */
+header, main, footer { width: min(100% - 2rem, 60rem); margin-inline: auto; }
+/* Links are told apart by colour and by the underline. */
+a { color: var(--sky); }
+/* A visible focus ring for keyboard users. */
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: .4rem; }
+/* The skip link is off the screen until it takes the focus. */
+.skip { position: absolute; left: -99rem; }
+/* When focused it comes back over everything else. */
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--panel); padding: .6rem 1rem; }
+/* The bar at the top shows how much of the page was read. */
+.progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--mint); z-index: 8; }
+/* The menu stays in sight and scrolls sideways on a phone. */
+nav { position: sticky; top: 0; z-index: 7; display: flex; gap: 1.1rem; align-items: center; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: .7rem 1rem; background: rgb(11 13 14 / .94); border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* Menu links are quiet until they are current. */
+nav a { color: var(--soft); text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
+/* The current section has a line as well as a colour. */
+nav a[aria-current] { color: var(--ink); border-color: var(--mint); }
+/* Buttons and fields share one look. */
+button, input, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #5a6b78; border-radius: .6rem; padding: .45rem .9rem; }
+/* The pointer says that it can be pressed. */
+button { cursor: pointer; }
+/* Language and motion move to the end of the menu. */
+#language { margin-left: auto; color: var(--ink); border: 1px solid #5a6b78; border-radius: .6rem; padding: .35rem .8rem; }
+/* The motion switch is as quiet as the link beside it. */
+#motion { font-size: .95rem; }
+/* A colour for sliders and check boxes that fits the theme. */
+input { accent-color: var(--mint); }
+/* A slider needs the whole width to be precise. */
+input[type="range"] { width: 100%; padding: 0; }
+/* The title scales with the screen. */
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.1; margin: 2.5rem 0 1rem; text-wrap: balance; }
+/* Section titles carry a mint rule. */
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 4rem 0 1.2rem; padding-left: .9rem; border-left: 4px solid var(--mint); }
+/* The lead is larger, because many readers stop there. */
+header p { font-size: 1.2rem; color: var(--soft); max-width: 44rem; }
+/* Drawings never grow past the column. */
+header svg, img { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: 1.1rem; }
+/* Figures share one frame. */
+figure { margin: 0 0 2.5rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; }
+/* Captions are softer than the figure. */
+figcaption, caption { color: var(--soft); padding: .8rem .2rem 0; text-align: left; }
+/* Wide content scrolls inside its own box, never the page. */
+.scroll { overflow-x: auto; }
+/* Under this width the text in a figure would be too small to read. */
+.scroll > svg { display: block; width: 100%; min-width: 40rem; height: auto; margin-inline: auto; }
+/* Lists that are not sentences lose their bullets. */
+.cards, .list { list-style: none; padding: 0; margin: 0; }
+/* Cards fill the row and wrap when there is no room. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+/* Each card has the same frame as a figure. */
+.cards li, .list li, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem; }
+/* The number is the first thing to see. */
+.cards strong { display: block; font-size: 1.9rem; line-height: 1.2; color: var(--mint); }
+/* The meaning goes on its own line. */
+.cards span { display: block; }
+/* The source is small but still readable. */
+small { color: var(--soft); font-size: .875rem; }
+/* Air between the items of a list. */
+.list li { margin-bottom: .7rem; }
+/* Tables use the full column. */
+table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-variant-numeric: tabular-nums; }
+/* A thin line between rows guides the eye. */
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+/* A number must never break in the middle; a wide table scrolls instead. */
+th, td { overflow-wrap: normal; }
+/* Header cells are softer than the data. */
+th { color: var(--soft); font-weight: 600; }
+/* One closed block per file. */
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; margin-bottom: .8rem; }
+/* The whole row of the file name can be pressed. */
+summary { cursor: pointer; padding: .9rem 1.1rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+/* Code scrolls inside its block; the left space holds the line numbers. */
+.code { margin: 0; padding: .5rem 1rem 1rem 3.6rem; overflow: auto; max-height: 32rem; color: var(--soft); }
+/* Code keeps its spaces and does not wrap. */
+.code code { white-space: pre; font: .92rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+/* The selected line is lit, for the mouse and for the keyboard. */
+.code li:hover, .code li:focus { background: #22303a; outline: none; }
+/* The explanation stays in sight while the code scrolls. */
+.why { position: sticky; top: 4rem; z-index: 5; margin: 0 0 1rem; padding: .9rem 1.1rem; min-height: 5.2rem; background: #12241d; border: 1px solid var(--mint); border-radius: 1rem; }
+/* The simulator puts controls and result side by side when there is room. */
+.panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; }
+/* A label sits over its field, so both fit on a phone. */
+.panel label { display: block; margin-bottom: 1rem; }
+/* The value of a slider is easy to find. */
+output { font-weight: 700; color: var(--mint); font-variant-numeric: tabular-nums; }
+/* The footer is quiet. */
+footer { margin-block: 5rem 3rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 1.5rem; }
+/* Readers who ask for less motion get no smooth scrolling either. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.soft { color: var(--soft); }
+td code { overflow-wrap: anywhere; font-size: .92em; }
+</style></head><body>
+<a class="skip" href="#summary">Ir para o conteúdo</a><div class="progress" aria-hidden="true"></div>
+<nav aria-label="Seções"><a href="#summary">Resumo</a><a href="#design">Como funciona</a><a href="#simulator">Teste: o que ela sabia naquele dia?</a><a href="#reading">Escrito também para quem lê ao pé da letra</a><a href="#install">Instalar</a><a href="#results">Resultados</a><a href="#decisions">Decisões</a><a href="#limits">Limites</a><a id="language" href="../index.html" hreflang="en-GB" lang="en-GB">English</a><button type="button" id="motion" data-stop="Parar movimento" data-start="Iniciar movimento" aria-pressed="false">Parar movimento</button></nav>
+<header><h1>SOPA: uma memória que sabe desde quando</h1><p>Assistentes de IA respondem rápido. O SOPA é uma memória local e open source que os deixa dizer de onde veio um fato, desde quando vale e o que ele substituiu.</p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph">Abrir o repositório</a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" width="760" role="img" aria-labelledby="hero-t hero-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="hero-t">Entra uma sopa de anotações. Sai um fato, com a fonte e a data</title>
+<desc id="hero-d">À noite, à beira de um porto, papéis caem numa panela acesa de sopa de letrinhas. O vapor vira uma pequena constelação de fatos ligados, e o mais brilhante chega a um balão de fala.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="552" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Entra uma sopa de anotações. Sai um fato, com a fonte e a data</text>
+<g transform="translate(0 54)">
+<defs><linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1440"/><stop offset=".55" stop-color="#23304f"/><stop offset=".8" stop-color="#4a3346"/><stop offset="1" stop-color="#15201f"/></linearGradient><radialGradient id="h-glow"><stop offset="0" stop-color="#6ee7b7" stop-opacity=".55"/><stop offset="1" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient><radialGradient id="h-heat"><stop offset="0" stop-color="#fb923c" stop-opacity=".6"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient><linearGradient id="h-pot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f3f3a"/><stop offset=".35" stop-color="#1f7a6c"/><stop offset="1" stop-color="#0c302d"/></linearGradient><linearGradient id="h-soup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient><clipPath id="h-clip"><rect x="12" width="736" height="430" rx="16"/></clipPath></defs><g clip-path="url(#h-clip)"><rect x="12" width="736" height="430" fill="url(#h-sky)"/><circle class="twinkle" style="animation-delay:-1.8s" cx="593" cy="225" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.8s" cx="621" cy="54" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.2s" cx="507" cy="167" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.2s" cx="116" cy="120" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.6s" cx="571" cy="213" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.5s" cx="629" cy="107" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.6s" cx="650" cy="172" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.5s" cx="561" cy="22" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.1s" cx="267" cy="159" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.1s" cx="354" cy="118" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.4s" cx="551" cy="65" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.2s" cx="24" cy="175" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.8s" cx="304" cy="110" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-4.0s" cx="105" cy="187" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.3s" cx="255" cy="137" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.1s" cx="596" cy="202" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.6s" cx="317" cy="104" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.8s" cx="721" cy="6" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.8s" cx="73" cy="126" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.9s" cx="426" cy="113" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.3s" cx="223" cy="205" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.1s" cx="109" cy="85" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.1s" cx="439" cy="200" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.5s" cx="123" cy="8" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.9s" cx="518" cy="51" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.2s" cx="478" cy="136" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.9s" cx="154" cy="113" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.5s" cx="424" cy="113" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.0s" cx="626" cy="83" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.8s" cx="423" cy="224" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.6s" cx="122" cy="16" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.9s" cx="284" cy="8" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.3s" cx="323" cy="104" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.3s" cx="233" cy="155" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.0s" cx="635" cy="100" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.5s" cx="150" cy="156" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.3s" cx="158" cy="227" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.7s" cx="177" cy="85" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.3s" cx="275" cy="191" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.6s" cx="664" cy="147" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.7s" cx="417" cy="231" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.4s" cx="451" cy="18" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.4s" cx="544" cy="71" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.0s" cx="421" cy="71" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.3s" cx="630" cy="131" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.1s" cx="90" cy="38" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.9s" cx="689" cy="224" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.5s" cx="306" cy="60" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.0s" cx="90" cy="74" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.8s" cx="81" cy="17" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.1s" cx="563" cy="152" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-0.4s" cx="161" cy="234" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.9s" cx="692" cy="193" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.1s" cx="163" cy="157" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.7s" cx="506" cy="239" r="1.2" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.8s" cx="54" cy="11" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-2.5s" cx="513" cy="23" r="1.7" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.2s" cx="159" cy="24" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-1.8s" cx="396" cy="194" r="0.9" fill="#e2e8f0"/><circle class="twinkle" style="animation-delay:-3.6s" cx="740" cy="39" r="1.2" fill="#e2e8f0"/><g transform="translate(118 330) scale(0.8)" fill="none" stroke="#0e1a26" stroke-width="7" stroke-linejoin="round"><path d="M0 0V-104M46 0V-104M0 -52H46M-74 -104H92M23 -104V-140L-70 -104M23 -140L88 -104"/><path d="M-52 -104V-62" stroke-width="3"/><rect x="-66" y="-62" width="28" height="14" fill="#fb923c" fill-opacity=".75" stroke="none"/></g><g transform="translate(668 330) scale(0.95)" fill="none" stroke="#0e1a26" stroke-width="7" stroke-linejoin="round"><path d="M0 0V-104M46 0V-104M0 -52H46M-74 -104H92M23 -104V-140L-70 -104M23 -140L88 -104"/><path d="M-52 -104V-62" stroke-width="3"/><rect x="-66" y="-62" width="28" height="14" fill="#fb923c" fill-opacity=".75" stroke="none"/></g><rect x="196" y="316" width="31" height="13" rx="1.5" fill="#38bdf8" fill-opacity=".5"/><rect x="230" y="316" width="31" height="13" rx="1.5" fill="#f472b6" fill-opacity=".5"/><rect x="213" y="302" width="31" height="13" rx="1.5" fill="#bef264" fill-opacity=".5"/><rect x="560" y="316" width="31" height="13" rx="1.5" fill="#c084fc" fill-opacity=".5"/><rect x="594" y="316" width="31" height="13" rx="1.5" fill="#fb923c" fill-opacity=".5"/><rect x="577" y="302" width="31" height="13" rx="1.5" fill="#38bdf8" fill-opacity=".5"/><rect x="12" y="329" width="736" height="110" fill="#0d1a22"/><path class="breathe" style="animation-delay:-0.0s" d="M380 350h50" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-0.3s" d="M99 393h21" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-0.6s" d="M531 413h20" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-0.9s" d="M659 424h44" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-1.2s" d="M408 414h20" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-1.5s" d="M643 349h25" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-1.8s" d="M112 421h27" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-2.1s" d="M283 393h41" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-2.4s" d="M417 414h49" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-2.7s" d="M471 399h54" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-3.0s" d="M105 406h52" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-3.3s" d="M50 379h58" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-3.6s" d="M109 401h21" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-3.9s" d="M255 354h51" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-4.2s" d="M649 424h51" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-4.5s" d="M281 341h43" stroke="#5eead4" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path class="breathe" style="animation-delay:-0.0s" d="M330 262C290 220 366 190 326 140S352 70 330 34" fill="none" stroke="#e2e8f0" stroke-opacity=".13" stroke-width="22" stroke-linecap="round"/><path class="breathe" style="animation-delay:-1.2s" d="M380 258C420 214 344 176 392 128S366 56 392 22" fill="none" stroke="#e2e8f0" stroke-opacity=".13" stroke-width="22" stroke-linecap="round"/><path class="breathe" style="animation-delay:-2.4s" d="M432 262C470 220 398 190 440 146S414 82 440 44" fill="none" stroke="#e2e8f0" stroke-opacity=".13" stroke-width="22" stroke-linecap="round"/><path d="M268 82L384 118" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2"/><circle class="dot" r="4.2" fill="#d1fae5" aria-hidden="true"><animateMotion dur="3.20s" begin="-0.00s" repeatCount="indefinite" path="M268 82L384 118"/></circle><path d="M300 190L384 118" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2"/><circle class="dot" r="4.2" fill="#d1fae5" aria-hidden="true"><animateMotion dur="3.20s" begin="-0.60s" repeatCount="indefinite" path="M300 190L384 118"/></circle><path d="M474 196L384 118" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2"/><circle class="dot" r="4.2" fill="#d1fae5" aria-hidden="true"><animateMotion dur="3.20s" begin="-1.20s" repeatCount="indefinite" path="M474 196L384 118"/></circle><path d="M498 74L384 118" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 6"/><circle class="dot" r="4.2" fill="#d1fae5" aria-hidden="true"><animateMotion dur="3.20s" begin="-1.80s" repeatCount="indefinite" path="M498 74L384 118"/></circle><path d="M384 30L384 118" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2"/><circle class="dot" r="4.2" fill="#d1fae5" aria-hidden="true"><animateMotion dur="3.20s" begin="-2.40s" repeatCount="indefinite" path="M384 30L384 118"/></circle><g class="float" style="animation-delay:-1s"><circle cx="268" cy="82" r="23" fill="#101a1c" stroke="#fb923c" stroke-width="2"/><path transform="translate(253.74 67.74) scale(1.18833)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-2.2s"><circle cx="300" cy="190" r="23" fill="#101a1c" stroke="#38bdf8" stroke-width="2"/><path transform="translate(285.74 175.74) scale(1.18833)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-3.1s"><circle cx="474" cy="196" r="23" fill="#101a1c" stroke="#bef264" stroke-width="2"/><path transform="translate(459.74 181.74) scale(1.18833)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-4s"><circle cx="498" cy="74" r="23" fill="#101a1c" stroke="#a1a1aa" stroke-width="2"/><path transform="translate(483.74 59.74) scale(1.18833)" d="M4 12a8 8 0 1 1 3 6M4 20v-6h6" fill="none" stroke="#a1a1aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-5s"><circle cx="384" cy="30" r="19" fill="#101a1c" stroke="#f472b6" stroke-width="2"/><path transform="translate(372.22 18.22) scale(0.981667)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-0s"><circle cx="384" cy="118" r="80.5" fill="url(#h-glow)"/><circle cx="384" cy="118" r="35" fill="#101a1c" stroke="#6ee7b7" stroke-width="3"/><path transform="translate(361.215 95.215) scale(1.89875)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="float" style="animation-delay:-0.0s"><g transform="translate(64 84) rotate(-14)" opacity="0.95"><rect width="54" height="66" rx="5" fill="#f8f1de"/><path d="M9 15h30M9 26h36M9 37h26M9 48h33" stroke="#7c6f57" stroke-width="3.2" stroke-linecap="round"/><circle cx="43" cy="55" r="4.500" fill="#fb923c"/></g></g><g class="float" style="animation-delay:-1.7s"><g transform="translate(136 146) rotate(9)" opacity="0.85"><rect width="54" height="66" rx="5" fill="#f8f1de"/><path d="M9 15h30M9 26h36M9 37h26M9 48h33" stroke="#7c6f57" stroke-width="3.2" stroke-linecap="round"/><circle cx="43" cy="55" r="4.500" fill="#38bdf8"/></g></g><g class="float" style="animation-delay:-3.4s"><g transform="translate(92 214) rotate(-6)" opacity="0.7"><rect width="54" height="66" rx="5" fill="#f8f1de"/><path d="M9 15h30M9 26h36M9 37h26M9 48h33" stroke="#7c6f57" stroke-width="3.2" stroke-linecap="round"/><circle cx="43" cy="55" r="4.500" fill="#f472b6"/></g></g><path d="M122 118C220 130 270 210 338 276" fill="none" stroke="#f8f1de" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle class="dot" r="4.2" fill="#f8f1de" aria-hidden="true"><animateMotion dur="5.50s" begin="-0.00s" repeatCount="indefinite" path="M122 118C220 130 270 210 338 276"/></circle><path d="M194 186C250 200 290 240 352 280" fill="none" stroke="#f8f1de" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle class="dot" r="4.2" fill="#f8f1de" aria-hidden="true"><animateMotion dur="5.50s" begin="-1.60s" repeatCount="indefinite" path="M194 186C250 200 290 240 352 280"/></circle><path d="M150 246C220 250 270 262 330 282" fill="none" stroke="#f8f1de" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle class="dot" r="4.2" fill="#f8f1de" aria-hidden="true"><animateMotion dur="5.50s" begin="-3.20s" repeatCount="indefinite" path="M150 246C220 250 270 262 330 282"/></circle><ellipse cx="380" cy="392" rx="190" ry="44" fill="url(#h-heat)"/><path d="M262 296C252 296 236 300 236 318S252 340 268 338M498 296C508 296 524 300 524 318S508 340 492 338" fill="none" stroke="#1f7a6c" stroke-width="11" stroke-linecap="round"/><path d="M256 284H504L490 386Q486 408 462 408H298Q274 408 270 386Z" fill="url(#h-pot)" stroke="#6ee7b7" stroke-opacity=".5" stroke-width="2"/><path d="M284 306L294 380" stroke="#a7f3d0" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><ellipse cx="380" cy="284" rx="127" ry="27" fill="#0b2b28" stroke="#6ee7b7" stroke-width="3"/><ellipse class="breathe" cx="380" cy="286" rx="114" ry="20" fill="url(#h-soup)"/><g class="float" style="animation-delay:-0.0s"><text x="304" y="292" font-size="25" font-weight="800" fill="#7c2d12" transform="rotate(-12 304 292)">S</text></g><g class="float" style="animation-delay:-0.8s"><text x="346" y="298" font-size="25" font-weight="800" fill="#7c2d12" transform="rotate(8 346 298)">O</text></g><g class="float" style="animation-delay:-1.6s"><text x="402" y="296" font-size="25" font-weight="800" fill="#7c2d12" transform="rotate(-6 402 296)">P</text></g><g class="float" style="animation-delay:-2.4000000000000004s"><text x="446" y="291" font-size="25" font-weight="800" fill="#7c2d12" transform="rotate(12 446 291)">A</text></g><path d="M420 112C470 124 540 130 598 138" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle class="dot" r="4.2" fill="#6ee7b7" aria-hidden="true"><animateMotion dur="3.40s" begin="-0.00s" repeatCount="indefinite" path="M420 112C470 124 540 130 598 138"/></circle><g class="float" style="animation-delay:-2s"><path d="M614 98H716Q728 98 728 110V166Q728 178 716 178H654L634 198V178H614Q602 178 602 166V110Q602 98 614 98Z" fill="#ecfdf5"/><path d="M618 118H700M618 134H680" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/><rect x="616" y="148" width="42" height="18" rx="9" fill="#fb923c"/><rect x="664" y="148" width="50" height="18" rx="9" fill="#38bdf8"/><path d="M627 157h20M676 157h26" stroke="#0b0d0e" stroke-width="3" stroke-linecap="round"/></g></g>
+</g>
+<line x1="20" y1="498" x2="740" y2="498" stroke="#2a3036"/>
+<text x="20" y="518" font-size="13" fill="#b9c3ca">Cena. Papéis caem na panela. Cada fato que sobe mantém suas ligações: fonte, data, checagem e o que ele</text>
+<text x="20" y="536" font-size="13" fill="#b9c3ca">substituiu.</text>
+</svg>
+</header>
+<main><section id="summary"><h2>Resumo</h2><ul class="cards"><li><strong>39</strong><span>ferramentas que um assistente pode chamar</span><small>contadas em server/kb.py</small></li><li><strong>45</strong><span>tipos de figura que ele desenha</span><small>contados no catálogo visual</small></li><li><strong>0,5 ms</strong><span>para responder pelo grafo, mediana</span><small>medido na demonstração, em um computador Apple</small></li><li><strong>0</strong><span>contas e servidores nossos</span><small>roda no seu computador</small></li></ul><p>SOPA vem de Shape-validated Ontology with Provenance and As-of facts. Em palavras simples: a memória é conferida por regras, as coisas têm tipo e relações com nome, cada fato diz a sua fonte, e cada fato tem data.</p></section><section id="design"><h2>Como funciona</h2><figure><div class="scroll" tabindex="0" role="group" aria-label="Um fato é uma linha de texto, e estas quatro coisas viajam com ele."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" width="760" role="img" aria-labelledby="anatomy-t anatomy-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="anatomy-t">Um fato responde a quatro perguntas</title>
+<desc id="anatomy-d">O fato sobre a data de abertura, ligado à fonte, à data, ao texto que ele substituiu e à checagem pela qual passou.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="434" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um fato responde a quatro perguntas</text>
+<g transform="translate(0 54)">
+<path d="M135 82L135 150.8L235 150.8" fill="none" stroke="#fb923c" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(235 150.8) rotate(0)" fill="#fb923c"/>
+<circle class="dot" r="4.2" fill="#fb923c" aria-hidden="true"><animateMotion dur="2.41s" begin="-0.00s" repeatCount="indefinite" path="M135 82L135 150.8L235 150.8"/></circle>
+<path d="M625 82L625 150.8L525 150.8" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(525 150.8) rotate(180)" fill="#38bdf8"/>
+<circle class="dot" r="4.2" fill="#38bdf8" aria-hidden="true"><animateMotion dur="2.41s" begin="-0.40s" repeatCount="indefinite" path="M625 82L625 150.8L525 150.8"/></circle>
+<path d="M135 246L135 181.6L235 181.6" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(235 181.6) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="2.35s" begin="-0.80s" repeatCount="indefinite" path="M135 246L135 181.6L235 181.6"/></circle>
+<path d="M625 246L625 181.6L525 181.6" fill="none" stroke="#bef264" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(525 181.6) rotate(180)" fill="#bef264"/>
+<circle class="dot" r="4.2" fill="#bef264" aria-hidden="true"><animateMotion dur="2.35s" begin="-1.20s" repeatCount="indefinite" path="M625 246L625 181.6L525 181.6"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="235" y="120" width="290" height="88" rx="12" fill="#14181b"/>
+<rect x="235" y="120" width="290" height="88" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="241" y="130" width="4" height="68" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="255" y="150.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">O piloto abre em 8 de</text>
+<text x="255" y="169.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">dezembro de 2025</text>
+<text x="255" y="188.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">FT-045 · pilot.open-date</text>
+<path transform="translate(494 130) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="20" y="10" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="20" y="10" width="230" height="72" rx="12" fill="#fb923c" fill-opacity="0.13" stroke="#fb923c" stroke-width="1.4"/>
+<rect x="26" y="20" width="4" height="52" rx="2" fill="#fb923c"/>
+</g>
+<text x="40" y="42" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">De onde veio?</text>
+<text x="40" y="61" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">decisão DEC-005</text>
+<path transform="translate(219 20) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="510" y="10" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="510" y="10" width="230" height="72" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="516" y="20" width="4" height="52" rx="2" fill="#38bdf8"/>
+</g>
+<text x="530" y="33.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Desde quando?</text>
+<text x="530" y="52.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">14 de outubro de 2025, 10:50</text>
+<text x="530" y="69.5" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">UTC</text>
+<path transform="translate(709 20) scale(.85)" d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 3" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="20" y="246" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="20" y="246" width="230" height="72" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="26" y="256" width="4" height="52" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="40" y="278" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">O que substituiu?</text>
+<text x="40" y="297" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">24 de novembro, ainda legível</text>
+<path transform="translate(219 256) scale(.85)" d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="510" y="246" width="230" height="72" rx="12" fill="#14181b"/>
+<rect x="510" y="246" width="230" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="516" y="256" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="530" y="278" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Está coerente?</text>
+<text x="530" y="297" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">um fato atual por assunto</text>
+<path transform="translate(709 256) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="398" x2="740" y2="398" stroke="#2a3036"/>
+<text x="20" y="418" font-size="13" fill="#b9c3ca">Mapa de conceito. O fato está no meio. Cada caixa é algo que a memória guarda junto com ele.</text>
+</svg>
+</div><figcaption>Um fato é uma linha de texto, e estas quatro coisas viajam com ele.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="As mesmas cinco perguntas da parte que você pode testar abaixo."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" width="760" role="img" aria-labelledby="history-t history-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="history-t">Pergunte sobre 20 de setembro e as cinco respostas são outras</title>
+<desc id="history-d">Cinco assuntos entre setembro e outubro de 2025; cada um tem uma resposta antiga e uma nova, com o dia da mudança.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="476" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Pergunte sobre 20 de setembro e as cinco respostas são outras</text>
+<g transform="translate(0 54)">
+<line x1="24.0" y1="24" x2="24.0" y2="330" stroke="#2a3036"/>
+<line x1="227.4" y1="24" x2="227.4" y2="330" stroke="#2a3036"/>
+<line x1="459.9" y1="24" x2="459.9" y2="330" stroke="#2a3036"/>
+<line x1="663.3" y1="24" x2="663.3" y2="330" stroke="#2a3036"/>
+<line x1="300.1" y1="26" x2="300.1" y2="336" stroke="#facc15" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="28" y="16" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">1 set</text>
+<text x="231.429" y="16" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">15 set</text>
+<text x="463.918" y="16" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">1 out</text>
+<text x="667.347" y="16" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">15 out</text>
+<text x="24" y="48" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Data de abertura</text>
+<rect class="" x="38.5" y="56" width="608.3" height="24" rx="5" fill="#a1a1aa" fill-opacity="0.16" stroke="#a1a1aa" stroke-opacity=".7"/>
+<text x="46.5306" y="73" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">24 de novembro</text>
+<rect class="breathe" x="648.8" y="56" width="85.2" height="24" rx="5" fill="#6ee7b7" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity=".7"/>
+<text x="656.816" y="73" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="start">8 dez</text>
+<text x="24" y="108" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Quem constrói o Customs Gateway</text>
+<rect class="" x="38.5" y="116" width="404.9" height="24" rx="5" fill="#a1a1aa" fill-opacity="0.16" stroke="#a1a1aa" stroke-opacity=".7"/>
+<text x="46.5306" y="133" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">Owen Baptiste</text>
+<rect class="breathe" x="445.4" y="116" width="288.6" height="24" rx="5" fill="#6ee7b7" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity=".7"/>
+<text x="453.388" y="133" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="start">Mei Tanaka</text>
+<text x="24" y="168" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Leituras de temperatura</text>
+<rect class="" x="154.8" y="176" width="404.9" height="24" rx="5" fill="#a1a1aa" fill-opacity="0.16" stroke="#a1a1aa" stroke-opacity=".7"/>
+<text x="162.776" y="193" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">fluxo contínuo</text>
+<rect class="breathe" x="561.6" y="176" width="172.4" height="24" rx="5" fill="#6ee7b7" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity=".7"/>
+<text x="569.633" y="193" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="start">arquivos de 15 min</text>
+<text x="24" y="228" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Primeiro grupo</text>
+<rect class="" x="169.3" y="236" width="303.1" height="24" rx="5" fill="#a1a1aa" fill-opacity="0.16" stroke="#a1a1aa" stroke-opacity=".7"/>
+<text x="177.306" y="253" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">doze clientes</text>
+<rect class="breathe" x="474.4" y="236" width="259.6" height="24" rx="5" fill="#6ee7b7" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity=".7"/>
+<text x="482.449" y="253" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="start">oito clientes</text>
+<text x="24" y="288" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">Horários de atracação</text>
+<rect class="" x="67.6" y="296" width="274.1" height="24" rx="5" fill="#a1a1aa" fill-opacity="0.16" stroke="#a1a1aa" stroke-opacity=".7"/>
+<text x="75.5918" y="313" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">sem fuso</text>
+<rect class="breathe" x="343.7" y="296" width="390.3" height="24" rx="5" fill="#6ee7b7" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity=".7"/>
+<text x="351.673" y="313" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="start">UTC + diferença do porto</text>
+<text x="300.082" y="354" font-size="13" font-weight="700" fill="#facc15" text-anchor="middle">você pergunta sobre 20 de setembro</text>
+</g>
+<line x1="20" y1="440" x2="740" y2="440" stroke="#2a3036"/>
+<text x="20" y="460" font-size="13" fill="#b9c3ca">Linha do tempo. Cinza: a resposta de antes. Verde: a resposta de agora. A linha tracejada é o dia da sua pergunta.</text>
+</svg>
+</div><figcaption>As mesmas cinco perguntas da parte que você pode testar abaixo.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Suas anotações continuam sendo arquivos de texto. O grafo e o índice podem ser refeitos ou lidos sem este projeto."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 654" width="760" role="img" aria-labelledby="parts-t parts-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="parts-t">Tudo fica no seu computador, menos o que o seu assistente lê</title>
+<desc id="parts-d">Seus arquivos e a carta de regras alimentam o grafo e o índice no servidor SOPA; o assistente pergunta ao servidor e grava fatos.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="654" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Tudo fica no seu computador, menos o que o seu assistente lê</text>
+<g transform="translate(0 54)">
+<rect x="12" y="4" width="736" height="422" rx="16" fill="#6ee7b7" fill-opacity="0.05" stroke="#6ee7b7" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<path d="M196 126L196 184" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(196 184) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M196 126L196 184"/></circle>
+<path d="M564 126L564 184" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(564 184) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M564 126L564 184"/></circle>
+<path d="M132 268L132 330" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(132 330) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M132 268L132 330"/></circle>
+<path d="M442.4 268L442.4 299L292 299L292 330" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(292 330) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="3.03s" begin="-1.20s" repeatCount="indefinite" path="M442.4 268L442.4 299L292 299L292 330"/></circle>
+<path d="M356 369L484 369" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(484 369) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.83s" begin="-1.60s" repeatCount="indefinite" path="M356 369L484 369"/></circle>
+<path d="M196 408L196 470" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(196 470) rotate(90)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="1.80s" begin="-2.00s" repeatCount="indefinite" path="M196 408L196 470"/></circle>
+<text x="28" y="28" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">Seu computador</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="36" y="48" width="320" height="78" rx="12" fill="#14181b"/>
+<rect x="36" y="48" width="320" height="78" rx="12" fill="#fb923c" fill-opacity="0.13" stroke="#fb923c" stroke-width="1.4"/>
+<rect x="42" y="58" width="4" height="58" rx="2" fill="#fb923c"/>
+</g>
+<text x="56" y="83" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Seus arquivos</text>
+<text x="56" y="102" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">reuniões, mensagens e decisões, em texto</text>
+<path transform="translate(325 58) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="404" y="48" width="320" height="78" rx="12" fill="#14181b"/>
+<rect x="404" y="48" width="320" height="78" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="410" y="58" width="4" height="58" rx="2" fill="#bef264"/>
+</g>
+<text x="424" y="83" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">A carta de regras</text>
+<text x="424" y="102" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">oito princípios que valem mais que o resto</text>
+<path transform="translate(693 58) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="36" y="184" width="320" height="84" rx="12" fill="#14181b"/>
+<rect x="36" y="184" width="320" height="84" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="42" y="194" width="4" height="64" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="56" y="222" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Grafo de conhecimento</text>
+<text x="56" y="241" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">fatos, relações e a história deles</text>
+<path transform="translate(325 194) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="404" y="184" width="320" height="84" rx="12" fill="#14181b"/>
+<rect x="404" y="184" width="320" height="84" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="410" y="194" width="4" height="64" rx="2" fill="#38bdf8"/>
+</g>
+<text x="424" y="222" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Índice de busca</text>
+<text x="424" y="241" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">por palavras e por significado</text>
+<path transform="translate(693 194) scale(.85)" d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="36" y="330" width="320" height="78" rx="12" fill="#14181b"/>
+<rect x="36" y="330" width="320" height="78" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="42" y="340" width="4" height="58" rx="2" fill="#c084fc"/>
+</g>
+<text x="56" y="365" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Servidor SOPA</text>
+<text x="56" y="384" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">39 ferramentas via MCP</text>
+<path transform="translate(325 340) scale(.85)" d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="484" y="330" width="240" height="78" rx="12" fill="#14181b"/>
+<rect x="484" y="330" width="240" height="78" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="1.4"/>
+<rect x="490" y="340" width="4" height="58" rx="2" fill="#facc15"/>
+</g>
+<text x="504" y="365" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Páginas e figuras</text>
+<text x="504" y="384" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">painel, resumo, diagramas</text>
+<path transform="translate(693 340) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="36" y="470" width="320" height="72" rx="12" fill="#14181b"/>
+<rect x="36" y="470" width="320" height="72" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="42" y="480" width="4" height="52" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="56" y="502" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Seu assistente</text>
+<text x="56" y="521" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">Claude, Codex, Gemini e outros</text>
+<path transform="translate(325 480) scale(.85)" d="M7 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.500 4.500 0 0 1 0 9z" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="78.46" y="145" width="110.54" height="20" rx="6" fill="#0b0d0e"/>
+<text x="133.73" y="159.5" font-size="13" fill="#f2f4f3" text-anchor="middle">fatos, com fonte</text>
+<rect x="571" y="145" width="88.31" height="20" rx="6" fill="#0b0d0e"/>
+<text x="615.155" y="159.5" font-size="13" fill="#f2f4f3" text-anchor="middle">lida primeiro</text>
+<rect x="388.065" y="344" width="63.87" height="20" rx="6" fill="#0b0d0e"/>
+<text x="420" y="358.5" font-size="13" fill="#f2f4f3" text-anchor="middle">desenha</text>
+<rect x="203" y="429" width="72.19" height="20" rx="6" fill="#0b0d0e"/>
+<text x="239.095" y="443.5" font-size="13" fill="#f2f4f3" text-anchor="middle">respostas</text>
+</g>
+<line x1="20" y1="618" x2="740" y2="618" stroke="#2a3036"/>
+<text x="20" y="638" font-size="13" fill="#b9c3ca">Contêineres. De cima para baixo. A moldura tracejada é a sua máquina; a seta que sai dela leva só as respostas.</text>
+</svg>
+</div><figcaption>Suas anotações continuam sendo arquivos de texto. O grafo e o índice podem ser refeitos ou lidos sem este projeto.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Sem fonte, o fato é recusado. Com algo que parece senha, também."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" role="img" aria-labelledby="saving-t saving-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="saving-t">Um fato novo encerra o antigo e não apaga nada</title>
+<desc id="saving-d">Você conta uma decisão ao assistente; ele grava o fato com a fonte; o servidor confere, encerra o fato antigo e responde.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="522" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Um fato novo encerra o antigo e não apaga nada</text>
+<g transform="translate(0 54)">
+<line x1="95" y1="46" x2="95" y2="406" stroke="#f472b6" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="285" y1="46" x2="285" y2="406" stroke="#a1a1aa" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="475" y1="46" x2="475" y2="406" stroke="#c084fc" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<line x1="665" y1="46" x2="665" y2="406" stroke="#6ee7b7" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<path d="M95 98L285 98" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(285 98) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.00s" repeatCount="indefinite" path="M95 98L285 98"/></circle>
+<path d="M285 144L475 144" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(475 144) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.40s" repeatCount="indefinite" path="M285 144L475 144"/></circle>
+<path d="M475 236L665 236" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(665 236) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-0.80s" repeatCount="indefinite" path="M475 236L665 236"/></circle>
+<path d="M475 282L665 282" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(665 282) rotate(0)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-1.20s" repeatCount="indefinite" path="M475 282L665 282"/></circle>
+<path d="M475 328L285 328" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(285 328) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-1.60s" repeatCount="indefinite" path="M475 328L285 328"/></circle>
+<path d="M285 374L95 374" fill="none" stroke="#a9bdd3" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(95 374) rotate(180)" fill="#a9bdd3"/>
+<circle class="dot" r="4.2" fill="#a9bdd3" aria-hidden="true"><animateMotion dur="2.71s" begin="-2.00s" repeatCount="indefinite" path="M285 374L95 374"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="10" y="0" width="170" height="46" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="16" y="10" width="4" height="26" rx="2" fill="#f472b6"/>
+</g>
+<text x="30" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Você</text>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="200" y="0" width="170" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="206" y="10" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="220" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Assistente</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="390" y="0" width="170" height="46" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="396" y="10" width="4" height="26" rx="2" fill="#c084fc"/>
+</g>
+<text x="410" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Servidor SOPA</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#14181b"/>
+<rect x="580" y="0" width="170" height="46" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="1.4"/>
+<rect x="586" y="10" width="4" height="26" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="600" y="27.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Arquivos do grafo</text>
+<rect class="breathe" x="388.43" y="170" width="173.14" height="28" rx="8" fill="#14181b" stroke="#bef264"/>
+<text x="475" y="188.5" font-size="13" font-weight="400" fill="#f2f4f3" text-anchor="middle">tem fonte? sem segredo?</text>
+<rect x="104.44" y="73" width="171.12" height="20" rx="6" fill="#0b0d0e"/>
+<text x="190" y="87.5" font-size="13" fill="#f2f4f3" text-anchor="middle">“Abre em 8 de dezembro”</text>
+<rect x="318.23" y="119" width="123.54" height="20" rx="6" fill="#0b0d0e"/>
+<text x="380" y="133.5" font-size="13" fill="#f2f4f3" text-anchor="middle">fato + fonte + data</text>
+<rect x="498.285" y="211" width="143.43" height="20" rx="6" fill="#0b0d0e"/>
+<text x="570" y="225.5" font-size="13" fill="#f2f4f3" text-anchor="middle">acrescenta uma linha</text>
+<rect x="490.875" y="257" width="158.25" height="20" rx="6" fill="#0b0d0e"/>
+<text x="570" y="271.5" font-size="13" fill="#f2f4f3" text-anchor="middle">encerra 24 de novembro</text>
+<rect x="287.94" y="303" width="184.12" height="20" rx="6" fill="#0b0d0e"/>
+<text x="380" y="317.5" font-size="13" fill="#f2f4f3" text-anchor="middle">gravado, substituiu FT-006</text>
+<rect x="145.13" y="349" width="89.74" height="20" rx="6" fill="#0b0d0e"/>
+<text x="190" y="363.5" font-size="13" fill="#f2f4f3" text-anchor="middle">o que mudou</text>
+</g>
+<line x1="20" y1="486" x2="740" y2="486" stroke="#2a3036"/>
+<text x="20" y="506" font-size="13" fill="#b9c3ca">Sequência. De cima para baixo. Setas tracejadas são respostas; a nota verde é trabalho dentro do servidor.</text>
+</svg>
+</div><figcaption>Sem fonte, o fato é recusado. Com algo que parece senha, também.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="A data também conta: entre dois textos do mesmo tipo, o mais novo vem primeiro."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" role="img" aria-labelledby="authority-t authority-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="authority-t">Quando dois textos discordam, a regra vale mais que a anotação</title>
+<desc id="authority-d">Pesos da carta de regras, 1,30, até as fontes brutas, 0,85.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="320" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Quando dois textos discordam, a regra vale mais que a anotação</text>
+<g transform="translate(0 54)">
+<text x="24" y="24" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">a carta de regras</text>
+<rect class="breathe" x="254" y="8" width="392" height="22" rx="5" fill="#6ee7b7" fill-opacity="0.85"/>
+<text x="654" y="24" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1,30</text>
+<text x="24" y="58" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">registros de decisão (ADRs)</text>
+<rect class="breathe" x="254" y="42" width="376.923" height="22" rx="5" fill="#bef264" fill-opacity="0.85"/>
+<text x="638.923" y="58" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1,25</text>
+<text x="24" y="92" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">documentos do repositório</text>
+<rect class="breathe" x="254" y="76" width="331.692" height="22" rx="5" fill="#38bdf8" fill-opacity="0.85"/>
+<text x="593.692" y="92" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1,10</text>
+<text x="24" y="126" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">decisões do projeto</text>
+<rect class="breathe" x="254" y="110" width="331.692" height="22" rx="5" fill="#c084fc" fill-opacity="0.85"/>
+<text x="593.692" y="126" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1,10</text>
+<text x="24" y="160" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">análises</text>
+<rect class="breathe" x="254" y="144" width="301.538" height="22" rx="5" fill="#facc15" fill-opacity="0.85"/>
+<text x="563.538" y="160" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">1,00</text>
+<text x="24" y="194" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">fontes brutas</text>
+<rect class="breathe" x="254" y="178" width="256.308" height="22" rx="5" fill="#a1a1aa" fill-opacity="0.85"/>
+<text x="518.308" y="194" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">0,85</text>
+</g>
+<line x1="20" y1="284" x2="740" y2="284" stroke="#2a3036"/>
+<text x="20" y="304" font-size="13" fill="#b9c3ca">Gráfico de barras. Barra maior, mais peso na ordenação. Os pesos são os do código.</text>
+</svg>
+</div><figcaption>A data também conta: entre dois textos do mesmo tipo, o mais novo vem primeiro.</figcaption></figure><figure><div class="scroll" tabindex="0" role="group" aria-label="Contado na memória de demonstração que vem com o projeto."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 354" width="760" role="img" aria-labelledby="layers-t layers-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="layers-t">A demonstração guarda 50 fatos atuais em sete camadas</title>
+<desc id="layers-d">Número de fatos atuais em cada camada da memória de demonstração.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="354" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">A demonstração guarda 50 fatos atuais em sete camadas</text>
+<g transform="translate(0 54)">
+<text x="24" y="24" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">regras: carta, ADRs, decisões</text>
+<rect class="breathe" x="284" y="8" width="362" height="22" rx="5" fill="#bef264" fill-opacity="0.85"/>
+<text x="654" y="24" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">21</text>
+<text x="24" y="58" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">fonte: reuniões, documentos</text>
+<rect class="breathe" x="284" y="42" width="258.571" height="22" rx="5" fill="#fb923c" fill-opacity="0.85"/>
+<text x="550.571" y="58" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">15</text>
+<text x="24" y="92" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">trabalho: tíquetes e situação</text>
+<rect class="breathe" x="284" y="76" width="86.1905" height="22" rx="5" fill="#c084fc" fill-opacity="0.85"/>
+<text x="378.19" y="92" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">5</text>
+<text x="24" y="126" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">entrada: o que a pessoa disse</text>
+<rect class="breathe" x="284" y="110" width="51.7143" height="22" rx="5" fill="#f472b6" fill-opacity="0.85"/>
+<text x="343.714" y="126" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">3</text>
+<text x="24" y="160" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">pesquisa: lido fora</text>
+<rect class="breathe" x="284" y="144" width="34.4762" height="22" rx="5" fill="#38bdf8" fill-opacity="0.85"/>
+<text x="326.476" y="160" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">2</text>
+<text x="24" y="194" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">inferência: concluída, marcada</text>
+<rect class="breathe" x="284" y="178" width="34.4762" height="22" rx="5" fill="#facc15" fill-opacity="0.85"/>
+<text x="326.476" y="194" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">2</text>
+<text x="24" y="228" font-size="13.5" font-weight="400" fill="#b9c3ca" text-anchor="start">pessoal: só para a dona</text>
+<rect class="breathe" x="284" y="212" width="34.4762" height="22" rx="5" fill="#a1a1aa" fill-opacity="0.85"/>
+<text x="326.476" y="228" font-size="13.5" font-weight="700" fill="#f2f4f3" text-anchor="start">2</text>
+</g>
+<line x1="20" y1="318" x2="740" y2="318" stroke="#2a3036"/>
+<text x="20" y="338" font-size="13" fill="#b9c3ca">Gráfico de barras. A camada vem da fonte do fato. Uma inferência sempre aparece como inferência.</text>
+</svg>
+</div><figcaption>Contado na memória de demonstração que vem com o projeto.</figcaption></figure></section><section id="simulator"><h2>Teste: o que ela sabia naquele dia?</h2><p>Escolha uma pergunta e um dia da demonstração. Você vê o que a memória teria respondido naquele dia.</p><div class="panel"><div><label>Pergunta<select id="sq" style="display:block;width:100%;margin-top:.4rem"><option value="0">Quando o piloto abre?</option><option value="1">Quem constrói o Customs Gateway?</option><option value="2">Como chegam as leituras de temperatura?</option><option value="3">Quantos clientes entram no primeiro grupo?</option><option value="4">Que fuso têm os horários de atracação?</option></select></label><label>Dia: <output id="sd-v"></output><input type="range" id="sd" min="0" max="46" step="1" value="19"></label><svg viewBox="0 0 400 70" role="img" aria-label="Períodos em que cada resposta valeu" style="width:100%;height:auto"><g id="sbars"></g><path id="smark" d="M-7 4h14l-7 13z" fill="#facc15"/></svg></div><div role="status" aria-live="polite"><p id="sa" style="font-size:1.35rem;font-weight:700;margin-top:0"></p><p id="sm" class="soft"></p><p id="sn"></p></div></div><script type="application/json" id="sdata">{"q": [{"q": "Quando o piloto abre?", "p": [{"from": "2025-09-02", "to": "2025-10-14", "src": "F001", "id": "FT-006", "text": "O piloto abre em 24 de novembro de 2025."}, {"from": "2025-10-14", "to": null, "src": "DEC-005", "id": "FT-045", "text": "O piloto abre em 8 de dezembro de 2025."}]}, {"q": "Quem constrói o Customs Gateway?", "p": [{"from": "2025-09-02", "to": "2025-09-30", "src": "F001", "id": "", "text": "Owen Baptiste constrói o Customs Gateway."}, {"from": "2025-09-30", "to": null, "src": "F008", "id": "", "text": "Mei Tanaka constrói o Customs Gateway."}]}, {"q": "Como chegam as leituras de temperatura?", "p": [{"from": "2025-09-10", "to": "2025-10-08", "src": "ADR-0002", "id": "FT-017", "text": "Em fluxo contínuo."}, {"from": "2025-10-08", "to": null, "src": "ADR-0004", "id": "FT-038", "text": "Em arquivos, a cada 15 minutos."}]}, {"q": "Quantos clientes entram no primeiro grupo?", "p": [{"from": "2025-09-11", "to": "2025-10-02", "src": "F004", "id": "FT-019", "text": "Doze clientes."}, {"from": "2025-10-02", "to": null, "src": "DEC-003", "id": "FT-033", "text": "Oito clientes, cada um com carga em pelo menos dois produtos."}]}, {"q": "Que fuso têm os horários de atracação?", "p": [{"from": "2025-09-04", "to": "2025-09-23", "src": "F002", "id": "FT-011", "text": "O arquivo não diz qual é o fuso."}, {"from": "2025-09-23", "to": null, "src": "ADR-0005", "id": "FT-025", "text": "Eram horário local do cais. São guardados em UTC, com a diferença do porto ao lado."}]}], "t": {"none": "Ainda não há registro. A memória diz isso e não dá palpite.", "src": "Fonte", "since": "Vale desde", "was": "Substituiu", "later": "Neste dia ninguém sabia ainda: a resposta muda em", "now": "Esta ainda é a resposta no fim da demonstração, 17 de outubro de 2025.", "first": "nada: é a primeira resposta"}, "lang": "pt-BR"}</script></section><section id="reading"><h2>Escrito também para quem lê ao pé da letra</h2><p>Diga o pedido primeiro. Dê nome ao que é ambíguo. Use datas completas. Dê um próximo passo. Marque palpite como palpite, com a evidência. Mesma evidência, mesma leitura.</p><figure><div class="scroll" tabindex="0" role="group" aria-label="A regra é geral: ajuda quem lê ao pé da letra, quem trabalha em outra língua e quem está cansado."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" role="img" aria-labelledby="literal-t literal-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="literal-t">O mesmo pedido, antes e depois: uma leitura em vez de três</title>
+<desc id="literal-d">Um pedido vago com três dúvidas ao lado de um literal, com o pedido, a data e o motivo.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="452" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">O mesmo pedido, antes e depois: uma leitura em vez de três</text>
+<g transform="translate(0 54)">
+<rect x="12" y="0" width="356" height="322" rx="16" fill="#f87171" fill-opacity="0.05" stroke="#f87171" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<rect x="392" y="0" width="356" height="322" rx="16" fill="#6ee7b7" fill-opacity="0.05" stroke="#6ee7b7" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+<text x="28" y="24" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="start">Antes</text>
+<text x="408" y="24" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="start">Depois</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="32" y="44" width="316" height="74" rx="12" fill="#14181b"/>
+<rect x="32" y="44" width="316" height="74" rx="12" fill="#f87171" fill-opacity="0.13" stroke="#f87171" stroke-width="1.4"/>
+<rect x="38" y="54" width="4" height="54" rx="2" fill="#f87171"/>
+</g>
+<text x="52" y="76" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">“Seria ótimo ter as tabelas em</text>
+<text x="52" y="95" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">breve.”</text>
+<path transform="translate(317 54) scale(.85)" d="M12 3l10 18H2zM12 10v5M12 18h.01" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="32" y="134" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="134" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="144" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="161.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">É um pedido ou um desejo?</text>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="32" y="192" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="192" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="202" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="219.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Quando é “em breve”?</text>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="32" y="250" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="32" y="250" width="316" height="46" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="38" y="260" width="4" height="26" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="52" y="277.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Quais tabelas?</text>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="412" y="44" width="316" height="74" rx="12" fill="#14181b"/>
+<rect x="412" y="44" width="316" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="418" y="54" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="432" y="76" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">“Lena, libere a leitura até</text>
+<text x="432" y="95" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">quarta-feira, 22 de outubro.”</text>
+<path transform="translate(697 54) scale(.85)" d="M4 13l5 5L20 6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="412" y="134" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="134" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="144" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="153" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">O quê:</text>
+<text x="432" y="172" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">duas tabelas, contas e contatos</text>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="412" y="192" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="192" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="202" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="211" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Por quê:</text>
+<text x="432" y="230" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">o painel não tem nomes para mostrar</text>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="412" y="250" width="316" height="46" rx="12" fill="#14181b"/>
+<rect x="412" y="250" width="316" height="46" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="418" y="260" width="4" height="26" rx="2" fill="#bef264"/>
+</g>
+<text x="432" y="269" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Onde:</text>
+<text x="432" y="288" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">tíquete OPS-41</text>
+</g>
+<line x1="20" y1="398" x2="740" y2="398" stroke="#2a3036"/>
+<text x="20" y="418" font-size="13" fill="#b9c3ca">Comparação. À esquerda: o que uma indireta deixa em aberto. À direita: quem, o quê e até quando, na primeira</text>
+<text x="20" y="436" font-size="13" fill="#b9c3ca">frase.</text>
+</svg>
+</div><figcaption>A regra é geral: ajuda quem lê ao pé da letra, quem trabalha em outra língua e quem está cansado.</figcaption></figure><p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Ler as nove regras (em inglês)</a></p></section><section id="install"><h2>Instalar</h2><p>Você precisa do uv, que baixa o Python e as bibliotecas sozinho. O primeiro uso já traz uma empresa fictícia para experimentar. <a href="https://docs.astral.sh/uv/getting-started/installation/">Instalar o uv</a></p><pre class="panel" style="display:block;overflow-x:auto"><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></pre><div class="scroll" tabindex="0" role="group" aria-label="Um comando por cliente"><table><caption>Um comando por cliente</caption><thead><tr><th scope="col">Cliente</th><th scope="col">Comando</th><th scope="col">O que foi testado no macOS</th></tr></thead><tbody><tr><td>Claude Code e Codex</td><td><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></td><td>instalou nos dois; todas as ferramentas responderam</td></tr><tr><td>Claude Code</td><td><code>claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr><tr><td>Codex</td><td><code>codex plugin marketplace add sophie-pyxis/sopa-ontology-graph &amp;&amp; codex plugin add sopa-ontology-graph@sopa</code></td><td>instalou; nenhum chat foi rodado</td></tr><tr><td>Gemini CLI</td><td><code>gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr></tbody></table></div><p>Depois, pergunte ao seu assistente:</p><ul class="list"><li>Quem constrói o Customs Gateway, e quem construía em 20 de setembro?</li><li>O que pode mudar a data de abertura?</li><li>Desenhe o mapa da iniciativa.</li></ul></section><section id="results"><h2>Resultados</h2><div class="scroll" tabindex="0" role="group" aria-label="Medidos por tools/build_site.py --measure na memória de demonstração"><table><caption>Medidos por tools/build_site.py --measure na memória de demonstração</caption><thead><tr><th scope="col">Medida</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>Ferramentas que respondem via MCP</td><td>39</td></tr><tr><td>Tipos de figura que ele desenha</td><td>45</td></tr><tr><td>Skills</td><td>12</td></tr><tr><td>Fatos na demonstração, atuais e substituídos</td><td>50 + 5</td></tr><tr><td>Perguntas que a demonstração precisa responder, e responde</td><td>22 / 22</td></tr><tr><td>Erros na checagem da demonstração</td><td>0</td></tr><tr><td>Autoteste, checagens aprovadas</td><td>24 / 24</td></tr><tr><td>Autoteste, tempo</td><td>0.1 s</td></tr><tr><td>Mediana de uma busca ordenada no grafo</td><td>0.46 ms</td></tr></tbody></table></div></section><section id="decisions"><h2>Decisões</h2><ul class="list"><li><b>Fatos nunca são apagados.</b> Uma pergunta sobre um dia passado precisa da resposta daquele dia. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Um fato sem fonte é recusado.</b> Uma resposta que não dá para rastrear é um boato. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Dois relógios: quando passou a valer e quando foi escrito.</b> Notícia que chega atrasada não pode substituir a mais nova. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Uma inferência fica separada, com os motivos e a confiança.</b> Um palpite com cara de fato é o erro mais caro. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Tudo é arquivo de texto.</b> Dá para ler, copiar e ir embora. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Roda no seu computador.</b> Anotações sobre trabalho e pessoas não deveriam exigir conta em outro lugar. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/privacy.md">Detalhes</a></li><li><b>Escreve de forma literal.</b> Indiretas falham para muita gente; palavras claras, para pouca. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Detalhes</a></li></ul></section><section id="limits"><h2>Limites</h2><ul class="list"><li>Testado só no macOS. Windows e Linux não foram testados.</li><li>As respostas vão para o seu assistente e, portanto, para a empresa que roda o modelo. Não guarde na memória o que ela não pode ver.</li><li>A checagem de senhas pega as formas comuns, não todas.</li><li>Os arquivos não são criptografados. Use a criptografia do seu disco.</li><li>A memória é tão boa quanto as fontes. Ela guarda uma anotação errada com a mesma fidelidade de uma certa.</li><li>A demonstração é pequena: 55 fatos. A velocidade não foi medida em uma memória grande.</li></ul></section></main>
+<footer>Projeto open source de Sophie Pyxis, licença MIT. A Quillhaven Logistics, a plataforma TIDE e todas as pessoas da demonstração são fictícias.</footer>
+<script>// Shared behaviour of the page: motion switch, reading progress, menu and explained code.
+// Called once by docs/index.html. It changes the page and returns nothing.
+//   load -> read the motion setting -> watch scroll -> watch pointer and keys in the code
+
+// A strict block keeps names out of the global space, where the simulator lives.
+(() => {
+  // The body carries the class that stops every animation.
+  const body = document.body;
+  // The switch in the menu.
+  const motion = document.getElementById("motion");
+  // Start still when the system asks for less motion.
+  let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // One function writes the state, so button and class never disagree.
+  const showMotion = () => {
+    // The style sheets inside the figures react to this class.
+    body.classList.toggle("still", still);
+    // Screen readers announce the state of the switch.
+    motion.setAttribute("aria-pressed", String(still));
+    // The words say what the next press does.
+    motion.textContent = still ? motion.dataset.start : motion.dataset.stop;
+  };
+  // A press flips the state.
+  motion.addEventListener("click", () => {
+    // Change the value first.
+    still = !still;
+    // Then show it.
+    showMotion();
+  });
+  // Apply the starting state.
+  showMotion();
+
+  // The bar at the top of the page.
+  const bar = document.querySelector(".progress");
+  // Menu links, paired with their sections below.
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  // The link to the other language.
+  const language = document.getElementById("language");
+  // Update both reading aids together.
+  const showPlace = () => {
+    // How far the page can scroll.
+    const room = document.documentElement.scrollHeight - innerHeight;
+    // A scale is cheaper to draw than a width.
+    bar.style.transform = `scaleX(${room > 0 ? scrollY / room : 0})`;
+    // The current section is the last one whose top has passed the menu.
+    const current = links.filter((link) => document.querySelector(link.hash).getBoundingClientRect().top < 140).pop();
+    // A change of language keeps the place in the text.
+    language.hash = current?.hash ?? "";
+    // Mark one link and clear the others.
+    for (const link of links) {
+      // The attribute is read by screen readers and by the style sheet.
+      if (link === current) link.setAttribute("aria-current", "true");
+      // Without this the menu would light up more and more links.
+      else link.removeAttribute("aria-current");
+    }
+  };
+  // passive tells the browser that scrolling will not be blocked.
+  addEventListener("scroll", showPlace, { passive: true });
+  // Show the right place when the page opens on an anchor.
+  showPlace();
+
+  // The panel that shows why a line exists.
+  const why = document.querySelector(".why");
+  // One function for pointer, focus and touch.
+  const explain = (event) => {
+    // The event may come from a child of the line.
+    const line = event.target.closest?.("li[data-why]");
+    // textContent keeps the text as text, never as HTML.
+    if (line) why.textContent = line.dataset.why;
+  };
+  // One set of listeners per list, not one per line, keeps long files fast.
+  for (const list of document.querySelectorAll(".code")) {
+    // The first line can be reached with the Tab key.
+    list.firstElementChild?.setAttribute("tabindex", "0");
+    // The mouse shows the reason.
+    list.addEventListener("pointerover", explain);
+    // The keyboard focus shows it too.
+    list.addEventListener("focusin", explain);
+    // A tap on a phone does the same.
+    list.addEventListener("click", explain);
+    // Arrow keys walk through the lines.
+    list.addEventListener("keydown", (event) => {
+      // Down goes to the next line, up to the one before.
+      const step = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key];
+      // The line to move to, if there is one.
+      const next = step && event.target.closest("li")?.[step];
+      // Other keys keep their normal use.
+      if (!next) return;
+      // The arrow must not scroll the page as well.
+      event.preventDefault();
+      // Moving the focus also shows the reason, through focusin.
+      next.focus();
+    });
+  }
+})();
+</script><script>(() => {
+  // What the memory held on a day: the period whose start is not after the day and whose end is after it.
+  const D = JSON.parse(document.getElementById("sdata").textContent), $ = (id) => document.getElementById(id), T = D.t, DAY = 864e5, START = Date.UTC(2025, 8, 1);
+  const iso = (n) => new Date(START + n * DAY).toISOString().slice(0, 10), pos = (s) => (Date.parse(s) - START) / DAY;
+  const say = (s) => new Date(s + "T12:00:00Z").toLocaleDateString(D.lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const line = (el, pairs) => { el.replaceChildren(); pairs.forEach(([k, v], i) => { if (i) el.append(document.createElement("br")); const b = document.createElement("b"); b.textContent = k + ": "; el.append(b, v); }); };
+  function show() {
+    const n = +$("sd").value, day = iso(n), P = D.q[+$("sq").value].p, i = P.findIndex((p) => p.from <= day && (!p.to || p.to > day)), p = P[i];
+    $("sd-v").textContent = say(day);
+    $("sd").setAttribute("aria-valuetext", say(day));
+    $("smark").setAttribute("transform", `translate(${8 + n * 384 / 46} 0)`);
+    $("sbars").replaceChildren(...P.map((x, k) => { const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"), a = 8 + pos(x.from) * 384 / 46, b = 8 + Math.min(46, x.to ? pos(x.to) : 46) * 384 / 46;
+      const at = { x: a, y: 24, width: Math.max(3, b - a - 2), height: 30, rx: 6, fill: k === P.length - 1 ? "#6ee7b7" : "#a1a1aa", "fill-opacity": k === i ? .95 : .35 }; for (const q in at) r.setAttribute(q, at[q]); return r; }));
+    $("sa").textContent = p ? p.text : T.none;
+    if (!p) { $("sm").replaceChildren(); $("sn").textContent = ""; return; }
+    line($("sm"), [[T.src, p.src + (p.id ? " · " + p.id : "")], [T.since, say(p.from)], [T.was, i ? P[i - 1].text : T.first]]);
+    $("sn").textContent = p.to ? `${T.later} ${say(p.to)}.` : T.now;
+  }
+  $("sq").addEventListener("change", show); $("sd").addEventListener("input", show); show();
+})();</script></body></html>

@@ -12,6 +12,9 @@ ICONS SHIPPED in server/icons/kit.json
   associated documentation files, to deal in the Software without restriction, subject to the conditions of the MIT licence. The full
   text is the same as in LICENSE, with the copyright line above.
 
+FIGURE KIT
+  tools/figures.py, tools/page.css and tools/page.js come from the author's other repositories, MIT licence.
+
 TRADEMARKS
   The drawings in logo/* and mono/* are free to copy. The brands they show are not. Each name and logo belongs to its owner.
   Use a logo only to name that product, unmodified. No owner of a mark endorses or sponsors this project.

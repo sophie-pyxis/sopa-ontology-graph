@@ -2,6 +2,12 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Public page in English and Portuguese, with animated figures and a part where you pick a day.
+- README with figures, and its Portuguese version.
+- Demo: the change of builder on 30 September cites its right source, F008.
+
 ## 1.0.0
 
 First public version.

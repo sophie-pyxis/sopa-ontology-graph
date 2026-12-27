@@ -70,7 +70,7 @@ RELATIONS = [
     *[(NADIA, "designs", s, "F001", "2025-09-02", "") for s in (BP, CM, CG, SC, RT)],
     (OWEN, "builds", BP, "F001", "2025-09-02", ""), (OWEN, "builds", CG, "F001", "2025-09-02", ""),
     (MEI, "builds", CM, "F001", "2025-09-02", ""), (MEI, "builds", SC, "F001", "2025-09-02", ""),
-    (OWEN, "builds", RT, "F006", "2025-09-30", ""), (MEI, "builds", CG, "F006", "2025-09-30", ""),
+    (OWEN, "builds", RT, "F008", "2025-09-30", ""), (MEI, "builds", CG, "F008", "2025-09-30", ""),
     *[(s, "tracked_by", f"TIDE-{101 + i}", "F009", "2025-09-08", "") for i, s in enumerate((BP, CM, CG, SC, RT))],
     (P, "tracked_by", "TIDE-100", "F009", "2025-09-08", ""),
     (BP, "feeds", AB, "DEC-001", "2025-09-05", ""), (CM, "feeds", AB, "DEC-001", "2025-09-05", ""), (CM, "feeds", CT, "DEC-001", "2025-09-05", ""),

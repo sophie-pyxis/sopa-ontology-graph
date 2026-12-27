@@ -1,59 +1,58 @@
-# SOPA Ontology Graph
+**English** | [Português](README.pt-BR.md)
 
-**A local memory for your work that can say where a fact came from, since when it holds, and what it replaced.**
+![At night by a harbour, papers fall into a glowing pot of letter soup, and the steam becomes a constellation of linked facts](docs/img/hero.svg)
 
-SOPA stands for **S**hape-validated **O**ntology with **P**rovenance and **A**s-of facts:
+# SOPA: a memory that knows since when
 
-| Letter | What it means | What you get |
-|---|---|---|
-| **S**hape-validated | the graph is checked against rules, such as "one current role per person" | mistakes are listed, not hidden |
-| **O**ntology | people, sources, decisions and rules have types and typed relations | "who builds this?" is a lookup, not a guess |
-| **P**rovenance | every fact names its source | you can open the meeting or record behind an answer |
-| **A**s-of facts | every fact has a date, and a replaced fact stays as history | "what did we believe on 20 September?" has an answer |
+A local, open-source memory for AI assistants. It can say where a fact came from, since when it holds, and what it replaced.
 
-It runs on your machine as an MCP server. It also brings a visual engine (45 kinds of figure), builders for a daily panel, a weekly brief and a leadership agenda, and 12 skills.
+> **Open-source project** by Sophie Pyxis. The company in the demo, Quillhaven Logistics, its platform TIDE and all its people are fictional.
 
-> **The demo company is fictional.** Quillhaven Logistics, its platform TIDE, the people and all events are invented.
+**[Open the interactive page](https://sophie-pyxis.github.io/sopa-ontology-graph/)**, in English and in Portuguese: every figure, and a part where you pick a day and see what the memory knew then.
 
-```mermaid
-flowchart LR
-  subgraph W[Your workspace: plain files]
-    S[Sources<br/>meetings, messages, notes]
-    D[Decisions, ADRs, designs]
-  end
-  C[Charter<br/>the rules that win]
-  subgraph M[SOPA server, on your machine]
-    G[Knowledge graph<br/>facts, relations, history]
-    I[Search index<br/>words and meaning]
-    X[Ontology<br/>types, shapes, questions]
-  end
-  L[Your assistant<br/>any MCP client]
-  P[Panel, weekly brief,<br/>diagrams]
-  S --> I
-  D --> I
-  C --> I
-  X -- checks --> G
-  L -- asks --> G
-  L -- asks --> I
-  L -- writes a fact with its source --> G
-  G --> P
-```
+## In one minute
+
+You ask an assistant when a project opens. It answers at once: 24 November. The date moved two weeks ago, and the answer came from an old note.
+
+The old note is not the problem. It was right on its day. The problem is a memory that keeps sentences and loses their dates.
+
+SOPA keeps both. A new fact closes the old one and deletes nothing. So today's question gets today's answer, and "what did we believe on 20 September?" gets the answer of that day.
+
+![Five topics, each with an older and a newer answer; asked about 20 September, all five answers are different](docs/img/history.svg)
+
+The name says how: **S**hape-validated **O**ntology with **P**rovenance and **A**s-of facts.
+
+| Letter | In plain words |
+|---|---|
+| **S**hape-validated | The memory is checked against rules, such as "one current fact per topic". |
+| **O**ntology | People, sources and decisions have types, and their relations have names. |
+| **P**rovenance | Every fact names its source. Without one, it is refused. |
+| **A**s-of facts | Every fact has a date, and a replaced fact stays readable. |
+
+![One fact linked to its source, its date, the text it replaced and the check it passed](docs/img/anatomy.svg)
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/) on your PATH. It fetches Python and the libraries by itself. The page builders and the closed-artifact hook also use `python3` (3.11 or newer).
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetches Python and the libraries by itself. The page builders and one hook also use `python3`, 3.11 or newer.
 
-| Client | Command | Status |
+```bash
+npx plugins add sophie-pyxis/sopa-ontology-graph
+```
+
+That command serves Claude Code, Codex and VS Code. One client at a time:
+
+| Client | Command | Tested on macOS, from this address |
 |---|---|---|
-| Any tool the Agent Plugins CLI finds (Claude Code, Codex, VS Code and others) | `npx plugins add sophie-pyxis/sopa-ontology-graph` | **tested** for Claude Code and Codex. VS Code: the plugin was registered, VS Code itself was not opened |
-| Claude Code | `claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph` | **tested**: the server connected |
-| Codex | `codex plugin marketplace add sophie-pyxis/sopa-ontology-graph && codex plugin add sopa-ontology-graph@sopa` | **tested**: installed and the server listed; no chat was run |
-| Gemini CLI | `gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph` | **tested**: the server connected, 12 skills listed |
-| Any other MCP client | the configuration below | **tested** with a scripted MCP client that calls all 39 tools; no other app was tried |
+| Claude Code | `claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph` | yes: installed and connected |
+| Codex | `codex plugin marketplace add sophie-pyxis/sopa-ontology-graph && codex plugin add sopa-ontology-graph@sopa` | yes: installed and listed; no chat was run |
+| Gemini CLI | `gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph` | yes: installed and connected |
+| VS Code | `npx plugins add sophie-pyxis/sopa-ontology-graph -t vscode` | not tested: registered, VS Code was not opened |
+| Any other MCP client | the configuration below | with a scripted client that calls every tool |
 
-"Tested" means: installed on macOS from a local copy of this repository, with Claude Code 2.1.358, Codex 0.180.0, Gemini CLI 0.74.1 and the `plugins` CLI 1.3.10. **Not tested:** Windows, Linux, and the desktop apps of these clients.
+<details>
+<summary>Configuration for any other MCP client</summary>
 
-**Any other MCP client.** Clone the repository, then add this server. Put your own path in:
+Clone the repository and put your own path in:
 
 ```json
 {
@@ -68,40 +67,78 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) on your P
 
 This gives you the tools. The skills are plain folders in `skills/`: copy them to where your client looks for skills.
 
-**First start.** The server copies the demo to `~/.sopa/workspace` and downloads an embedding model of about 220 MB in the background. Answers work before the download ends; search by meaning joins when it is ready. Set `SOPA_NO_EMBED=1` to skip the model.
+</details>
+
+The first start copies the demo to `~/.sopa/workspace` and downloads an embedding model of about 220 MB in the background. Answers work before it ends. `SOPA_NO_EMBED=1` skips the model.
 
 ## Five minutes with the demo
 
-The demo reads as if today were Friday 17 October 2025. Ask your assistant these, in order:
+The demo reads as if today were 17 October 2025. Ask your assistant, in this order:
 
-1. **"Who builds Customs Gateway, and who built it on 20 September?"** Mei Tanaka today, Owen Baptiste then. The old relation was ended, not deleted.
+1. **"Who builds Customs Gateway, and who built it on 20 September?"** Mei Tanaka now, Owen Baptiste then.
 2. **"When does the pilot open? What was it before?"** 8 December 2025. It was 24 November, until decision DEC-005.
-3. **"Why did the reefer readings change from a stream to files?"** The answer cites ADR-0004 and the cost note F011.
-4. **"What could move the opening date?"** You get an inference, marked INFERRED, with the facts it rests on and a confidence of 0.7.
-5. **"Draw the initiative map."** `kb_diagram` renders it as an interactive page.
-6. **"Check the memory."** `kb_check` reports 0 errors, then answers its own list of questions.
+3. **"Why did the temperature readings change from a stream to files?"** The answer cites ADR-0004 and the cost note F011.
+4. **"What could move the opening date?"** An inference, marked as one, with the facts it rests on and a confidence of 0.7.
+5. **"Draw the initiative map."** An interactive figure.
+6. **"Check the memory."** No errors, and every one of its own questions answered.
 
-## Start your own memory
+To start your own memory, run this twice: the first time it writes a file for your names, the second time it builds an empty workspace.
 
 ```bash
 uv run --script server/kb.py init --empty
 ```
 
-The first run writes `~/.sopa/house.json`. Put your names in it: company, platform, people, sources. Run the same command again and it builds an empty workspace. Then restart your client. Nothing that exists is written over, and the demo stays where it is.
+## How it works
+
+![Your files and the charter feed the graph and the index inside the SOPA server; only the answers leave your computer](docs/img/parts.svg)
+
+![A new fact is checked, added as one line, and closes the old one](docs/img/saving.svg)
+
+![Weights in the ranking, from the charter down to raw sources](docs/img/authority.svg)
+
+## Written for literal readers too
+
+Much workplace writing hides its meaning in hints. Some readers decode them without effort. Many do not: people who read literally, people working in a second language, people who are tired.
+
+So SOPA says the request first, names what is ambiguous, uses full dates, gives one next step and marks a guess as a guess. The [nine rules](docs/neuroinclusive-design.md) are written down.
+
+![A vague request with three open questions beside a literal one with the request, the date and the reason](docs/img/literal.svg)
+
+## Results
+
+Measured on the demo by `python3 tools/build_site.py --measure`, which writes [docs/results.json](docs/results.json). `--check` compares this table with that file.
+
+| Measure | Value |
+|---|---|
+| Tools that answer over MCP | 39 |
+| Kinds of figure it can draw | 45 |
+| Skills | 12 |
+| Facts in the demo, current and replaced | 50 + 5 |
+| Questions the demo must answer, and does | 22 / 22 |
+| Errors in the check of the demo | 0 |
+| Self-test, checks passed | 24 / 24 |
+
+A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple computer. The demo is small, so read that as "fast enough to ask often", not as a benchmark.
+
+## Limits
+
+- Tested on macOS only. Windows and Linux are not tested.
+- The answers go to your assistant, and so to the company that runs its model. Keep out of the memory what that company must not see.
+- The check for passwords catches common forms, not all of them, and the files are not encrypted.
+- The memory is only as good as its sources. It keeps a wrong note as faithfully as a right one.
 
 ## Read more
 
-| Page | Answers |
+| Document | Answers |
 |---|---|
-| [Ontology](docs/ontology.md) | What types, relations, layers and shapes are there? |
+| [Ontology](docs/ontology.md) | Which types, relations, layers and checks are there? |
 | [Data schema](docs/data-schema.md) | What is in each file? |
 | [Tools](docs/tools.md) | What can the server do? |
 | [Skills](docs/skills.md) | What do the 12 skills do? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
-| [Privacy](docs/privacy.md) | What leaves my machine? |
-| [Contributing](CONTRIBUTING.md) | How do I change it? |
-| [Security](SECURITY.md) | How do I report a problem? |
+| [Privacy](docs/privacy.md) | What leaves my computer? |
+| [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How do I change it, or report a problem? |
 
-## Licence
+## Licence and credits
 
-MIT for the code and text: [LICENSE](LICENSE). Icons and trademarks: [NOTICE](NOTICE). AWS icons are not included; `python3 scripts/fetch_aws_icons.py` gets them from AWS if you want them.
+[MIT](LICENSE). Written by Sophie Pyxis. Icons and trademarks: [NOTICE](NOTICE). AWS icons are not included; `python3 scripts/fetch_aws_icons.py` gets them from AWS if you want them.
