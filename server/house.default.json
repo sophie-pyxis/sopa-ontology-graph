@@ -1,0 +1,201 @@
+{
+ "about": "The one place where names live. Copy it to ~/.sopa/house.json (or point SOPA_HOUSE at your file) and change what you need: your file is merged over this one, key by key. The company, the platform and every person below are fictional.",
+ "company": {
+  "name": "Quillhaven Logistics",
+  "short": "Quillhaven",
+  "about": "fictional port and freight operator"
+ },
+ "platform": {
+  "name": "TIDE",
+  "long": "Trusted Integrated Data Environment",
+  "about": "the data platform",
+  "repo": "tide"
+ },
+ "initiative": {
+  "name": "Shipper Pilot",
+  "tag": "[SP]",
+  "label": "shipper-pilot",
+  "about": "five sources and three shipper-facing data products, opened to a first group of shippers"
+ },
+ "owner": {
+  "name": "Nadia Reyes",
+  "first": "Nadia",
+  "role": "Principal Data Architect",
+  "language": "en"
+ },
+ "people": [
+  {
+   "name": "Nadia Reyes",
+   "first": "Nadia",
+   "role": "Principal Data Architect",
+   "ask": "design, access rules, the go or no-go on a design"
+  },
+  {
+   "name": "Tomas Lindqvist",
+   "first": "Tomas",
+   "role": "Enterprise Architect",
+   "ask": "platform choices and exceptions to a rule"
+  },
+  {
+   "name": "Priya Raman",
+   "first": "Priya",
+   "role": "Delivery Lead",
+   "ask": "scope, order and dates of the pilot"
+  },
+  {
+   "name": "Owen Baptiste",
+   "first": "Owen",
+   "role": "Data Engineer",
+   "ask": "Berth Planner and Reefer Telemetry"
+  },
+  {
+   "name": "Mei Tanaka",
+   "first": "Mei",
+   "role": "Data Engineer",
+   "ask": "Cargo Manifest, Customs Gateway and Shipper CRM"
+  },
+  {
+   "name": "Clara Duarte",
+   "first": "Clara",
+   "role": "Project Manager",
+   "ask": "the board, the calendar and the weekly brief"
+  },
+  {
+   "name": "Idris Vance",
+   "first": "Idris",
+   "role": "Shippers' Desk Lead",
+   "ask": "what shippers need, and acceptance"
+  },
+  {
+   "name": "Lena Hofmann",
+   "first": "Lena",
+   "role": "Database Administrator",
+   "ask": "read access and database load"
+  }
+ ],
+ "teams": {
+  "engineering": "Data Engineering",
+  "business": "Shippers' Desk"
+ },
+ "tracker": {
+  "system": "Jira",
+  "url": "https://tracker.example.com/browse/",
+  "keys": [
+   "TIDE",
+   "OPS"
+  ],
+  "main_key": "TIDE"
+ },
+ "sources": [
+  {
+   "id": "BP",
+   "name": "Berth Planner",
+   "aliases": [
+    "berth plan"
+   ],
+   "about": "vessel calls and berth windows"
+  },
+  {
+   "id": "CM",
+   "name": "Cargo Manifest",
+   "aliases": [
+    "manifest"
+   ],
+   "about": "what each vessel carries, line by line"
+  },
+  {
+   "id": "CG",
+   "name": "Customs Gateway",
+   "aliases": [
+    "customs feed"
+   ],
+   "about": "declaration status messages"
+  },
+  {
+   "id": "SC",
+   "name": "Shipper CRM",
+   "aliases": [
+    "CRM"
+   ],
+   "about": "shipper accounts and contacts"
+  },
+  {
+   "id": "RT",
+   "name": "Reefer Telemetry",
+   "aliases": [
+    "reefer feed",
+    "telemetry"
+   ],
+   "about": "temperature readings from refrigerated containers"
+  }
+ ],
+ "naming": {
+  "epic_separator": " / ",
+  "streams": [
+   "Shipper Pilot",
+   "Ingestion",
+   "Platform",
+   "Architecture",
+   "Data products",
+   "Measures",
+   "Governance"
+  ],
+  "themes": [
+   "Platform",
+   "Architecture",
+   "Governance",
+   "Data products",
+   "Measures",
+   "Reports",
+   "Access",
+   "All sources"
+  ],
+  "substreams": {
+   "Cargo Manifest": [
+    "corrections"
+   ]
+  },
+  "steps": [
+   "Scope and design",
+   "Connect",
+   "Land",
+   "Conform",
+   "Publish",
+   "Acceptance"
+  ],
+  "measure_types": [
+   "Usage",
+   "Cost",
+   "Health",
+   "Data quality"
+  ]
+ },
+ "charter": {
+  "name": "charter",
+  "path": "",
+  "branch": "main"
+ },
+ "review": {
+  "design": "design review",
+  "leadership": "leadership review"
+ },
+ "weekly": {
+  "audience": "Project Manager",
+  "weekday": 1
+ },
+ "panel": {
+  "title": "My TIDE panel",
+  "hours_per_week": 40
+ },
+ "clock": {
+  "timezone": "UTC"
+ },
+ "comms": {
+  "variant": "UK",
+  "timezone_label": "UTC"
+ },
+ "workspace": {
+  "path": "",
+  "seed": "demo"
+ }
+}

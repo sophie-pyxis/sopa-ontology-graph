@@ -1,0 +1,88 @@
+{
+ "title": "Every source climbs the same six steps",
+ "subtitle": "The step names come from the house profile",
+ "represents": "the steps of a source, in order, and what ends each one",
+ "layout": "flow",
+ "nodes": [
+  {
+   "id": "s0",
+   "label": "[[naming.steps.0]]",
+   "sub": "design accepted at the [[review.design]]",
+   "kind": "decision",
+   "col": 0,
+   "row": 0
+  },
+  {
+   "id": "s1",
+   "label": "[[naming.steps.1]]",
+   "sub": "read access works from the platform",
+   "kind": "ingestion",
+   "col": 1,
+   "row": 0
+  },
+  {
+   "id": "s2",
+   "label": "[[naming.steps.2]]",
+   "sub": "originals arrive and are kept",
+   "kind": "bronze",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "s3",
+   "label": "[[naming.steps.3]]",
+   "sub": "checked, one key, one time zone",
+   "kind": "silver",
+   "col": 3,
+   "row": 0
+  },
+  {
+   "id": "s4",
+   "label": "[[naming.steps.4]]",
+   "sub": "a product reads it",
+   "kind": "gold",
+   "col": 4,
+   "row": 0
+  },
+  {
+   "id": "s5",
+   "label": "[[naming.steps.5]]",
+   "sub": "[[teams.business]] says it is right",
+   "kind": "consumer",
+   "col": 5,
+   "row": 0
+  }
+ ],
+ "edges": [
+  {
+   "from": "s0",
+   "to": "s1",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "s1",
+   "to": "s2",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "s2",
+   "to": "s3",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "s3",
+   "to": "s4",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "s4",
+   "to": "s5",
+   "label": "",
+   "kind": "data"
+  }
+ ]
+}

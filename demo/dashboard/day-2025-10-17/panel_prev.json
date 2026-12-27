@@ -1,0 +1,2417 @@
+{
+ "as_of": "2025-10-16",
+ "updated": "16 Oct 08:00",
+ "tz": "UTC",
+ "sources": [
+  "Jira",
+  "calendar",
+  "card plan",
+  "notes of the day"
+ ],
+ "stale": [],
+ "me": {
+  "hours_per_week": 40,
+  "time_off": [
+   [
+    "2025-11-06",
+    "2025-11-07"
+   ]
+  ],
+  "holidays": []
+ },
+ "issues": [
+  {
+   "key": "TIDE-100",
+   "summary": "TIDE / Shipper Pilot / Governance",
+   "status": "prog",
+   "due": null,
+   "type": "epic",
+   "hours": null,
+   "start": null,
+   "end": null,
+   "board": false
+  },
+  {
+   "key": "TIDE-120",
+   "summary": "[SP] Cargo Manifest — Scope and design: Design B, cargo lines",
+   "status": "prog",
+   "due": "2025-10-15",
+   "type": "task",
+   "hours": 6,
+   "start": "2025-10-08",
+   "end": "2025-10-15",
+   "board": true
+  },
+  {
+   "key": "TIDE-126",
+   "summary": "[SP] Customs Gateway — Scope and design: Design B, Clearance Tracker",
+   "status": "todo",
+   "due": "2025-10-29",
+   "type": "task",
+   "hours": 12,
+   "start": "2025-10-22",
+   "end": "2025-10-29",
+   "board": true
+  },
+  {
+   "key": "TIDE-128",
+   "summary": "[SP] Shipper CRM — Scope and design: Design B, view per shipper",
+   "status": "todo",
+   "due": "2025-10-31",
+   "type": "task",
+   "hours": 8,
+   "start": "2025-10-27",
+   "end": "2025-10-31",
+   "board": true
+  },
+  {
+   "key": "TIDE-131",
+   "summary": "[SP] Reefer Telemetry — Scope and design: version 2",
+   "status": "prog",
+   "due": "2025-10-21",
+   "type": "task",
+   "hours": 10,
+   "start": "2025-10-13",
+   "end": "2025-10-21",
+   "board": true
+  },
+  {
+   "key": "TIDE-132",
+   "summary": "[SP] Reefer Telemetry — Scope and design: Design B, Cold Chain Report",
+   "status": "todo",
+   "due": "2025-10-31",
+   "type": "task",
+   "hours": 14,
+   "start": "2025-10-27",
+   "end": "2025-11-04",
+   "board": true
+  },
+  {
+   "key": "TIDE-141",
+   "summary": "[SP] Governance — Access rule per shipper: who sees which container",
+   "status": "todo",
+   "due": "2025-11-12",
+   "type": "task",
+   "hours": 10,
+   "start": "2025-11-03",
+   "end": "2025-11-12",
+   "board": true
+  },
+  {
+   "key": "TIDE-142",
+   "summary": "[SP] Governance — Design review: agendas for October",
+   "status": "todo",
+   "due": "2025-10-31",
+   "type": "task",
+   "hours": 8,
+   "start": "2025-10-01",
+   "end": "2025-10-31",
+   "board": true
+  },
+  {
+   "key": "TIDE-143",
+   "summary": "[SP] Measures — Definition: minutes outside the range",
+   "status": "todo",
+   "due": "2025-11-07",
+   "type": "task",
+   "hours": 6,
+   "start": "2025-11-03",
+   "end": "2025-11-07",
+   "board": true
+  },
+  {
+   "key": "TIDE-144",
+   "summary": "[SP] Measures — Usage: what we count in the first month",
+   "status": "todo",
+   "due": "2025-12-04",
+   "type": "task",
+   "hours": 5,
+   "start": "2025-11-24",
+   "end": "2025-12-04",
+   "board": true
+  },
+  {
+   "key": "TIDE-146",
+   "summary": "[SP] Platform — Architecture page: redraw the reefer part",
+   "status": "todo",
+   "due": null,
+   "type": "task",
+   "hours": 4,
+   "start": null,
+   "end": null,
+   "board": true
+  },
+  {
+   "key": "TIDE-130",
+   "summary": "[SP] Reefer Telemetry — Scope and design: sample of files checked",
+   "status": "prog",
+   "due": "2025-10-16",
+   "type": "task",
+   "hours": 5,
+   "start": "2025-10-13",
+   "end": "2025-10-16",
+   "board": true
+  }
+ ],
+ "epics": {
+  "TIDE-101": "Berth Planner",
+  "TIDE-102": "Cargo Manifest",
+  "TIDE-103": "Customs Gateway",
+  "TIDE-104": "Shipper CRM",
+  "TIDE-105": "Reefer Telemetry"
+ },
+ "cards": {
+  "TIDE-120": {
+   "hours": 6,
+   "start": "2025-10-08",
+   "end": "2025-10-15",
+   "ep": "TIDE-102",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Cargo Manifest — Scope and design: Design B, cargo lines"
+  },
+  "TIDE-131": {
+   "hours": 10,
+   "start": "2025-10-13",
+   "end": "2025-10-21",
+   "ep": "TIDE-105",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Reefer Telemetry — Scope and design: version 2"
+  },
+  "TIDE-126": {
+   "hours": 12,
+   "start": "2025-10-22",
+   "end": "2025-10-29",
+   "ep": "TIDE-103",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Customs Gateway — Scope and design: Design B, Clearance Tracker"
+  },
+  "TIDE-128": {
+   "hours": 8,
+   "start": "2025-10-27",
+   "end": "2025-10-31",
+   "ep": "TIDE-104",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Shipper CRM — Scope and design: Design B, view per shipper"
+  },
+  "TIDE-132": {
+   "hours": 14,
+   "start": "2025-10-27",
+   "end": "2025-11-04",
+   "ep": "TIDE-105",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Reefer Telemetry — Scope and design: Design B, Cold Chain Report"
+  },
+  "TIDE-118": {
+   "hours": 16,
+   "start": "2025-10-06",
+   "end": "2025-10-22",
+   "ep": "TIDE-102",
+   "st": "Conform",
+   "owner": "mei",
+   "t": "[SP] Cargo Manifest — Conform: check digit and quarantine"
+  },
+  "TIDE-119": {
+   "hours": 12,
+   "start": "2025-10-23",
+   "end": "2025-10-31",
+   "ep": "TIDE-102",
+   "st": "Publish",
+   "owner": "mei",
+   "t": "[SP] Cargo Manifest — Publish: cargo lines for the products"
+  },
+  "TIDE-121": {
+   "hours": 4,
+   "start": "2025-11-17",
+   "end": "2025-11-21",
+   "ep": "TIDE-102",
+   "st": "Acceptance",
+   "owner": "idris",
+   "t": "[SP] Cargo Manifest — Acceptance: two real shipments"
+  },
+  "TIDE-124": {
+   "hours": 14,
+   "start": "2025-10-08",
+   "end": "2025-10-21",
+   "ep": "TIDE-103",
+   "st": "Land",
+   "owner": "mei",
+   "t": "[SP] Customs Gateway — Land: keep every message once"
+  },
+  "TIDE-125": {
+   "hours": 16,
+   "start": "2025-10-22",
+   "end": "2025-10-31",
+   "ep": "TIDE-103",
+   "st": "Conform",
+   "owner": "mei",
+   "t": "[SP] Customs Gateway — Conform: latest status per declaration"
+  },
+  "TIDE-127": {
+   "hours": 12,
+   "start": "2025-11-03",
+   "end": "2025-11-14",
+   "ep": "TIDE-103",
+   "st": "Publish",
+   "owner": "mei",
+   "t": "[SP] Customs Gateway — Publish: Clearance Tracker feed"
+  },
+  "TIDE-129": {
+   "hours": 4,
+   "start": "2025-11-18",
+   "end": "2025-11-24",
+   "ep": "TIDE-103",
+   "st": "Acceptance",
+   "owner": "idris",
+   "t": "[SP] Customs Gateway — Acceptance: two real shipments"
+  },
+  "TIDE-134": {
+   "hours": 6,
+   "start": "2025-10-22",
+   "end": "2025-10-24",
+   "ep": "TIDE-104",
+   "st": "Connect",
+   "owner": "mei",
+   "t": "[SP] Shipper CRM — Connect: first read of two tables"
+  },
+  "TIDE-135": {
+   "hours": 8,
+   "start": "2025-10-27",
+   "end": "2025-11-03",
+   "ep": "TIDE-104",
+   "st": "Land",
+   "owner": "mei",
+   "t": "[SP] Shipper CRM — Land: accounts and contacts"
+  },
+  "TIDE-136": {
+   "hours": 10,
+   "start": "2025-11-04",
+   "end": "2025-11-10",
+   "ep": "TIDE-104",
+   "st": "Conform",
+   "owner": "mei",
+   "t": "[SP] Shipper CRM — Conform: one account per shipper"
+  },
+  "TIDE-137": {
+   "hours": 8,
+   "start": "2025-11-10",
+   "end": "2025-11-14",
+   "ep": "TIDE-104",
+   "st": "Publish",
+   "owner": "owen",
+   "t": "[SP] Shipper CRM — Publish: names for Arrival Board"
+  },
+  "TIDE-138": {
+   "hours": 8,
+   "start": "2025-10-22",
+   "end": "2025-10-28",
+   "ep": "TIDE-105",
+   "st": "Connect",
+   "owner": "owen",
+   "t": "[SP] Reefer Telemetry — Connect: file drop every 15 minutes"
+  },
+  "TIDE-139": {
+   "hours": 16,
+   "start": "2025-10-29",
+   "end": "2025-11-05",
+   "ep": "TIDE-105",
+   "st": "Land",
+   "owner": "owen",
+   "t": "[SP] Reefer Telemetry — Land: readings in the order measured"
+  },
+  "TIDE-140": {
+   "hours": 14,
+   "start": "2025-11-05",
+   "end": "2025-11-11",
+   "ep": "TIDE-105",
+   "st": "Conform",
+   "owner": "owen",
+   "t": "[SP] Reefer Telemetry — Conform: minutes outside the range"
+  },
+  "TIDE-147": {
+   "hours": 12,
+   "start": "2025-11-11",
+   "end": "2025-11-14",
+   "ep": "TIDE-105",
+   "st": "Publish",
+   "owner": "owen",
+   "t": "[SP] Reefer Telemetry — Publish: Cold Chain Report feed"
+  },
+  "TIDE-148": {
+   "hours": 4,
+   "start": "2025-11-19",
+   "end": "2025-11-25",
+   "ep": "TIDE-105",
+   "st": "Acceptance",
+   "owner": "",
+   "t": "[SP] Reefer Telemetry — Acceptance: two real shipments"
+  },
+  "TIDE-149": {
+   "hours": 4,
+   "start": "2025-10-20",
+   "end": "2025-10-24",
+   "ep": "TIDE-101",
+   "st": "Acceptance",
+   "owner": "idris",
+   "t": "[SP] Berth Planner — Acceptance: two real shipments"
+  },
+  "TIDE-150": {
+   "hours": 6,
+   "start": "2025-10-14",
+   "end": "2025-10-20",
+   "ep": "TIDE-101",
+   "st": "Publish",
+   "owner": "owen",
+   "t": "[SP] Berth Planner — Publish: show the age of the last file"
+  },
+  "TIDE-151": {
+   "hours": 3,
+   "start": "2025-11-20",
+   "end": "2025-11-26",
+   "ep": "TIDE-104",
+   "st": "Acceptance",
+   "owner": "",
+   "t": "[SP] Shipper CRM — Acceptance: the names shippers see"
+  },
+  "TIDE-141": {
+   "hours": 10,
+   "start": "2025-11-03",
+   "end": "2025-11-12",
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "nadia",
+   "t": "[SP] Governance — Access rule per shipper: who sees which container"
+  },
+  "TIDE-142": {
+   "hours": 8,
+   "start": "2025-10-01",
+   "end": "2025-10-31",
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "nadia",
+   "t": "[SP] Governance — Design review: agendas for October"
+  },
+  "TIDE-143": {
+   "hours": 6,
+   "start": "2025-11-03",
+   "end": "2025-11-07",
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "nadia",
+   "t": "[SP] Measures — Definition: minutes outside the range"
+  },
+  "TIDE-144": {
+   "hours": 5,
+   "start": "2025-11-24",
+   "end": "2025-12-04",
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "nadia",
+   "t": "[SP] Measures — Usage: what we count in the first month"
+  },
+  "TIDE-145": {
+   "hours": 8,
+   "start": "2025-11-17",
+   "end": "2025-12-05",
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "priya",
+   "t": "[SP] Data products — Opening checklist"
+  },
+  "TIDE-146": {
+   "hours": 4,
+   "start": null,
+   "end": null,
+   "ep": "TIDE-100",
+   "st": "",
+   "owner": "nadia",
+   "t": "[SP] Platform — Architecture page: redraw the reefer part"
+  },
+  "TIDE-123": {
+   "hours": 6,
+   "start": "2025-10-09",
+   "end": "2025-10-17",
+   "ep": "TIDE-102",
+   "st": "Conform",
+   "owner": "mei",
+   "t": "[SP] Cargo Manifest — Conform: voyage number"
+  },
+  "TIDE-130": {
+   "hours": 5,
+   "start": "2025-10-13",
+   "end": "2025-10-16",
+   "ep": "TIDE-105",
+   "st": "Scope and design",
+   "owner": "nadia",
+   "t": "[SP] Reefer Telemetry — Scope and design: sample of files checked"
+  }
+ },
+ "initiative": {
+  "cards": 32,
+  "hours": 279,
+  "by_owner": {},
+  "in_progress": 7,
+  "done": 17
+ },
+ "sources_progress": [],
+ "steps": [
+  "Scope and design",
+  "Connect",
+  "Land",
+  "Conform",
+  "Publish",
+  "Acceptance"
+ ],
+ "source_done": {
+  "Berth Planner": 7,
+  "Cargo Manifest": 4,
+  "Customs Gateway": 2,
+  "Shipper CRM": 1,
+  "Reefer Telemetry": 1
+ },
+ "waiting_on_me": [],
+ "waiting_on_others": [],
+ "agenda": [],
+ "milestones": [
+  {
+   "date": "2025-10-21",
+   "label": "Design review: Reefer Telemetry"
+  },
+  {
+   "date": "2025-10-31",
+   "label": "Cargo Manifest published"
+  },
+  {
+   "date": "2025-11-14",
+   "label": "All five sources published"
+  },
+  {
+   "date": "2025-11-26",
+   "label": "Three products accepted"
+  },
+  {
+   "date": "2025-11-28",
+   "label": "Live is frozen"
+  },
+  {
+   "date": "2025-12-08",
+   "label": "The pilot opens"
+  }
+ ],
+ "people": [
+  {
+   "name": "Nadia Reyes",
+   "role": "Principal Data Architect",
+   "ask": "the design of the data, who may read it, the go or no-go on a design",
+   "ring": 1
+  },
+  {
+   "name": "Tomas Lindqvist",
+   "role": "Enterprise Architect",
+   "ask": "platform choices and exceptions to the charter",
+   "ring": 1
+  },
+  {
+   "name": "Priya Raman",
+   "role": "Delivery Lead",
+   "ask": "scope, order and dates of the pilot",
+   "ring": 1
+  },
+  {
+   "name": "Idris Vance",
+   "role": "Shippers' Desk Lead",
+   "ask": "what shippers need, and the acceptance of a product",
+   "ring": 1
+  },
+  {
+   "name": "Owen Baptiste",
+   "role": "Data Engineer",
+   "ask": "Berth Planner and Reefer Telemetry",
+   "ring": 2
+  },
+  {
+   "name": "Mei Tanaka",
+   "role": "Data Engineer",
+   "ask": "Cargo Manifest, Customs Gateway and Shipper CRM",
+   "ring": 2
+  },
+  {
+   "name": "Clara Duarte",
+   "role": "Project Manager",
+   "ask": "the board, the calendar and the weekly brief",
+   "ring": 2
+  },
+  {
+   "name": "Lena Hofmann",
+   "role": "Database Administrator",
+   "ask": "read access and the load on a database",
+   "ring": 2
+  }
+ ],
+ "changes": [
+  "TIDE-124: now in progress"
+ ],
+ "completed": {
+  "kind": {
+   "OPS-40": "before",
+   "TIDE-114": "reorg",
+   "TIDE-115": "reorg"
+  },
+  "note": {
+   "OPS-40": "Closed before the pilot had a plan",
+   "TIDE-114": "Not needed: the readings arrive as files (ADR-0004)",
+   "TIDE-115": "Out of the pilot (DEC-006)"
+  },
+  "outside": [
+   "**Names for the two port times**, agreed with the Shippers' Desk on 10 October.",
+   "**Three product descriptions** in the words of a shipper, 11 September."
+  ],
+  "numbers": [
+   "**Decisions recorded:** three ADRs and two DEC pages since 2 September."
+  ]
+ },
+ "sections": [
+  {
+   "id": "me",
+   "priv": true,
+   "title": "Your role here",
+   "lead": "What the role is, what people bring to you, and what is not yours.",
+   "blocks": [
+    {
+     "dl": [
+      [
+       "Your title",
+       "Principal Data Architect. You answer for the design of the data and for who may read it."
+      ],
+      [
+       "What you decide",
+       "The go or no-go on a design, the rules that hold for every source, and who reads raw data."
+      ],
+      [
+       "What you do not decide",
+       "Dates and scope (Delivery Lead), exceptions to the charter (Enterprise Architect), acceptance (Shippers' Desk)."
+      ],
+      [
+       "How people see the role (reading)",
+       "The person who gives a clear answer with a reason. Confidence: medium. It rests on entries from seven people."
+      ],
+      [
+       "What would change this reading",
+       "Builders who start without a design, or designs that come back twice for the same reason."
+      ]
+     ]
+    },
+    {
+     "h": "Your best hours",
+     "p": [
+      "Tuesday and Thursday mornings are kept for design work. Thursday 23 October has no meeting at all."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scripts",
+   "title": "Ready-made scripts",
+   "lead": "Sentences you can use as they are. Each has one request and one date.",
+   "blocks": [
+    {
+     "h": "Asking for comments on a design",
+     "p": [
+      "“Version 2 of the Reefer Telemetry design is ready. Please send your comments on sections 4 and 7 by Monday 20 October, 15:00. The review is on Tuesday 21 October, 10:00.”"
+     ]
+    },
+    {
+     "h": "Saying not yet",
+     "p": [
+      "“Not yet. The rule for late blocks is not written. I will write it by Monday 20 October, and then we can decide.”"
+     ]
+    },
+    {
+     "h": "Asking what somebody means",
+     "p": [
+      "“I can read this in two ways: the last file, or the last reading. Which one do you mean?”"
+     ]
+    },
+    {
+     "h": "Giving an early warning",
+     "p": [
+      "“The design of Clearance Tracker may change. I will know by Friday 24 October. No date moves today.”"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weekly",
+   "title": "The weekly report",
+   "lead": "One page for the Project Manager: decisions first, then dates, then risks.",
+   "blocks": [
+    {
+     "p": [
+      "Clara Duarte checks the dates against the board and sends the block to the pilot group.",
+      "The page is built with the same data as this panel, so the numbers agree. It is written on its own day, or when you ask for it."
+     ],
+     "ul": [
+      "Your part: read the lines, and check that each one is true today.",
+      "Not your part: the layout, and the list of readers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deadlines_txt",
+   "title": "How to read the dates",
+   "blocks": [
+    {
+     "p": [
+      "A due date is the last day on which the card may close. A milestone is a date on which something must be true for the whole pilot.",
+      "The review of 21 October has a second date, 24 October. The plan holds with either of them."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week_txt",
+   "title": "What each meeting is for",
+   "blocks": [
+    {
+     "dl": [
+      [
+       "Reefer Telemetry: walk through version 2, Friday 14:00",
+       "You leave with a list of odd cases."
+      ],
+      [
+       "Design review, Tuesday 10:00",
+       "You give the go or no-go, and say the reason in one sentence."
+      ],
+      [
+       "Leadership review, Wednesday 11:00",
+       "You answer one question: does the opening date hold?"
+      ],
+      [
+       "Shippers' Desk, Wednesday 16:00",
+       "You ask Idris Vance which shippers have two account numbers."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "load_txt",
+   "title": "What to do when a week is too full",
+   "blocks": [
+    {
+     "p": [
+      "Move the card that nobody waits for. This month that is the measure of usage: it is due in December.",
+      "A week with a design review has two hours less for writing. Count them before you accept a new card."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "The plan, explained",
+   "lead": "Five sources, three products, one opening date.",
+   "blocks": [
+    {
+     "p": [
+      "The pilot answers three questions that shippers ask: when does my vessel berth, was my cargo kept cold, and where are my papers.",
+      "Every source takes six steps: Scope and design, Connect, Land, Conform, Publish, Acceptance. A step ends when its exit check passes."
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Date",
+       "What must be true"
+      ],
+      "rows": [
+       [
+        "21 October 2025",
+        "The Reefer Telemetry design has a go"
+       ],
+       [
+        "31 October 2025",
+        "Cargo Manifest is published and Customs Gateway is conformed"
+       ],
+       [
+        "14 November 2025",
+        "All five sources are published"
+       ],
+       [
+        "26 November 2025",
+        "The Shippers' Desk has accepted the three products"
+       ],
+       [
+        "28 November 2025",
+        "Live is frozen"
+       ],
+       [
+        "8 December 2025",
+        "The pilot opens to eight shippers"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sources_txt",
+   "title": "The sources, one by one",
+   "lead": "What each source is, where it stands, and its cards by step.",
+   "blocks": [
+    {
+     "h": "Berth Planner",
+     "p": [
+      "Vessel calls and berth windows. One file an hour, at minute 10. Live since 10 October 2025."
+     ],
+     "lane": "TIDE-101"
+    },
+    {
+     "h": "Cargo Manifest",
+     "p": [
+      "What each vessel carries, line by line. A correction arrives as a full new manifest, and the newest one wins."
+     ],
+     "lane": "TIDE-102"
+    },
+    {
+     "h": "Customs Gateway",
+     "p": [
+      "Status messages of customs declarations. About 3 in 100 messages are repeats, and they must be removed."
+     ],
+     "lane": "TIDE-103"
+    },
+    {
+     "h": "Shipper CRM",
+     "p": [
+      "Shipper accounts and one contact e-mail each. It can start late without moving the opening date."
+     ],
+     "lane": "TIDE-104"
+    },
+    {
+     "h": "Reefer Telemetry",
+     "p": [
+      "Temperature readings of about 1,900 refrigerated containers, in files every 15 minutes. It is the only source still in design."
+     ],
+     "lane": "TIDE-105"
+    }
+   ]
+  },
+  {
+   "id": "kpis",
+   "title": "The measures",
+   "lead": "What will be counted, and from when. Before that day the page says that it does not report yet.",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Measure",
+       "What it counts",
+       "From when"
+      ],
+      "rows": [
+       [
+        "Shippers who open a product",
+        "accounts with at least one visit in a week",
+        "8 December 2025"
+       ],
+       [
+        "Age of the data",
+        "minutes since the last good file, per source",
+        "live for Berth Planner since 10 October 2025"
+       ],
+       [
+        "Rows in quarantine",
+        "rows kept aside by a check, per day",
+        "Cargo Manifest, in staging"
+       ],
+       [
+        "Calls to the Shippers' Desk",
+        "calls about berth, cold chain or papers",
+        "needs a first count before the opening"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "politics",
+   "priv": true,
+   "title": "Who wants what at the moment",
+   "lead": "Interests, not characters. Every line is a reading and says what it rests on.",
+   "blocks": [
+    {
+     "dl": [
+      [
+       "The date",
+       "Priya Raman needs 8 December to hold. She moved it once, on 14 October. Confidence: high."
+      ],
+      [
+       "The desk",
+       "Idris Vance needs fewer calls. A page that says who has to act next helps him most. Confidence: medium to high."
+      ],
+      [
+       "The rules",
+       "Tomas Lindqvist needs designs that need no exception. Three of yours did not. Confidence: medium."
+      ],
+      [
+       "The build",
+       "Mei Tanaka has three sources, and two of them are due in the same ten days. Confidence: medium."
+      ]
+     ]
+    },
+    {
+     "h": "What this means for you",
+     "p": [
+      "Your next move is the same for all four: a clear go on 21 October, with the reason in one sentence."
+     ],
+     "note": "What would change this reading: a second move of the opening date, or a design that needs an exception."
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Questions to ask this week",
+   "lead": "One per person, at the right moment.",
+   "blocks": [
+    {
+     "ol": [
+      "**Idris Vance, Wednesday:** which shippers have more than one account number?",
+      "**Priya Raman, by Friday 24 October:** how long must a temperature history stay available?",
+      "**Owen Baptiste, today:** which late block would surprise a shipper most?",
+      "**Mei Tanaka, today:** do the 41 rows come from one terminal or from several?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decisions",
+   "title": "Decisions and facts that hold today",
+   "lead": "The newest one wins. The older one is kept as history.",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Since",
+       "What holds",
+       "Where it is written"
+      ],
+      "rows": [
+       [
+        "14 October 2025",
+        "The pilot opens on 8 December 2025. Before: 24 November.",
+        "DEC-005"
+       ],
+       [
+        "15 October 2025",
+        "No e-mail alerts in the pilot",
+        "DEC-006"
+       ],
+       [
+        "9 October 2025",
+        "Products show only the latest customs status",
+        "DEC-004"
+       ],
+       [
+        "8 October 2025",
+        "Reefer readings arrive as files every 15 minutes. Before: a stream.",
+        "ADR-0004"
+       ],
+       [
+        "2 October 2025",
+        "Eight shippers in the first group. Before: twelve.",
+        "DEC-003"
+       ],
+       [
+        "23 September 2025",
+        "Times are stored in UTC, with the port offset",
+        "ADR-0005"
+       ],
+       [
+        "18 September 2025",
+        "One container key in every source",
+        "ADR-0003"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "risks",
+   "title": "Risks and open questions",
+   "lead": "Each risk says how it would be noticed.",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Risk",
+       "How it would be noticed",
+       "What happens then",
+       "Owner"
+      ],
+      "rows": [
+       [
+        "The reefer design gets no go on 21 October",
+        "the review ends without a go",
+        "a second review on 24 October",
+        "Principal Data Architect"
+       ],
+       [
+        "Repeated customs messages are counted twice",
+        "the daily count differs from the count of the gateway",
+        "stop the load, remove the repeats, load again",
+        "Data Engineer"
+       ],
+       [
+        "A shipper sees the cargo of another shipper",
+        "the test account shows a foreign container",
+        "close Arrival Board until the rule is fixed",
+        "Principal Data Architect"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open questions",
+     "ul": [
+      "Which of the eight shippers have more than one account number?",
+      "How long must a temperature history stay available?",
+      "Does Customs Gateway send a message when a declaration is withdrawn?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "artifacts",
+   "title": "Where everything is",
+   "lead": "The register says which pages a routine may write. The rest stays as it is.",
+   "blocks": [
+    {
+     "h": "Other places",
+     "ul": [
+      "Decisions and facts: the memory of the plugin, folder `analysis/`.",
+      "Designs and ADRs: the platform repository, folder `docs/`.",
+      "The state of a card: the tracker, and nowhere else."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glossary",
+   "title": "Glossary",
+   "lead": "One word, one meaning.",
+   "blocks": [
+    {
+     "dl": [
+      [
+       "Berthing time",
+       "The moment the ropes are tied."
+      ],
+      [
+       "Arrival time",
+       "The moment the vessel reaches the pilot station."
+      ],
+      [
+       "Quarantine",
+       "A place for rows that fail a check. They are kept and not used."
+      ],
+      [
+       "Conform",
+       "Make the data of one source fit the shared rules: keys, times, names."
+      ],
+      [
+       "Reefer",
+       "A refrigerated container."
+      ],
+      [
+       "Freshness",
+       "The age of the newest good file at the moment of reading."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules and short names",
+   "lead": "What the team agreed. A rule that does not fit is discussed, not worked around.",
+   "blocks": [
+    {
+     "h": "What we keep to",
+     "ul": [
+      "A message that asks for something says who, what and by which date, in its first sentence.",
+      "A design goes to the review on a Tuesday. Comments close the day before.",
+      "A step ends when its exit check passes.",
+      "A sentence that can be read in two ways gets a question.",
+      "Live changes only after one full night of green checks in staging."
+     ]
+    },
+    {
+     "h": "Short names",
+     "table": {
+      "head": [
+       "Name",
+       "What it is"
+      ],
+      "rows": [
+       [
+        "[SP]",
+        "A card of the Shipper Pilot"
+       ],
+       [
+        "ADR",
+        "A record of one architecture decision"
+       ],
+       [
+        "Design A",
+        "From the source to conformed data"
+       ],
+       [
+        "Design B",
+        "The published products"
+       ],
+       [
+        "Sandbox, staging, live",
+        "The three environments, in the order a change takes them"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How this panel is made",
+   "lead": "A routine reads, a builder draws, and nothing here is typed twice.",
+   "blocks": [
+    {
+     "p": [
+      "The tracker and the calendar are read once. The notes of the day add only what changed. Every number on the page is computed from those files.",
+      "“Fact” marks what can be counted. “Reading” marks an interpretation, with its confidence and with what would change it.",
+      "The meeting mode hides every personal part before you share your screen."
+     ]
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "date": "2025-09-30",
+   "title": "Builders (who builds what)",
+   "summary": "The builders shared out the work on the open sources.",
+   "decided": [
+    "Mei Tanaka takes Customs Gateway.",
+    "Owen Baptiste starts Reefer Telemetry."
+   ],
+   "for_me": [
+    "Bring the Customs Gateway design to the next review."
+   ],
+   "for_others": [
+    "Owen: read the first reefer design."
+   ],
+   "tone": 1,
+   "reading": "The shared container key made it easy to move a source from one person to another.",
+   "outcome_for_me": "good"
+  },
+  {
+   "date": "2025-10-07",
+   "title": "Design review (two designs)",
+   "summary": "Customs Gateway and Shipper CRM were reviewed. The cost of the reefer stream was shown.",
+   "decided": [
+    "Both designs have a go.",
+    "The reefer feed is looked at again before the build starts."
+   ],
+   "for_me": [
+    "Compare the stream with files every 15 minutes."
+   ],
+   "for_others": [
+    "Owen: write down the cost of both."
+   ],
+   "tone": 2,
+   "reading": "The Enterprise Architect approved a design without a question. The group accepted the doubt about the stream calmly.",
+   "outcome_for_me": "good"
+  },
+  {
+   "date": "2025-10-10",
+   "title": "Products walk-through",
+   "summary": "The three products were shown to the Shippers' Desk.",
+   "decided": [
+    "The word arrival is replaced by two names: berthing time and arrival time.",
+    "Clearance Tracker says who has to act next."
+   ],
+   "for_me": [
+    "Write both names in the glossary."
+   ],
+   "for_others": [
+    "Idris: bring two real shipments for each product."
+   ],
+   "tone": 2,
+   "reading": "The desk saw its own daily work on the page.",
+   "outcome_for_me": "good"
+  },
+  {
+   "date": "2025-10-14",
+   "title": "Design review (the opening date)",
+   "summary": "The change of the reefer feed was linked to the plan.",
+   "decided": [
+    "The pilot opens on 8 December 2025.",
+    "Live is frozen from 28 November 2025."
+   ],
+   "for_me": [
+    "Send version 2 of the reefer design by 20 October."
+   ],
+   "for_others": [
+    "Owen: finish the file version by 17 October.",
+    "Clara: tell the eight shippers the new date."
+   ],
+   "tone": 0,
+   "reading": "The tone was calm. The Delivery Lead asked for earlier warnings.",
+   "outcome_for_me": "neutral"
+  }
+ ],
+ "people_reading": {
+  "as_of": "2025-10-15",
+  "title": "Who each person is to you, meeting by meeting",
+  "lead": "What each person decides, wants and asks, then the dated entries behind it.",
+  "how_to_read": "The facts are what was said or done, with a date. The tone and the last column are readings. A stance is about the work and it can move with the next entry.",
+  "people": [
+   {
+    "name": "Tomas Lindqvist",
+    "role": "Enterprise Architect",
+    "for_you": "He reads your designs before they become rules for others.",
+    "power": "Exceptions to the charter and platform choices.",
+    "wants": "Designs that name the reader and the reason.",
+    "asks": "A number behind each claim about speed or size.",
+    "stance": "Supports",
+    "confidence": "medium to high",
+    "moved": "It moved up on 7 October, when he approved a design without a question.",
+    "trust": "High on architecture. Nothing is known about other subjects.",
+    "how": "Send the page two days before the review and put the reader of the data in the first paragraph.",
+    "care": "He asks short questions. Short is his normal style, not a sign of displeasure.",
+    "pending": "Nothing at the moment.",
+    "change": "A second design in a row that he sends back for the same reason.",
+    "log": [
+     {
+      "date": "2025-09-02",
+      "where": "Kick-off",
+      "fact": "He said that he will only step in when a design needs an exception to the charter.",
+      "tone": 0,
+      "reading": "He leaves the ordinary choices to you."
+     },
+     {
+      "date": "2025-09-09",
+      "where": "Design review",
+      "fact": "On the first reefer design he said: \"I see how it streams. I do not see who needs it that fast.\"",
+      "tone": -1,
+      "reading": "A fair limit on the design. He asked for the reader behind the number."
+     },
+     {
+      "date": "2025-09-18",
+      "where": "ADR comment",
+      "fact": "He approved the container key with one comment: \"Good that a wrong check digit is kept and not dropped.\"",
+      "tone": 1,
+      "reading": "He read the detail and agrees with it."
+     },
+     {
+      "date": "2025-10-07",
+      "where": "Design review",
+      "fact": "On the Customs Gateway design: \"This is the first page this month I could approve without asking a question.\"",
+      "tone": 2,
+      "reading": "Strong and specific: the page answered his questions in advance."
+     },
+     {
+      "date": "2025-10-08",
+      "where": "ADR comment",
+      "fact": "On the change from stream to files he wrote: \"No exception needed. The owner of the design can close this.\"",
+      "tone": 1,
+      "reading": "He confirmed that the choice was yours to make."
+     },
+     {
+      "date": "2025-10-15",
+      "where": "Leadership review",
+      "fact": "He told the room that the reefer change follows the normal way of replacing a decision.",
+      "tone": 0,
+      "reading": "He explained your change as routine to the leadership."
+     }
+    ]
+   },
+   {
+    "name": "Priya Raman",
+    "role": "Delivery Lead",
+    "for_you": "She turns your order of work into dates.",
+    "power": "Scope, order and dates of the pilot.",
+    "wants": "An opening date that holds.",
+    "asks": "An early word when a design is about to change.",
+    "stance": "Supports at times",
+    "confidence": "medium",
+    "moved": "No change since 23 September. The request of 14 October is about timing.",
+    "trust": "High on plans.",
+    "how": "Tell her about a possible change on the day you see it, also when it is not certain.",
+    "care": "The date moved once because of a design. A second move would cost more.",
+    "pending": "Her answer on how long a temperature history stays available, due 24 October.",
+    "change": "If she plans a design date without asking you, or if she asks you first again before the next change.",
+    "log": [
+     {
+      "date": "2025-09-02",
+      "where": "Kick-off",
+      "fact": "She asked for the order of the five designs before she fixed the dates: \"Tell me which design you want first, then I draw the plan.\"",
+      "tone": 1,
+      "reading": "She plans around your order, not the other way round."
+     },
+     {
+      "date": "2025-09-23",
+      "where": "Design review",
+      "fact": "When the room could not agree on port times she said: \"This one is a design question. Nadia decides.\"",
+      "tone": 2,
+      "reading": "She handed you the decision in front of the group."
+     },
+     {
+      "date": "2025-10-02",
+      "where": "Chat",
+      "fact": "She asked whether the first group could be smaller without a change to the designs.",
+      "tone": 0,
+      "reading": "She checks the cost of a change with you first."
+     },
+     {
+      "date": "2025-10-14",
+      "where": "Design review",
+      "fact": "She moved the opening to 8 December and said: \"I need to hear about a design change one week earlier.\"",
+      "tone": 0,
+      "reading": "A limit on timing, not on the decision itself."
+     }
+    ]
+   },
+   {
+    "name": "Owen Baptiste",
+    "role": "Data Engineer",
+    "for_you": "He builds Berth Planner and Reefer Telemetry from your designs.",
+    "power": "How the feed is built.",
+    "wants": "To know the purpose before he writes code.",
+    "asks": "Fast answers on edge cases.",
+    "stance": "Supports",
+    "confidence": "medium",
+    "moved": "It moved up on 14 October, when he offered to write the file version.",
+    "trust": "High on build questions.",
+    "how": "Answer the case he marks as doubtful first.",
+    "care": "He may take on too much. Ask what he would leave out.",
+    "pending": "Your comments on section 7 of the design.",
+    "change": "If he stopped bringing doubts before the build.",
+    "log": [
+     {
+      "date": "2025-09-05",
+      "where": "Chat",
+      "fact": "He asked whether one file an hour is enough for Arrival Board, and thanked you for the sketch.",
+      "tone": 1,
+      "reading": "He checks the purpose before he builds."
+     },
+     {
+      "date": "2025-09-23",
+      "where": "Design review",
+      "fact": "After the rule on time zones he said: \"Now I can delete half of my date code.\"",
+      "tone": 1,
+      "reading": "He sees a practical gain in your rule."
+     },
+     {
+      "date": "2025-10-07",
+      "where": "Design review",
+      "fact": "He brought the cost figures of the stream and proposed files every 15 minutes.",
+      "tone": 0,
+      "reading": "He offered evidence against the first design in a neutral way."
+     },
+     {
+      "date": "2025-10-14",
+      "where": "Design review",
+      "fact": "He offered to finish the file version of the design by Friday.",
+      "tone": 1,
+      "reading": "He shares the load of the change."
+     }
+    ]
+   },
+   {
+    "name": "Mei Tanaka",
+    "role": "Data Engineer",
+    "for_you": "She builds Cargo Manifest, Customs Gateway and Shipper CRM.",
+    "power": "How the feed is built.",
+    "wants": "A clear yes or no on her proposals.",
+    "asks": "A review before a large run.",
+    "stance": "Supports",
+    "confidence": "medium to high",
+    "moved": "No change. Four entries in a row point the same way.",
+    "trust": "High on data quality.",
+    "how": "Give a yes or a no, then the reason.",
+    "care": "She has three sources. Two of them move this week.",
+    "pending": "Your decision on the 41 rows in quarantine.",
+    "change": "Two proposals in a row that she closes without asking you.",
+    "log": [
+     {
+      "date": "2025-09-16",
+      "where": "Manifest call",
+      "fact": "She showed that a correction arrives as a full manifest and asked: \"Newest one wins, do you agree?\"",
+      "tone": 1,
+      "reading": "She brings a proposal and wants your yes or no."
+     },
+     {
+      "date": "2025-09-30",
+      "where": "Builders",
+      "fact": "She offered to take Customs Gateway \"because the design already uses the same container numbers\".",
+      "tone": 1,
+      "reading": "Your shared key made it easier to move work between people."
+     },
+     {
+      "date": "2025-10-08",
+      "where": "Chat",
+      "fact": "She wrote: \"Changing your own decision with a table of costs makes it easy to follow.\"",
+      "tone": 1,
+      "reading": "She values the reasoning, not only the result."
+     },
+     {
+      "date": "2025-10-15",
+      "where": "Chat",
+      "fact": "She asked for a second look at the quarantine rule before she runs it on all voyages.",
+      "tone": 1,
+      "reading": "She wants your review before the large run."
+     }
+    ]
+   },
+   {
+    "name": "Clara Duarte",
+    "role": "Project Manager",
+    "for_you": "She keeps the board in step with what was decided.",
+    "power": "The board, the calendar and the weekly brief.",
+    "wants": "One calendar that the port and the team both follow.",
+    "asks": "Exact dates, and a word when a card changes hands.",
+    "stance": "Neutral",
+    "confidence": "medium",
+    "moved": "It has not moved yet: she joined on 15 September.",
+    "trust": "High on the board. Early days on the rest: she joined on 15 September.",
+    "how": "Write the date in full and one sentence per idea.",
+    "care": "She works between two calendars. Say which one a date belongs to.",
+    "pending": "One sentence for the shippers about the new date.",
+    "change": "If dates on the board start to differ from the decisions.",
+    "log": [
+     {
+      "date": "2025-09-17",
+      "where": "Chat",
+      "fact": "In her first week she asked whether the plan follows the calendar of the port or of the company.",
+      "tone": 0,
+      "reading": "A useful question. The port works on public holidays and the company does not."
+     },
+     {
+      "date": "2025-09-26",
+      "where": "E-mail",
+      "fact": "She asked for one sentence on the container key that she could give to the shippers.",
+      "tone": 1,
+      "reading": "She wants the shippers and the team to use the same words."
+     },
+     {
+      "date": "2025-10-10",
+      "where": "Products walk-through",
+      "fact": "She asked for the two new names, berthing time and arrival time, in writing.",
+      "tone": 1,
+      "reading": "She carries your wording into the plan."
+     }
+    ]
+   },
+   {
+    "name": "Idris Vance",
+    "role": "Shippers' Desk Lead",
+    "for_you": "He says what shippers need and accepts the products.",
+    "power": "Acceptance of the three products.",
+    "wants": "Fewer calls to his desk.",
+    "asks": "Pages in the words of a shipper.",
+    "stance": "Supports at times",
+    "confidence": "medium",
+    "moved": "It moved up on 10 October, at the walk-through of the products.",
+    "trust": "High on what shippers ask.",
+    "how": "Show the page, not the design.",
+    "care": "He did not get the phone numbers. He still needs to know what to use instead.",
+    "pending": "The list of shippers with more than one account number, due 22 October.",
+    "change": "Acceptance of the first product, in either direction.",
+    "log": [
+     {
+      "date": "2025-09-10",
+      "where": "Shippers' Desk",
+      "fact": "He asked for the three product descriptions in words a shipper uses.",
+      "tone": 1,
+      "reading": "He trusts your text enough to send it on."
+     },
+     {
+      "date": "2025-09-29",
+      "where": "Shippers' Desk",
+      "fact": "He wanted the phone numbers of the contacts. After the reason he said: \"Fine, but tell me what I use instead.\"",
+      "tone": -1,
+      "reading": "He accepted the limit and needs a replacement for his daily work."
+     },
+     {
+      "date": "2025-10-09",
+      "where": "Chat",
+      "fact": "He asked whether a shipper sees every customs status or only the last one.",
+      "tone": 1,
+      "reading": "He comes to you for what a shipper will see."
+     },
+     {
+      "date": "2025-10-10",
+      "where": "Products walk-through",
+      "fact": "About the line \"who has to act next\" he said: \"That line will save my desk ten calls a day.\"",
+      "tone": 2,
+      "reading": "He connects your design with his own work."
+     }
+    ]
+   },
+   {
+    "name": "Lena Hofmann",
+    "role": "Database Administrator",
+    "for_you": "She opens read access to the source systems.",
+    "power": "Read access and the load on the databases.",
+    "wants": "A complete list of tables.",
+    "asks": "The names of the tables and the end date.",
+    "stance": "Neutral",
+    "confidence": "low",
+    "moved": "Nothing moved. There are only tickets to read.",
+    "trust": "High on access tickets. Nothing else was observed.",
+    "how": "Attach the list of tables to the first message.",
+    "care": "Do not read a short ticket as coldness. A ticket has no room for more.",
+    "pending": "Read access to two tables of Shipper CRM, asked for by 22 October.",
+    "change": "One conversation outside a ticket.",
+    "log": [
+     {
+      "date": "2025-09-04",
+      "where": "Ticket",
+      "fact": "On the first access request she answered: \"I need the list of tables, not the name of the system.\"",
+      "tone": 0,
+      "reading": "She wants a precise request. It is about the request, not about you."
+     },
+     {
+      "date": "2025-09-12",
+      "where": "Ticket",
+      "fact": "She opened the second access one day early and wrote: \"This list was complete, thank you.\"",
+      "tone": 1,
+      "reading": "A complete list gets a fast answer."
+     },
+     {
+      "date": "2025-09-24",
+      "where": "Ticket",
+      "fact": "She refused read access to the raw contact table for a third person: \"Two named roles, that is the rule you wrote.\"",
+      "tone": 0,
+      "reading": "She applied your own rule. That is a good sign for the rule."
+     }
+    ]
+   }
+  ]
+ },
+ "log": [
+  {
+   "date": "2025-09-02",
+   "who": "Priya",
+   "where": "Kick-off",
+   "tone": 1,
+   "act": "supports",
+   "sought": "plan",
+   "to_me": 1,
+   "fact": "She asked for the order of the five designs before she fixed the dates: \"Tell me which design you want first, then I draw the plan.\"",
+   "reading": "She plans around your order, not the other way round.",
+   "id": "r001"
+  },
+  {
+   "date": "2025-09-02",
+   "who": "Tomas",
+   "where": "Kick-off",
+   "tone": 0,
+   "act": "context",
+   "sought": "",
+   "to_me": 0,
+   "fact": "He said that he will only step in when a design needs an exception to the charter.",
+   "reading": "He leaves the ordinary choices to you.",
+   "id": "r002"
+  },
+  {
+   "date": "2025-09-04",
+   "who": "Lena",
+   "where": "Ticket",
+   "tone": 0,
+   "act": "negotiates",
+   "sought": "clarity",
+   "to_me": 1,
+   "fact": "On the first access request she answered: \"I need the list of tables, not the name of the system.\"",
+   "reading": "She wants a precise request. It is about the request, not about you.",
+   "id": "r003"
+  },
+  {
+   "date": "2025-09-05",
+   "who": "Owen",
+   "where": "Chat",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "clarity",
+   "to_me": 1,
+   "fact": "He asked whether one file an hour is enough for Arrival Board, and thanked you for the sketch.",
+   "reading": "He checks the purpose before he builds.",
+   "id": "r004"
+  },
+  {
+   "date": "2025-09-09",
+   "who": "Tomas",
+   "where": "Design review",
+   "tone": -1,
+   "act": "limits",
+   "sought": "review",
+   "to_me": 1,
+   "fact": "On the first reefer design he said: \"I see how it streams. I do not see who needs it that fast.\"",
+   "reading": "A fair limit on the design. He asked for the reader behind the number.",
+   "id": "r005"
+  },
+  {
+   "date": "2025-09-10",
+   "who": "Idris",
+   "where": "Shippers' Desk",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "text",
+   "to_me": 1,
+   "fact": "He asked for the three product descriptions in words a shipper uses.",
+   "reading": "He trusts your text enough to send it on.",
+   "id": "r006"
+  },
+  {
+   "date": "2025-09-12",
+   "who": "Lena",
+   "where": "Ticket",
+   "tone": 1,
+   "act": "supports",
+   "sought": "",
+   "to_me": 1,
+   "fact": "She opened the second access one day early and wrote: \"This list was complete, thank you.\"",
+   "reading": "A complete list gets a fast answer.",
+   "id": "r007"
+  },
+  {
+   "date": "2025-09-16",
+   "who": "Mei",
+   "where": "Manifest call",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "She showed that a correction arrives as a full manifest and asked: \"Newest one wins, do you agree?\"",
+   "reading": "She brings a proposal and wants your yes or no.",
+   "id": "r008"
+  },
+  {
+   "date": "2025-09-17",
+   "who": "Clara",
+   "where": "Chat",
+   "tone": 0,
+   "act": "seeks",
+   "sought": "clarity",
+   "to_me": 1,
+   "fact": "In her first week she asked whether the plan follows the calendar of the port or of the company.",
+   "reading": "A useful question. The port works on public holidays and the company does not.",
+   "id": "r009"
+  },
+  {
+   "date": "2025-09-18",
+   "who": "Tomas",
+   "where": "ADR comment",
+   "tone": 1,
+   "act": "supports",
+   "sought": "",
+   "to_me": 1,
+   "fact": "He approved the container key with one comment: \"Good that a wrong check digit is kept and not dropped.\"",
+   "reading": "He read the detail and agrees with it.",
+   "id": "r010"
+  },
+  {
+   "date": "2025-09-23",
+   "who": "Priya",
+   "where": "Design review",
+   "tone": 2,
+   "act": "decides",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "When the room could not agree on port times she said: \"This one is a design question. Nadia decides.\"",
+   "reading": "She handed you the decision in front of the group.",
+   "id": "r011"
+  },
+  {
+   "date": "2025-09-23",
+   "who": "Owen",
+   "where": "Design review",
+   "tone": 1,
+   "act": "praises",
+   "sought": "",
+   "to_me": 1,
+   "fact": "After the rule on time zones he said: \"Now I can delete half of my date code.\"",
+   "reading": "He sees a practical gain in your rule.",
+   "id": "r012"
+  },
+  {
+   "date": "2025-09-24",
+   "who": "Lena",
+   "where": "Ticket",
+   "tone": 0,
+   "act": "limits",
+   "sought": "",
+   "to_me": 1,
+   "fact": "She refused read access to the raw contact table for a third person: \"Two named roles, that is the rule you wrote.\"",
+   "reading": "She applied your own rule. That is a good sign for the rule.",
+   "id": "r013"
+  },
+  {
+   "date": "2025-09-26",
+   "who": "Clara",
+   "where": "E-mail",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "text",
+   "to_me": 1,
+   "fact": "She asked for one sentence on the container key that she could give to the shippers.",
+   "reading": "She wants the shippers and the team to use the same words.",
+   "id": "r014"
+  },
+  {
+   "date": "2025-09-29",
+   "who": "Idris",
+   "where": "Shippers' Desk",
+   "tone": -1,
+   "act": "negotiates",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "He wanted the phone numbers of the contacts. After the reason he said: \"Fine, but tell me what I use instead.\"",
+   "reading": "He accepted the limit and needs a replacement for his daily work.",
+   "id": "r015"
+  },
+  {
+   "date": "2025-09-30",
+   "who": "Mei",
+   "where": "Builders",
+   "tone": 1,
+   "act": "supports",
+   "sought": "plan",
+   "to_me": 1,
+   "fact": "She offered to take Customs Gateway \"because the design already uses the same container numbers\".",
+   "reading": "Your shared key made it easier to move work between people.",
+   "id": "r016"
+  },
+  {
+   "date": "2025-10-02",
+   "who": "Priya",
+   "where": "Chat",
+   "tone": 0,
+   "act": "negotiates",
+   "sought": "plan",
+   "to_me": 1,
+   "fact": "She asked whether the first group could be smaller without a change to the designs.",
+   "reading": "She checks the cost of a change with you first.",
+   "id": "r017"
+  },
+  {
+   "date": "2025-10-07",
+   "who": "Tomas",
+   "where": "Design review",
+   "tone": 2,
+   "act": "praises",
+   "sought": "review",
+   "to_me": 1,
+   "fact": "On the Customs Gateway design: \"This is the first page this month I could approve without asking a question.\"",
+   "reading": "Strong and specific: the page answered his questions in advance.",
+   "id": "r018"
+  },
+  {
+   "date": "2025-10-07",
+   "who": "Owen",
+   "where": "Design review",
+   "tone": 0,
+   "act": "negotiates",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "He brought the cost figures of the stream and proposed files every 15 minutes.",
+   "reading": "He offered evidence against the first design in a neutral way.",
+   "id": "r019"
+  },
+  {
+   "date": "2025-10-08",
+   "who": "Tomas",
+   "where": "ADR comment",
+   "tone": 1,
+   "act": "decides",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "On the change from stream to files he wrote: \"No exception needed. The owner of the design can close this.\"",
+   "reading": "He confirmed that the choice was yours to make.",
+   "id": "r020"
+  },
+  {
+   "date": "2025-10-08",
+   "who": "Mei",
+   "where": "Chat",
+   "tone": 1,
+   "act": "praises",
+   "sought": "",
+   "to_me": 1,
+   "fact": "She wrote: \"Changing your own decision with a table of costs makes it easy to follow.\"",
+   "reading": "She values the reasoning, not only the result.",
+   "id": "r021"
+  },
+  {
+   "date": "2025-10-09",
+   "who": "Idris",
+   "where": "Chat",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "decision",
+   "to_me": 1,
+   "fact": "He asked whether a shipper sees every customs status or only the last one.",
+   "reading": "He comes to you for what a shipper will see.",
+   "id": "r022"
+  },
+  {
+   "date": "2025-10-10",
+   "who": "Idris",
+   "where": "Products walk-through",
+   "tone": 2,
+   "act": "praises",
+   "sought": "",
+   "to_me": 1,
+   "fact": "About the line \"who has to act next\" he said: \"That line will save my desk ten calls a day.\"",
+   "reading": "He connects your design with his own work.",
+   "id": "r023"
+  },
+  {
+   "date": "2025-10-10",
+   "who": "Clara",
+   "where": "Products walk-through",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "text",
+   "to_me": 1,
+   "fact": "She asked for the two new names, berthing time and arrival time, in writing.",
+   "reading": "She carries your wording into the plan.",
+   "id": "r024"
+  },
+  {
+   "date": "2025-10-14",
+   "who": "Priya",
+   "where": "Design review",
+   "tone": 0,
+   "act": "limits",
+   "sought": "plan",
+   "to_me": 1,
+   "fact": "She moved the opening to 8 December and said: \"I need to hear about a design change one week earlier.\"",
+   "reading": "A limit on timing, not on the decision itself.",
+   "id": "r025"
+  },
+  {
+   "date": "2025-10-14",
+   "who": "Owen",
+   "where": "Design review",
+   "tone": 1,
+   "act": "supports",
+   "sought": "",
+   "to_me": 1,
+   "fact": "He offered to finish the file version of the design by Friday.",
+   "reading": "He shares the load of the change.",
+   "id": "r026"
+  },
+  {
+   "date": "2025-10-15",
+   "who": "Tomas",
+   "where": "Leadership review",
+   "tone": 0,
+   "act": "context",
+   "sought": "",
+   "to_me": 0,
+   "fact": "He told the room that the reefer change follows the normal way of replacing a decision.",
+   "reading": "He explained your change as routine to the leadership.",
+   "id": "r027"
+  },
+  {
+   "date": "2025-10-15",
+   "who": "Mei",
+   "where": "Chat",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "review",
+   "to_me": 1,
+   "fact": "She asked for a second look at the quarantine rule before she runs it on all voyages.",
+   "reading": "She wants your review before the large run.",
+   "id": "r028"
+  }
+ ],
+ "mirror": {
+  "verdict": {
+   "t": "Yes. The work holds, and people use it.",
+   "s": "Five of the six designs you brought to review have a go, and three builders work from them without waiting for you.",
+   "why": "The entries show the same thing in several places: people bring you a decision, take your answer and build on it. The part that is not shown yet is the end of the path: no shipper has used a product.",
+   "confidence": "medium to high",
+   "would_change": "Reefer Telemetry gets a no-go on 21 October for a reason that was already raised on 9 September."
+  },
+  "now": {
+   "t": "Finish the sample check of the reefer files",
+   "s": "The design needs one checked sample before version 2 is written.",
+   "steps": [
+    [
+     "Open the ten sample files",
+     "one per container",
+     "10 min"
+    ],
+    [
+     "Write down the gaps",
+     "times without a reading",
+     "10 min"
+    ]
+   ]
+  },
+  "ladder": [
+   {
+    "d": "2025-09-02",
+    "n": 2,
+    "t": "Heard on the order of work",
+    "q": "“Tell me which design you want first”",
+    "f": "Priya Raman asked for your order before she fixed the dates of the plan."
+   },
+   {
+    "d": "2025-09-16",
+    "n": 3,
+    "t": "Asked first on a rule",
+    "q": "“Newest one wins, do you agree?”",
+    "f": "Mei Tanaka brought the rule for corrections to you before she built it."
+   },
+   {
+    "d": "2025-09-23",
+    "n": 4,
+    "t": "Decides on times",
+    "q": "“Nadia decides”",
+    "f": "The room could not agree on port times. The Delivery Lead handed the decision to you, and it became a rule for every source."
+   },
+   {
+    "d": "2025-10-08",
+    "n": 5,
+    "t": "Replaces an earlier decision",
+    "q": "“The owner of the design can close this”",
+    "f": "You replaced the stream with files every 15 minutes, with the cost as evidence. The plan followed the design."
+   }
+  ],
+  "ladder_next": {
+   "n": 6,
+   "t": "What you decided runs, and others build on it",
+   "f": "Three products accepted by the Shippers' Desk, planned for 26 November."
+  },
+  "voice": [
+   {
+    "d": "2025-09-02",
+    "r": "Kick-off",
+    "p": 12,
+    "n": 7,
+    "o": "You spoke on the order of the designs."
+   },
+   {
+    "d": "2025-09-16",
+    "r": "Manifest call",
+    "p": 34,
+    "n": 3,
+    "o": "A working session on corrections."
+   },
+   {
+    "d": "2025-09-23",
+    "r": "Design review",
+    "p": 31,
+    "n": 6,
+    "o": "You led the part on time zones."
+   },
+   {
+    "d": "2025-09-30",
+    "r": "Builders",
+    "p": 9,
+    "n": 5,
+    "o": "The subject was who builds what. Listening was the right part."
+   },
+   {
+    "d": "2025-10-07",
+    "r": "Design review",
+    "p": 26,
+    "n": 6,
+    "o": "Two designs, both with a go."
+   },
+   {
+    "d": "2025-10-10",
+    "r": "Products walk-through",
+    "p": 38,
+    "n": 4,
+    "o": "You presented the three products."
+   }
+  ],
+  "decisions": [
+   {
+    "d": "2025-09-16",
+    "t": "For a voyage, the newest full manifest wins",
+    "v": "yes"
+   },
+   {
+    "d": "2025-09-18",
+    "t": "One container key in every source",
+    "v": "rule"
+   },
+   {
+    "d": "2025-09-23",
+    "t": "Times are stored in UTC, with the port offset beside them",
+    "v": "rule"
+   },
+   {
+    "d": "2025-09-24",
+    "t": "A third reader for the raw contact table",
+    "v": "no"
+   },
+   {
+    "d": "2025-09-29",
+    "t": "Phone numbers of contacts are loaded",
+    "v": "no"
+   },
+   {
+    "d": "2025-10-08",
+    "t": "Reefer readings arrive as files every 15 minutes",
+    "v": "yes"
+   },
+   {
+    "d": "2025-10-09",
+    "t": "Products show only the latest customs status",
+    "v": "yes"
+   }
+  ],
+  "live": {
+   "v": 1,
+   "of": 5,
+   "s": "Berth Planner has been live since 10 October",
+   "rows": [
+    [
+     "2025-10-10",
+     "Berth Planner went live after one full night of green checks in staging",
+     "live"
+    ]
+   ]
+  },
+  "lenses": [
+   {
+    "id": "delivery",
+    "ic": "brief",
+    "name": "Delivery lead",
+    "q": "Can I plan around this work?",
+    "v": "Yes, with one wish: an earlier warning when a design changes.",
+    "level": 3,
+    "confidence": "medium",
+    "for": [
+     "Four designs were ready on the Tuesday they were planned for.",
+     "The builders did not wait for a design in October."
+    ],
+    "against": [
+     "The reefer change moved the opening by two weeks.",
+     "One Design B, for Cargo Manifest, is two days late."
+    ],
+    "txt": [
+     "A delivery lead looks for dates that hold. Most of yours did. The one that did not was the largest, and it is remembered for that reason.",
+     "The change itself was right on cost. What was missing was a warning in the week before, when the cost table was already being written."
+    ],
+    "step": "Write to Priya on the day a design starts to look doubtful",
+    "min2": "Add one line to the board card of the reefer design: what is still uncertain, and since when.",
+    "change": "Two more milestones reached on their date."
+   },
+   {
+    "id": "architect",
+    "ic": "building",
+    "name": "Enterprise architect",
+    "q": "Do the designs follow one line?",
+    "v": "Yes. Three rules now hold for every source.",
+    "level": 4,
+    "confidence": "medium to high",
+    "for": [
+     "The container key, the rule on times and the kept originals are used in all five designs.",
+     "The change from stream to files was recorded as a new decision, not as a quiet edit."
+    ],
+    "against": [
+     "The first reefer design did not name its reader."
+    ],
+    "txt": [
+     "From this point of view the strength is repetition: the same three rules return in every design, so a reader learns them once.",
+     "The weak point is early: the reason for a choice sometimes arrives in the second version and not in the first."
+    ],
+    "step": "Put the reader and the reason in the first paragraph of the next design",
+    "min2": "Open the Clearance Tracker design and write one sentence: who reads this, and what do they do next?",
+    "change": "A design that needs an exception to one of the three rules."
+   },
+   {
+    "id": "builder",
+    "ic": "charter",
+    "name": "Builder",
+    "q": "Can I build from this page alone?",
+    "v": "Mostly yes. Edge cases still need a call.",
+    "level": 4,
+    "confidence": "medium",
+    "for": [
+     "Mei and Owen started three feeds from the pages.",
+     "Owen deleted date code because of the rule on times."
+    ],
+    "against": [
+     "The rule for the 41 rows with a wrong check digit is not on any page yet.",
+     "Late blocks of readings are described in one sentence only."
+    ],
+    "txt": [
+     "A builder reads the page for the cases that go wrong. Your pages are strong on the normal path and shorter on the exceptions."
+    ],
+    "step": "Add a short list of odd cases to each design",
+    "min2": "Write down the two cases Owen and Mei asked about this week.",
+    "change": "A feed that goes live without a question to you."
+   },
+   {
+    "id": "people",
+    "ic": "people",
+    "name": "Colleague",
+    "q": "Is it easy to work with this person?",
+    "v": "Yes. People come early, and with a proposal.",
+    "level": 4,
+    "confidence": "medium",
+    "for": [
+     "Six of seven people came to you with a question or a proposal.",
+     "Limits that you set were given with a reason, and were accepted."
+    ],
+    "against": [
+     "Idris Vance still waits to hear what replaces the phone numbers."
+    ],
+    "txt": [
+     "People bring half-finished thoughts to you. That happens when an answer is useful and nobody is made to feel slow."
+    ],
+    "step": "Give Idris the replacement for the phone numbers",
+    "min2": "Write one line: the contact e-mail is loaded, and here is where it is shown.",
+    "change": "People start to bring you finished decisions only."
+   },
+   {
+    "id": "risk",
+    "ic": "alert",
+    "name": "Risk",
+    "q": "What could still go wrong here?",
+    "v": "One design, one date.",
+    "level": 3,
+    "confidence": "medium to high",
+    "for": [
+     "The risk is named, has an owner and has a second date, 24 October.",
+     "Shipper CRM can start late without moving the opening."
+    ],
+    "against": [
+     "Cold Chain Report has no other source than Reefer Telemetry.",
+     "The history a shipper can see has no agreed length yet."
+    ],
+    "txt": [
+     "The plan has one narrow point: the review on 21 October. Everything around it has some room."
+    ],
+    "step": "Ask one reviewer for comments before the weekend",
+    "min2": "Choose the reviewer who asked the hardest question last time, and send only section 7.",
+    "change": "A go on 21 October."
+   },
+   {
+    "id": "shipper",
+    "ic": "shield",
+    "name": "Shipper",
+    "q": "Does this help me?",
+    "v": "Not visible yet.",
+    "level": 1,
+    "confidence": "high",
+    "for": [
+     "The three products answer three questions that shippers ask today.",
+     "The page says how old the data is."
+    ],
+    "against": [
+     "No shipper has used a product.",
+     "Three shipper names have two spellings."
+    ],
+    "txt": [
+     "For a shipper only the page counts. Until the two real shipments are checked, every good sign comes from inside the company."
+    ],
+    "step": "Bring one real shipment to the next walk-through",
+    "min2": "Ask Idris for one container number that a shipper asked about this week.",
+    "change": "The first acceptance by the Shippers' Desk."
+   }
+  ],
+  "balance": {
+   "title": "The designs carry weight; the proof from shippers is still missing",
+   "for": [
+    [
+     "Decisions are handed to you",
+     "twice in public or in writing: 23 September and 8 October"
+    ],
+    [
+     "Rules are reused",
+     "three rules hold in all five designs"
+    ],
+    [
+     "You changed your own decision",
+     "with a cost table, in the open"
+    ],
+    [
+     "Builders work without waiting",
+     "three feeds are moving"
+    ],
+    [
+     "Your wording travels",
+     "the Project Manager and the Shippers' Desk use it as it is"
+    ]
+   ],
+   "against": [
+    [
+     "No product is accepted yet",
+     "the first check starts on 20 October"
+    ],
+    [
+     "One design moved the date",
+     "from 24 November to 8 December"
+    ],
+    [
+     "The warning came late",
+     "the Delivery Lead asked for one week more"
+    ],
+    [
+     "One card is late",
+     "Cargo Manifest, Design B, was due on 15 October"
+    ],
+    [
+     "Little evidence from Lena",
+     "only tickets, all neutral or friendly"
+    ]
+   ]
+  },
+  "window": {
+   "open": [
+    "You decide on the design of the data.",
+    "The opening depends on the reefer design.",
+    "The three rules hold for every source."
+   ],
+   "unheard": [
+    [
+     "The Enterprise Architect told the leadership that the change was routine",
+     "15 October, leadership review"
+    ],
+    [
+     "A complete list of tables got access one day early",
+     "12 September, ticket"
+    ]
+   ],
+   "unseen": [
+    [
+     "You already know why a late block changes a report",
+     "it is in section 7, and nobody outside the review has read it"
+    ],
+    [
+     "Two Design B pages are half written",
+     "the board shows them as not started"
+    ]
+   ],
+   "unsaid": [
+    {
+     "who": "Priya Raman",
+     "when": "Monday 20 October",
+     "what": "Whether the plan has any room left after the move.",
+     "ask": "If the reefer design gets a go on Tuesday, which date in the plan is now the tightest?",
+     "note": "A question about the plan, not about the past."
+    },
+    {
+     "who": "Tomas Lindqvist",
+     "when": "After the review of 21 October",
+     "what": "What he would want to see in the first version of a design.",
+     "ask": "What is the one thing you look for first when you open a design page?",
+     "note": "His answer can go into the design page template."
+    },
+    {
+     "who": "Idris Vance",
+     "when": "Wednesday 22 October, 16:00",
+     "what": "What would make him say no to a product.",
+     "ask": "When you check the two shipments, what result would make you refuse the page?",
+     "note": "It gives you the acceptance test in his words."
+    }
+   ]
+  },
+  "milestones_done": [
+   [
+    "2025-09-23",
+    "Berth Planner design gets a go"
+   ],
+   [
+    "2025-09-30",
+    "Cargo Manifest design gets a go"
+   ],
+   [
+    "2025-10-07",
+    "Customs Gateway and Shipper CRM designs get a go"
+   ],
+   [
+    "2025-10-08",
+    "ADR-0004 replaces the stream with files"
+   ],
+   [
+    "2025-10-10",
+    "Berth Planner is live"
+   ]
+  ],
+  "vault": [
+   {
+    "d": "2025-09-24",
+    "t": "One rule for time zones",
+    "text": "Defined one rule for storing and showing times across five data sources. An engineer removed about half of the custom date code in the first feed.",
+    "proof": "ADR-0005 and the design review of 23 September",
+    "kind": "Architecture"
+   },
+   {
+    "d": "2025-10-08",
+    "t": "A cheaper feed, chosen with evidence",
+    "text": "Replaced a streaming design with 15-minute files after a cost comparison: about one quarter of the cost, with no loss for the readers.",
+    "proof": "ADR-0004 and the cost note of 7 October",
+    "kind": "Cost"
+   },
+   {
+    "d": "2025-10-10",
+    "t": "The first source went live",
+    "text": "Led the design of the first live source of a new data platform, from the first page to production in five weeks.",
+    "proof": "TIDE-111 and the design of 23 September",
+    "kind": "Delivery"
+   },
+   {
+    "d": "2025-09-29",
+    "t": "Less personal data",
+    "text": "Reduced the personal data of a customer source to one contact field, with a written reason that the business accepted.",
+    "proof": "DEC-002",
+    "kind": "Governance"
+   }
+  ],
+  "texts": {
+   "ladder": [
+    "The steps describe how much room a person has to decide. They are a reading, made from dated entries.",
+    "A step counts only when somebody else gave the room or accepted it. A plan or a wish does not count."
+   ],
+   "heat": [
+    "This is every entry, in order. A day with a number has something written down. A day without a number says nothing about anybody."
+   ],
+   "mat": [
+    "Each entry has one kind of act. When an act fits two kinds, the one that costs the other person more is used: handing over a decision counts before praise."
+   ],
+   "flow": [
+    "Only entries in which somebody wanted something from you are counted here. Decisions and reviews are in colour, because only you can answer them."
+   ],
+   "rule": [
+    "A stance is about the work and about today. It moves when an entry supports it, and it says what would change it.",
+    "A person with few entries has a wide band. That is a statement about the evidence."
+   ],
+   "voice": [
+    "The share is a count of words in the transcript. A low share is right when the subject belongs to somebody else."
+   ],
+   "mural": [
+    "Only exact words are shown here. A sentence that was reported by a third person is left out."
+   ],
+   "bal": [
+    "The two sides are not added up. They are here so that a good week does not hide an open point, and a hard week does not hide what holds."
+   ],
+   "life": [
+    "The past is what was written down. The dotted line is the plan, not a promise."
+   ],
+   "m-step": [
+    "A step is written down on the day the room moved or was tested."
+   ],
+   "m-tone": [
+    "The average is shown per week. Look at the number of entries before the average."
+   ]
+  }
+ },
+ "artifacts_reg": [],
+ "days": [
+  {
+   "d": "2025-10-16",
+   "upd": "16 Oct 08:00",
+   "ch": [
+    "Done in Jira: TIDE-116 · [SP] Customs Gateway — Land: keep the originals",
+    "Lena Hofmann confirmed that the CRM request arrived"
+   ],
+   "snap": {
+    "done": 17,
+    "prog": 7,
+    "cards": 32,
+    "mine": 11,
+    "delivered": 6,
+    "wme": 2,
+    "wo": 3,
+    "src": {}
+   }
+  },
+  {
+   "d": "2025-10-15",
+   "upd": "15 Oct 08:00",
+   "ch": [
+    "Decided: no e-mail alerts in the pilot (DEC-006)",
+    "TIDE-115 closed without a deliverable"
+   ],
+   "snap": {
+    "done": 16,
+    "prog": 6,
+    "cards": 33,
+    "mine": 12,
+    "delivered": 6,
+    "wme": 3,
+    "wo": 4,
+    "src": {}
+   }
+  },
+  {
+   "d": "2025-10-14",
+   "upd": "14 Oct 08:00",
+   "ch": [
+    "Decided: the pilot opens on 8 December 2025 (DEC-005)",
+    "TIDE-150: now in progress"
+   ],
+   "snap": {
+    "done": 16,
+    "prog": 6,
+    "cards": 33,
+    "mine": 13,
+    "delivered": 6,
+    "wme": 3,
+    "wo": 3,
+    "src": {}
+   }
+  },
+  {
+   "d": "2025-10-13",
+   "upd": "13 Oct 08:00",
+   "ch": [
+    "Asked the vendor of Customs Gateway about withdrawn declarations",
+    "TIDE-131: now in progress"
+   ],
+   "snap": {
+    "done": 15,
+    "prog": 5,
+    "cards": 34,
+    "mine": 13,
+    "delivered": 6,
+    "wme": 4,
+    "wo": 3,
+    "src": {}
+   }
+  },
+  {
+   "d": "2025-10-10",
+   "upd": "10 Oct 08:00",
+   "ch": [
+    "Berth Planner is live",
+    "Done in Jira: TIDE-111 · [SP] Berth Planner — Publish: Arrival Board feed"
+   ],
+   "snap": {
+    "done": 15,
+    "prog": 4,
+    "cards": 34,
+    "mine": 12,
+    "delivered": 6,
+    "wme": 4,
+    "wo": 2,
+    "src": {}
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+SOPA Ontology Graph
+Copyright (c) 2025-2026 Sophie Pyxis. MIT licence (see LICENSE).
+
+The MIT licence covers the code and the text of this repository. It does not cover the marks below.
+
+ICONS SHIPPED in server/icons/kit.json
+  ui/*    Tabler Icons 3.59.0, MIT licence, Copyright (c) Pawel Kuna. https://tabler.io/icons
+  logo/*  SVG Logos by Gil Barbara, through @iconify-json/logos 1.2.21, CC0 1.0. https://github.com/gilbarbara/logos
+  mono/*  Simple Icons 16.41.0, CC0 1.0. https://simpleicons.org
+
+  Tabler Icons licence text: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files, to deal in the Software without restriction, subject to the conditions of the MIT licence. The full
+  text is the same as in LICENSE, with the copyright line above.
+
+TRADEMARKS
+  The drawings in logo/* and mono/* are free to copy. The brands they show are not. Each name and logo belongs to its owner.
+  Use a logo only to name that product, unmodified. No owner of a mark endorses or sponsors this project.
+
+ICONS NOT SHIPPED
+  AWS Architecture Icons belong to Amazon Web Services. They are not in this repository. scripts/fetch_aws_icons.py reads them
+  from the package AWS publishes and keeps them on your machine, under the terms AWS sets:
+  https://aws.amazon.com/architecture/icons/
+
+EMBEDDING MODEL, NOT SHIPPED
+  sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0. Downloaded by fastembed at the first start.
+
+DEMO
+  Quillhaven Logistics, TIDE and every person in the demo are fictional. Any resemblance to a real company or person is a coincidence.

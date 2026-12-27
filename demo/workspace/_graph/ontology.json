@@ -1,0 +1,870 @@
+{
+ "version": "1.0.0",
+ "about": "The vocabulary every tool, page builder and check reuses. Concepts are defined once here. Stored relations are only what was stated; what follows from them is derived on read. Names in double square brackets are filled from the house profile when a workspace is created.",
+ "timezone": "UTC",
+ "changes": [
+  "1.0.0 @2025-10-17: first version"
+ ],
+ "entity_types": {
+  "person": "a named person on or around the work; team-facing text names the role, not the person",
+  "role": "what a person answers for (one current role per person)",
+  "team": "a group of people",
+  "company": "an organisation",
+  "business-unit": "a line of business",
+  "platform": "the data platform and what it runs on",
+  "system": "a business system that owns data",
+  "data-source": "a source or database the platform ingests",
+  "environment": "a place where the platform runs",
+  "layer": "bronze, silver, gold",
+  "concept": "a rule or idea with a fixed meaning",
+  "tool": "a tool the team uses",
+  "framework": "the charter",
+  "document": "a document of record",
+  "initiative": "a body of work with a goal",
+  "epic": "an epic in the tracker",
+  "use-case": "a data product or another use of finished data",
+  "artifact": "a living page, deck or document",
+  "episode": "a meeting, thread or working session where something was said: where facts come from",
+  "rule": "a rule of record: a charter principle, an ADR, a working-agreement section, a decision",
+  "ticket": "an issue, a service ticket or a pull request that tracks work",
+  "finding": "something read outside the project: a paper, a vendor page"
+ },
+ "supertypes": {
+  "agent": [
+   "person",
+   "team",
+   "company",
+   "business-unit"
+  ],
+  "data-asset": [
+   "system",
+   "data-source"
+  ],
+  "work": [
+   "epic",
+   "initiative",
+   "ticket",
+   "use-case"
+  ],
+  "place": [
+   "platform",
+   "environment",
+   "layer"
+  ],
+  "knowledge": [
+   "artifact",
+   "concept",
+   "document",
+   "finding",
+   "framework",
+   "rule",
+   "tool"
+  ],
+  "evidence": [
+   "episode",
+   "finding",
+   "document"
+  ]
+ },
+ "link_types": {
+  "has_role": {
+   "from": [
+    "person"
+   ],
+   "to": [
+    "role"
+   ],
+   "single": "from",
+   "about": "the person's current role; a new role closes the old one"
+  },
+  "works_for": {
+   "from": [
+    "person"
+   ],
+   "to": [
+    "company"
+   ],
+   "single": "from",
+   "about": "employer"
+  },
+  "reports_to": {
+   "from": [
+    "person"
+   ],
+   "to": [
+    "person"
+   ],
+   "transitive": true,
+   "about": "reporting line"
+  },
+  "builds": {
+   "from": [
+    "person",
+    "team"
+   ],
+   "to": [
+    "data-asset",
+    "use-case"
+   ],
+   "about": "builds the source or the data product"
+  },
+  "designs": {
+   "from": [
+    "person"
+   ],
+   "to": [
+    "data-asset",
+    "initiative",
+    "platform",
+    "use-case"
+   ],
+   "about": "the data architect who authors its design"
+  },
+  "knows": {
+   "from": [
+    "person",
+    "team"
+   ],
+   "to": [
+    "data-asset"
+   ],
+   "about": "source expert who can answer about it"
+  },
+  "owner_test_by": {
+   "from": [
+    "data-asset"
+   ],
+   "to": [
+    "person",
+    "team",
+    "business-unit"
+   ],
+   "about": "who checks it from the source's side"
+  },
+  "validates": {
+   "from": [
+    "person",
+    "team",
+    "business-unit"
+   ],
+   "to": [
+    "initiative",
+    "data-asset",
+    "use-case"
+   ],
+   "about": "accepts it on behalf of its readers"
+  },
+  "decides": {
+   "from": [
+    "person",
+    "role"
+   ],
+   "to": [
+    "initiative",
+    "platform",
+    "data-asset",
+    "document",
+    "concept"
+   ],
+   "about": "has the final word on it; for a role: gives the go or no-go or rules on it (say how in the note)"
+  },
+  "part_of": {
+   "from": [
+    "data-asset",
+    "work",
+    "environment",
+    "layer"
+   ],
+   "to": [
+    "data-asset",
+    "initiative",
+    "platform",
+    "environment"
+   ],
+   "transitive": true,
+   "about": "containment"
+  },
+  "tracked_by": {
+   "from": [
+    "data-asset",
+    "initiative"
+   ],
+   "to": [
+    "epic"
+   ],
+   "single": "from",
+   "about": "the epic that tracks it"
+  },
+  "depends_on": {
+   "from": [
+    "data-asset",
+    "work"
+   ],
+   "to": [
+    "data-asset",
+    "work",
+    "concept",
+    "environment"
+   ],
+   "transitive": true,
+   "about": "cannot proceed without"
+  },
+  "governed_by": {
+   "from": [],
+   "to": [
+    "rule",
+    "concept",
+    "framework",
+    "document"
+   ],
+   "about": "the rule that bounds it: a design, a source or a decision follows this rule"
+  },
+  "evidenced_by": {
+   "from": [],
+   "to": [
+    "episode",
+    "finding",
+    "document",
+    "ticket"
+   ],
+   "about": "where it was said, read or recorded"
+  },
+  "derived_from": {
+   "from": [],
+   "to": [],
+   "about": "it follows from the other: a conclusion and what it rests on"
+  },
+  "contradicts": {
+   "from": [],
+   "to": [],
+   "about": "the two cannot both hold: one of them needs a decision"
+  },
+  "feeds": {
+   "from": [
+    "data-asset"
+   ],
+   "to": [
+    "use-case"
+   ],
+   "about": "the data product reads this source"
+  }
+ },
+ "derived": [
+  {
+   "name": "within",
+   "transitive_of": "part_of",
+   "about": "inside it at any depth (a source part_of the initiative part_of the platform => the source within the platform)"
+  },
+  {
+   "name": "works_on",
+   "chain": [
+    "builds",
+    "tracked_by"
+   ],
+   "about": "the epic a builder works on (builds a source that an epic tracks)"
+  },
+  {
+   "name": "decides_by_role",
+   "chain": [
+    "has_role",
+    "decides"
+   ],
+   "about": "what a person has the final word on through the role held today"
+  }
+ ],
+ "action_types": {
+  "fact_put": "assert a fact (key, text, refs); the current fact with the same key is closed and kept as history",
+  "fact_close": "close a fact that no longer holds, with the reason",
+  "entity_put": "add an entity of a known type, or add aliases to one",
+  "link": "relate two entities with a known link type; a single-valued link closes the previous value",
+  "unlink": "end a relation (valid_to), never delete it",
+  "consolidate": "quiet-time upkeep: one line per id, earlier versions to history, then validate",
+  "fact_pin": "set how early a fact comes up: 1 standing rule, 2 normal, 3 background",
+  "absorb_view": "take in hand edits of the markdown view: a changed line = a new version, a new line = a new fact; nothing is closed from a view",
+  "ontology_upgrade": "merge what a newer plugin default adds; never changes a definition the live ontology has"
+ },
+ "bindings": {
+  "epic": {
+   "system": "Jira",
+   "name_pattern": "^TIDE-\\d+$",
+   "about": "an epic is named by its key; status, owner, hours and dates stay in the tracker"
+  }
+ },
+ "shapes": [
+  {
+   "kind": "required",
+   "fields": [
+    "as_of",
+    "refs"
+   ],
+   "severity": "error",
+   "about": "every fact carries its date and where it comes from"
+  },
+  {
+   "kind": "unique_current_key",
+   "about": "one current fact per key; the newest supersedes the others"
+  },
+  {
+   "kind": "max_current",
+   "relation": "has_role",
+   "per": "from",
+   "max": 1,
+   "severity": "error"
+  },
+  {
+   "kind": "max_current",
+   "relation": "tracked_by",
+   "per": "from",
+   "max": 1,
+   "severity": "error"
+  },
+  {
+   "kind": "max_current",
+   "relation": "builds",
+   "per": "to",
+   "max": 1,
+   "severity": "warning"
+  },
+  {
+   "kind": "min_current",
+   "relation": "builds",
+   "per": "to",
+   "min": 1,
+   "for_each": {
+    "relation": "part_of",
+    "to": "Shipper Pilot",
+    "types": [
+     "data-asset"
+    ]
+   },
+   "severity": "warning",
+   "about": "every source of the initiative has a builder"
+  },
+  {
+   "kind": "min_current",
+   "relation": "designs",
+   "per": "to",
+   "min": 1,
+   "for_each": {
+    "relation": "part_of",
+    "to": "Shipper Pilot",
+    "types": [
+     "data-asset"
+    ]
+   },
+   "severity": "warning",
+   "about": "every source of the initiative has a data architect who designs it"
+  },
+  {
+   "kind": "min_current",
+   "relation": "tracked_by",
+   "per": "from",
+   "min": 1,
+   "for_each": {
+    "relation": "part_of",
+    "to": "Shipper Pilot",
+    "types": [
+     "data-asset"
+    ]
+   },
+   "severity": "warning",
+   "about": "every source of the initiative has an epic"
+  },
+  {
+   "kind": "stale",
+   "key_prefixes": [
+    "next",
+    "state."
+   ],
+   "max_age_days": 7
+  },
+  {
+   "kind": "forbid_pattern",
+   "pattern": "(?i)\\b(diagnos(is|ed|es)|medical (leave|condition|treatment)|sick leave|on medication|in therapy|hospitali[sz]ed)\\b",
+   "why": "may hold health or private-life detail about a person: keep it out of the graph",
+   "severity": "warning"
+  },
+  {
+   "kind": "forbid_pattern",
+   "pattern": "[?&](?:sk|key|token|sig)=[A-Za-z0-9_-]{8,}",
+   "why": "holds a link with an access key: link to the page without it",
+   "severity": "error"
+  }
+ ],
+ "fact_sections": [
+  "Roles and team",
+  "The initiative",
+  "Sources",
+  "Data products",
+  "Platform rules",
+  "State of work",
+  "Working agreements"
+ ],
+ "default_section": "Working agreements",
+ "key_sections": {
+  "role.": "Roles and team",
+  "team.": "Roles and team",
+  "pilot.": "The initiative",
+  "source.": "Sources",
+  "product.": "Data products",
+  "env.": "Platform rules",
+  "platform.": "Platform rules",
+  "state.": "State of work",
+  "next": "State of work"
+ },
+ "personal_keys": [
+  "personal",
+  "panel"
+ ],
+ "competency_questions": [
+  {
+   "q": "Which sources belong to the initiative?",
+   "op": "edges",
+   "relation": "part_of",
+   "to": "Shipper Pilot",
+   "want": "from",
+   "types": [
+    "data-asset"
+   ],
+   "min": 5
+  },
+  {
+   "q": "Who builds the first source?",
+   "op": "edges",
+   "relation": "builds",
+   "to": "Berth Planner",
+   "want": "from"
+  },
+  {
+   "q": "Which epic tracks the first source?",
+   "op": "edges",
+   "relation": "tracked_by",
+   "from": "Berth Planner",
+   "want": "to"
+  },
+  {
+   "q": "Which epic does the builder of the first source work on?",
+   "op": "edges",
+   "relation": "works_on",
+   "want": "to"
+  },
+  {
+   "q": "Which sources does the data architect design?",
+   "op": "edges",
+   "relation": "designs",
+   "want": "to",
+   "types": [
+    "data-asset"
+   ],
+   "min": 5
+  },
+  {
+   "q": "Who has the final word on the initiative?",
+   "op": "edges",
+   "relation": "decides",
+   "to": "Shipper Pilot",
+   "want": "from"
+  },
+  {
+   "q": "What sits inside the platform at any depth?",
+   "op": "edges",
+   "relation": "within",
+   "to": "TIDE",
+   "want": "from",
+   "min": 5
+  },
+  {
+   "q": "Which data products read more than one source?",
+   "op": "edges",
+   "relation": "feeds",
+   "want": "to"
+  },
+  {
+   "q": "Which role gives the go or no-go on a design?",
+   "op": "edges",
+   "relation": "decides",
+   "to": "design",
+   "want": "from",
+   "expect": [
+    "Principal Data Architect"
+   ]
+  },
+  {
+   "q": "Who holds the role that gives the go or no-go on a design?",
+   "op": "edges",
+   "relation": "decides_by_role",
+   "to": "design",
+   "want": "from",
+   "expect": [
+    "Nadia Reyes"
+   ]
+  },
+  {
+   "q": "Which role rules on an exception?",
+   "op": "edges",
+   "relation": "decides",
+   "to": "exception",
+   "want": "from"
+  },
+  {
+   "q": "How is a design reviewed?",
+   "op": "facts",
+   "query": "design review go no-go",
+   "expect": [
+    "design.review",
+    "design.roles"
+   ]
+  },
+  {
+   "q": "Which roles does every design name?",
+   "op": "facts",
+   "query": "design roles",
+   "expect": [
+    "design.roles"
+   ]
+  },
+  {
+   "q": "How are the cells of a people view written?",
+   "op": "facts",
+   "query": "people view",
+   "expect": [
+    "design.people-view"
+   ]
+  },
+  {
+   "q": "How is a value the record does not hold shown in a design?",
+   "op": "facts",
+   "query": "placeholders",
+   "expect": [
+    "design.placeholders"
+   ]
+  },
+  {
+   "q": "Where is personal data masked?",
+   "op": "facts",
+   "query": "personal data masked",
+   "expect": [
+    "platform.personal-data"
+   ]
+  },
+  {
+   "q": "Which steps does every source go through?",
+   "op": "facts",
+   "query": "steps of a source",
+   "expect": [
+    "pilot.steps"
+   ]
+  },
+  {
+   "q": "Which facts are our standing rules and rules of record?",
+   "op": "layer",
+   "layer": "rules"
+  },
+  {
+   "q": "What did the owner state or decide?",
+   "op": "layer",
+   "layer": "input"
+  },
+  {
+   "q": "What is tracked as work in tickets and pull requests?",
+   "op": "layer",
+   "layer": "work"
+  },
+  {
+   "q": "What is an inference and not a stated fact?",
+   "op": "layer",
+   "layer": "inference"
+  },
+  {
+   "q": "What was learned from research?",
+   "op": "layer",
+   "layer": "research"
+  }
+ ],
+ "synonyms": {
+  "approv": [
+   "go/no-go",
+   "no-go",
+   "approver",
+   "rfc",
+   "review"
+  ],
+  "aprov": [
+   "approve",
+   "approver",
+   "go/no-go",
+   "rfc"
+  ],
+  "review": [
+   "rfc",
+   "comments"
+  ],
+  "revis": [
+   "review",
+   "rfc"
+  ],
+  "owner": [
+   "builds",
+   "owns",
+   "build"
+  ],
+  "dono": [
+   "owner",
+   "builds",
+   "owns"
+  ],
+  "constr": [
+   "build",
+   "builds"
+  ],
+  "build": [
+   "builds",
+   "ingestion",
+   "capture"
+  ],
+  "font": [
+   "source",
+   "sources"
+  ],
+  "desenh": [
+   "design",
+   "architecture"
+  ],
+  "arquitet": [
+   "architecture",
+   "design"
+  ],
+  "prazo": [
+   "due",
+   "deadline",
+   "date"
+  ],
+  "deadline": [
+   "due",
+   "date"
+  ],
+  "papel": [
+   "role"
+  ],
+  "papeis": [
+   "role"
+  ],
+  "epic": [
+   "epic",
+   "integration"
+  ],
+  "quadro": [
+   "board",
+   "cards"
+  ],
+  "acess": [
+   "access",
+   "ticket"
+  ],
+  "mascar": [
+   "mask",
+   "pii"
+  ],
+  "camad": [
+   "layer",
+   "bronze",
+   "silver",
+   "gold"
+  ],
+  "reuni": [
+   "meeting",
+   "sync"
+  ],
+  "semanal": [
+   "weekly",
+   "report"
+  ],
+  "relatori": [
+   "report",
+   "weekly"
+  ],
+  "tag": [
+   "deploy",
+   "trigger"
+  ],
+  "hora": [
+   "hours",
+   "h/week",
+   "capacity"
+  ],
+  "semana": [
+   "week",
+   "weekly"
+  ],
+  "capacidad": [
+   "capacity",
+   "h/week",
+   "hours"
+  ],
+  "idioma": [
+   "language",
+   "lang",
+   "pt-br",
+   "english"
+  ],
+  "lingua": [
+   "language",
+   "lang",
+   "english"
+  ],
+  "cust": [
+   "cost",
+   "estimate"
+  ],
+  "estimativ": [
+   "estimate",
+   "estimation"
+  ],
+  "datas": [
+   "dates",
+   "date",
+   "due"
+  ],
+  "pesso": [
+   "people",
+   "person",
+   "team"
+  ],
+  "equipe": [
+   "team",
+   "people"
+  ],
+  "respons": [
+   "owner",
+   "owns",
+   "builds"
+  ],
+  "own": [
+   "owner",
+   "owners",
+   "builds"
+  ],
+  "regra": [
+   "rule",
+   "never",
+   "always"
+  ],
+  "documento": [
+   "document",
+   "documents",
+   "pdf"
+  ],
+  "homolog": [
+   "acceptance",
+   "validation"
+  ],
+  "producao": [
+   "production",
+   "prod"
+  ],
+  "ingest": [
+   "ingestion",
+   "capture",
+   "bronze"
+  ],
+  "tarefa": [
+   "task",
+   "card",
+   "cards"
+  ],
+  "decis": [
+   "decision",
+   "decided"
+  ],
+  "segred": [
+   "secret",
+   "secrets",
+   "credentials"
+  ],
+  "senha": [
+   "password",
+   "secrets",
+   "credentials"
+  ],
+  "ambient": [
+   "environment",
+   "sandbox",
+   "stage",
+   "staging",
+   "live"
+  ],
+  "nome": [
+   "name",
+   "names",
+   "naming"
+  ],
+  "padr": [
+   "standard",
+   "pattern",
+   "naming"
+  ],
+  "painel": [
+   "panel"
+  ],
+  "desenvolv": [
+   "developer",
+   "dev",
+   "build"
+  ],
+  "roda": [
+   "run",
+   "runs",
+   "job"
+  ],
+  "obrigat": [
+   "mandatory",
+   "golden",
+   "must",
+   "always"
+  ],
+  "mandator": [
+   "golden",
+   "must",
+   "always",
+   "exception"
+  ],
+  "visao": [
+   "view"
+  ],
+  "lacuna": [
+   "placeholder",
+   "input",
+   "chip"
+  ],
+  "insumo": [
+   "input",
+   "placeholder"
+  ],
+  "celula": [
+   "cell",
+   "cells"
+  ],
+  "desenho": [
+   "design"
+  ],
+  "exce": [
+   "exception"
+  ]
+ },
+ "layers": {
+  "source": "L0: what a document, repo file, ticket or meeting says",
+  "input": "L1: what the owner stated or decided",
+  "research": "L2: what was read outside the project",
+  "rules": "L3: charter, ADRs, working agreement, decisions of record and our own standing rules: the guardrails",
+  "work": "L4: tickets, pull requests, status and pace",
+  "inference": "L5: a conclusion drawn from other facts, with its premises and a confidence; never read as stated",
+  "personal": "L6: for the owner only"
+ },
+ "ref_kinds": [],
+ "evolution": {
+  "auto": true,
+  "max_learned_per_section": 60,
+  "about": "the ontology learns from use: a link type or an entity type a write needs is added, marked as learned, dated and logged. What was defined by hand is not changed by the machine, and nothing is removed"
+ },
+ "learned": []
+}

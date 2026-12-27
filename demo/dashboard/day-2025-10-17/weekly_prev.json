@@ -1,0 +1,435 @@
+{
+ "as_of": "2025-10-10",
+ "updated": "10 Oct 08:00",
+ "state": "sent",
+ "report": {
+  "kind": "Delivery",
+  "week_of": "2025-10-06",
+  "week_label": "6 to 10 October 2025",
+  "sent": "10 October 2025",
+  "status": "On track",
+  "target": "Open to eight shippers on 24 November 2025",
+  "glance": {
+   "text": "The first source is live, and two more designs were approved.",
+   "src": ""
+  },
+  "attention": {
+   "text": "Temperature readings will arrive as files every 15 minutes, which means a new design for that source.",
+   "src": ""
+  },
+  "coming": [
+   {
+    "when": "21 October 2025",
+    "what": "review of the new temperature design"
+   },
+   {
+    "when": "24 November 2025",
+    "what": "the pilot opens"
+   }
+  ],
+  "this_week": [
+   {
+    "text": "Vessel and berth times are live since 10 October.",
+    "src": ""
+   },
+   {
+    "text": "The Shippers' Desk saw all three products for the first time.",
+    "src": ""
+   }
+  ],
+  "watch": [
+   {
+    "label": "New temperature design",
+    "text": "it may need more time than the plan has."
+   }
+  ],
+  "ahead": [
+   {
+    "text": "The effect on the opening date is discussed on 14 October.",
+    "src": ""
+   }
+  ],
+  "target_date": "The pilot opens on 24 November 2025; the date is checked on 14 October.",
+  "plain": "The first source works, and one design starts again for a good reason."
+ },
+ "history": [
+  {
+   "kind": "Delivery",
+   "week_of": "2025-09-29",
+   "week_label": "29 September to 3 October 2025",
+   "sent": "3 October 2025",
+   "status": "On track",
+   "target": "Open to the first shippers on 24 November 2025",
+   "glance": {
+    "text": "The first group is now eight shippers, each with cargo in at least two of the three products.",
+    "src": ""
+   },
+   "attention": {
+    "text": "The temperature source has a builder since 30 September; its design needs a second look at cost.",
+    "src": ""
+   },
+   "coming": [
+    {
+     "when": "10 October 2025",
+     "what": "first source live"
+    },
+    {
+     "when": "24 November 2025",
+     "what": "the pilot opens"
+    }
+   ],
+   "this_week": [
+    {
+     "text": "The design for cargo lists was approved.",
+     "src": ""
+    },
+    {
+     "text": "One engineer took over the customs source.",
+     "src": ""
+    }
+   ],
+   "watch": [
+    {
+     "label": "Cost of temperature readings",
+     "text": "two ways of receiving them are being compared."
+    }
+   ],
+   "ahead": [
+    {
+     "text": "Two designs go to review on 7 October.",
+     "src": ""
+    }
+   ],
+   "target_date": "The pilot opens on 24 November 2025.",
+   "plain": "The pilot has a smaller first group and is on its way."
+  }
+ ],
+ "jira": {},
+ "sources_done": {
+  "Berth Planner": 7,
+  "Cargo Manifest": 4,
+  "Customs Gateway": 2,
+  "Shipper CRM": 1,
+  "Reefer Telemetry": 1
+ },
+ "milestones": [
+  {
+   "date": "2025-10-21",
+   "label": "Design review: Reefer Telemetry"
+  },
+  {
+   "date": "2025-10-31",
+   "label": "Cargo Manifest published"
+  },
+  {
+   "date": "2025-11-14",
+   "label": "All five sources published"
+  },
+  {
+   "date": "2025-11-26",
+   "label": "Three products accepted"
+  },
+  {
+   "date": "2025-11-28",
+   "label": "Live is frozen"
+  },
+  {
+   "date": "2025-12-08",
+   "label": "The pilot opens"
+  }
+ ],
+ "cadence": "files and messages",
+ "uses": [
+  {
+   "name": "Arrival Board",
+   "short": "when a vessel berths",
+   "what": "The next 72 hours of vessel calls, with the age of the data.",
+   "sources": "Berth Planner, Cargo Manifest, Shipper CRM"
+  },
+  {
+   "name": "Cold Chain Report",
+   "short": "was the cargo kept cold",
+   "what": "Minutes outside the agreed temperature, per container. It does not judge the cargo.",
+   "sources": "Reefer Telemetry, Cargo Manifest"
+  },
+  {
+   "name": "Clearance Tracker",
+   "short": "where the papers are",
+   "what": "The latest customs status, and who has to act next: shipper, agent or customs.",
+   "sources": "Customs Gateway, Cargo Manifest"
+  }
+ ],
+ "roles_matrix": {
+  "rows": [
+   "Berth Planner",
+   "Cargo Manifest",
+   "Customs Gateway",
+   "Shipper CRM",
+   "Reefer Telemetry"
+  ],
+  "cols": [
+   "Data architect",
+   "Enterprise architect",
+   "Delivery lead",
+   "Data engineer",
+   "Shippers' Desk"
+  ],
+  "cells": {
+   "Berth Planner|Data architect": "owns",
+   "Berth Planner|Enterprise architect": "consulted",
+   "Berth Planner|Delivery lead": "informed",
+   "Berth Planner|Data engineer": "does",
+   "Berth Planner|Shippers' Desk": "consulted",
+   "Cargo Manifest|Data architect": "owns",
+   "Cargo Manifest|Enterprise architect": "consulted",
+   "Cargo Manifest|Delivery lead": "informed",
+   "Cargo Manifest|Data engineer": "does",
+   "Cargo Manifest|Shippers' Desk": "consulted",
+   "Customs Gateway|Data architect": "owns",
+   "Customs Gateway|Enterprise architect": "consulted",
+   "Customs Gateway|Delivery lead": "informed",
+   "Customs Gateway|Data engineer": "does",
+   "Customs Gateway|Shippers' Desk": "consulted",
+   "Shipper CRM|Data architect": "owns",
+   "Shipper CRM|Enterprise architect": "informed",
+   "Shipper CRM|Delivery lead": "consulted",
+   "Shipper CRM|Data engineer": "does",
+   "Shipper CRM|Shippers' Desk": "consulted",
+   "Reefer Telemetry|Data architect": "owns",
+   "Reefer Telemetry|Enterprise architect": "consulted",
+   "Reefer Telemetry|Delivery lead": "consulted",
+   "Reefer Telemetry|Data engineer": "does",
+   "Reefer Telemetry|Shippers' Desk": "consulted"
+  },
+  "values": {}
+ },
+ "people": [
+  {
+   "name": "Nadia Reyes",
+   "role": "Principal Data Architect",
+   "group": "decides",
+   "looks_after": "the designs and who may read what",
+   "now": "the temperature design, for 21 October",
+   "tracker": true
+  },
+  {
+   "name": "Priya Raman",
+   "role": "Delivery Lead",
+   "group": "decides",
+   "looks_after": "scope, order and dates",
+   "now": "the plan after the new date",
+   "tracker": true
+  },
+  {
+   "name": "Tomas Lindqvist",
+   "role": "Enterprise Architect",
+   "group": "decides",
+   "looks_after": "platform choices and exceptions",
+   "now": "the review on 21 October",
+   "tracker": false
+  },
+  {
+   "name": "Owen Baptiste",
+   "role": "Data Engineer",
+   "group": "builds",
+   "looks_after": "Berth Planner and Reefer Telemetry",
+   "now": "the age of the last file on Arrival Board",
+   "tracker": true
+  },
+  {
+   "name": "Mei Tanaka",
+   "role": "Data Engineer",
+   "group": "builds",
+   "looks_after": "Cargo Manifest, Customs Gateway, Shipper CRM",
+   "now": "container checks and repeated messages",
+   "tracker": true
+  },
+  {
+   "name": "Idris Vance",
+   "role": "Shippers' Desk Lead",
+   "group": "supports",
+   "looks_after": "acceptance of the products",
+   "now": "the list of account numbers",
+   "tracker": true
+  },
+  {
+   "name": "Clara Duarte",
+   "role": "Project Manager",
+   "group": "supports",
+   "looks_after": "the board, the calendar and this report",
+   "now": "the message to the eight shippers",
+   "tracker": false
+  },
+  {
+   "name": "Lena Hofmann",
+   "role": "Database Administrator",
+   "group": "supports",
+   "looks_after": "read access to source systems",
+   "now": "access to two tables of Shipper CRM",
+   "tracker": false
+  }
+ ],
+ "initiative_key": "TIDE-100",
+ "epics": [
+  {
+   "k": "TIDE-101",
+   "n": "Berth Planner"
+  },
+  {
+   "k": "TIDE-102",
+   "n": "Cargo Manifest"
+  },
+  {
+   "k": "TIDE-103",
+   "n": "Customs Gateway"
+  },
+  {
+   "k": "TIDE-104",
+   "n": "Shipper CRM"
+  },
+  {
+   "k": "TIDE-105",
+   "n": "Reefer Telemetry"
+  },
+  {
+   "k": "TIDE-100",
+   "n": "Architecture and leadership"
+  }
+ ],
+ "title_example": {
+  "source": "Cargo Manifest",
+  "step": "Conform",
+  "detail": "check digit and quarantine"
+ },
+ "sources": [
+  {
+   "name": "Berth Planner",
+   "what": "Vessel calls and berth windows. It tells a shipper when a vessel berths.",
+   "who": "Owen Baptiste builds, the port planning vendor runs it",
+   "now": "Live since 10 October 2025",
+   "next": "Two real shipments are checked by 24 October",
+   "tracker": "TIDE-101"
+  },
+  {
+   "name": "Cargo Manifest",
+   "what": "What each vessel carries, line by line.",
+   "who": "Mei Tanaka builds",
+   "now": "Conform: container numbers are being checked",
+   "next": "Published by 31 October",
+   "tracker": "TIDE-102"
+  },
+  {
+   "name": "Customs Gateway",
+   "what": "Messages about the state of each customs declaration.",
+   "who": "Mei Tanaka builds",
+   "now": "Land: repeated messages are being removed",
+   "next": "Conformed by 31 October",
+   "tracker": "TIDE-103"
+  },
+  {
+   "name": "Shipper CRM",
+   "what": "Shipper accounts and one contact e-mail each.",
+   "who": "Mei Tanaka builds, Lena Hofmann opens the access",
+   "now": "Connect: read access is requested",
+   "next": "A first read once access is open, planned for 22 October",
+   "tracker": "TIDE-104"
+  },
+  {
+   "name": "Reefer Telemetry",
+   "what": "Temperature readings of refrigerated containers.",
+   "who": "Owen Baptiste builds",
+   "now": "Scope and design: version 2 goes to review",
+   "next": "The design review on 21 October",
+   "tracker": "TIDE-105"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "bronze",
+   "means": "the exact copy of what a source sent",
+   "write": "the original data"
+  },
+  {
+   "term": "silver",
+   "means": "data that follows the shared rules",
+   "write": "the checked data"
+  },
+  {
+   "term": "gold",
+   "means": "data shaped for one use",
+   "write": "the data behind a product"
+  },
+  {
+   "term": "quarantine",
+   "means": "a place for rows that fail a check",
+   "write": "rows set aside for a closer look"
+  },
+  {
+   "term": "conform",
+   "means": "make a source fit the shared rules",
+   "write": "bring into one standard form"
+  },
+  {
+   "term": "acceptance",
+   "means": "the Shippers' Desk checks a product with two real shipments",
+   "write": "approved by the Shippers' Desk"
+  },
+  {
+   "term": "freeze",
+   "means": "no change to the live system",
+   "write": "a pause in changes before the opening"
+  },
+  {
+   "term": "ADR",
+   "means": "a short record of one architecture decision",
+   "write": "a recorded decision"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Why did the date move?",
+   "background": "One source changed from a stream to files. Its design had to start again.",
+   "also": "Are you late?",
+   "say": "The opening moved from 24 November to 8 December because we chose a simpler way to receive temperatures, at about a quarter of the cost."
+  },
+  {
+   "q": "Can it move again?",
+   "background": "One design is still open. It has two review dates, 21 and 24 October.",
+   "also": "How safe is 8 December?",
+   "say": "One design is still to be approved. If that happens by 24 October, the date holds."
+  },
+  {
+   "q": "Will all shippers see it?",
+   "background": "The first group has eight shippers. Each one has cargo in at least two products.",
+   "also": "Who is in the pilot?",
+   "say": "The pilot opens to eight shippers. Others follow after we have learned from the first group."
+  },
+  {
+   "q": "Will it warn me when a container gets warm?",
+   "background": "Alerts need a person who answers at night. No team has that duty today.",
+   "also": "Are there alerts?",
+   "say": "The report shows how long a container was outside its range. Alerts are a question for after the opening."
+  }
+ ],
+ "status_why": {
+  "answer": "Not today. The effect of the new design is discussed on 14 October.",
+  "why": [
+   "The first source is live."
+  ],
+  "turns_at_risk": [
+   "The new design needs more time than the plan has."
+  ],
+  "who": ""
+ },
+ "with_you": [
+  {
+   "state": "every week",
+   "what": "The report",
+   "detail": "Copy the block at the top of this page. Change nothing in the dates.",
+   "from": "Agreed on 15 September"
+  }
+ ],
+ "tracker_changes": [
+  "Berth Planner: the feed for Arrival Board is closed."
+ ]
+}

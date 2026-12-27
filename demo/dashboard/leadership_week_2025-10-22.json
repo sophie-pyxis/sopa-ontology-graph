@@ -1,0 +1,218 @@
+{
+ "date": "2025-10-22",
+ "state": "agenda",
+ "rag": "green",
+ "why": "Every date holds. One architecture design must be approved by 24 October, and a second review is booked for that day.",
+ "title": "One decision before the build is complete",
+ "headline": "Two checks closed, access is requested, and one architecture design decides whether 8 December holds.",
+ "brief": {
+  "progress": "Voyage numbers and a sample of temperature files passed their checks.",
+  "problem": "The temperature architecture design is not approved yet.",
+  "ask": "None this week."
+ },
+ "tiles": [
+  {
+   "v": "1 of 5",
+   "l": "sources live",
+   "n": "Berth Planner"
+  },
+  {
+   "v": "4 of 5",
+   "l": "architecture designs approved"
+  },
+  {
+   "v": "47",
+   "l": "days to the opening",
+   "n": "counted from 22 October"
+  }
+ ],
+ "wins": [
+  {
+   "t": "Voyage numbers agree between manifests and berth times",
+   "so": "A container can be followed from vessel to vessel call.",
+   "who": "Mei Tanaka (build)",
+   "stream": "Building the sources"
+  },
+  {
+   "t": "Ten sample files of temperatures checked",
+   "so": "The new architecture design rests on real files.",
+   "who": "Owen Baptiste and Nadia Reyes",
+   "stream": "Architecture"
+  }
+ ],
+ "started": [
+  {
+   "t": "Removing repeated customs messages",
+   "next": "A full day is compared with the count of the gateway.",
+   "who": "Mei Tanaka"
+  },
+  {
+   "t": "Age of the last file on Arrival Board",
+   "next": "A shipper sees how old the data is.",
+   "who": "Owen Baptiste"
+  }
+ ],
+ "kept": [
+  {
+   "what": "Version 2 of the temperature architecture design, ready for review",
+   "by": "20 October",
+   "state": "on course",
+   "note": "Written on 17 October; comments close on 20 October."
+  },
+  {
+   "what": "Container checks on every voyage",
+   "by": "22 October",
+   "state": "on course",
+   "note": "The checks run; 41 rows are set aside."
+  },
+  {
+   "what": "Tell the eight shippers the new date",
+   "by": "16 October",
+   "state": "done",
+   "note": "Sent on 16 October."
+  }
+ ],
+ "people": [
+  {
+   "name": "Mei Tanaka",
+   "role": "Data Engineer",
+   "did": "Matched voyage numbers across two sources.",
+   "made": "Two products can use the same cargo lines."
+  },
+  {
+   "name": "Clara Duarte",
+   "role": "Project Manager",
+   "did": "Told eight shippers the new date.",
+   "made": "Nobody plans with the old date."
+  },
+  {
+   "name": "Owen Baptiste",
+   "role": "Data Engineer",
+   "did": "Checked ten sample files.",
+   "made": "The odd cases are known before the build."
+  }
+ ],
+ "pace": {
+  "label": "Cards closed",
+  "from": "2025-09-02",
+  "to": "2025-12-08",
+  "done": 19,
+  "of": 50,
+  "title": "The time used is running ahead of the cards closed"
+ },
+ "sources": [
+  {
+   "name": "Berth Planner",
+   "done": 5,
+   "doing": 0,
+   "rag": "green",
+   "note": "live; two real shipments are checked next",
+   "next": "Accepted, 26 November"
+  },
+  {
+   "name": "Cargo Manifest",
+   "done": 3,
+   "doing": 1,
+   "rag": "green",
+   "note": "41 rows are set aside",
+   "next": "Published, 31 October"
+  },
+  {
+   "name": "Customs Gateway",
+   "done": 2,
+   "doing": 1,
+   "rag": "green",
+   "note": "repeats are being removed",
+   "next": "Conformed, 31 October"
+  },
+  {
+   "name": "Shipper CRM",
+   "done": 1,
+   "doing": 1,
+   "rag": "green",
+   "note": "access is asked for 22 October",
+   "next": "First read, 24 October"
+  },
+  {
+   "name": "Reefer Telemetry",
+   "done": 0,
+   "doing": 1,
+   "rag": "amber",
+   "note": "version 2 is with the reviewers",
+   "next": "Second review, 24 October"
+  }
+ ],
+ "sources_source": "Jira, 17 October 2025",
+ "sources_title": "One source is live, three are being built and one waits for its architecture design",
+ "lowlights": [
+  "No product has been accepted by the business yet."
+ ],
+ "risks": [
+  {
+   "label": "Temperature architecture design not approved",
+   "l": 2,
+   "i": 3,
+   "top": true,
+   "cause": "one source changed the way it sends data",
+   "event": "its architecture design is not approved on 21 October",
+   "effect": "use the spare days of the plan",
+   "owner": "Principal Data Architect",
+   "plan": "second review on 24 October",
+   "review": "24 October"
+  },
+  {
+   "label": "One shipper sees the cargo of another",
+   "l": 1,
+   "i": 3,
+   "cause": "three products share one access rule",
+   "event": "the rule misses a case",
+   "effect": "close a product until it is fixed",
+   "owner": "Principal Data Architect",
+   "plan": "a test account for each shipper",
+   "review": "12 November"
+  },
+  {
+   "label": "Repeated customs messages",
+   "l": 2,
+   "i": 1,
+   "cause": "the gateway sends a message again when it gets no receipt",
+   "event": "a declaration is counted twice",
+   "effect": "show a wrong total for a day",
+   "owner": "Data Engineer",
+   "plan": "remove repeats on landing",
+   "review": "22 October"
+  }
+ ],
+ "asks": [],
+ "topics": [
+  {
+   "t": "What happens if the review says no",
+   "why": "One architecture design carries the date.",
+   "position": "The second review on 24 October keeps the date. After that, the plan is looked at again in the open."
+  }
+ ],
+ "plans": [
+  {
+   "what": "First check of berth times with two real shipments",
+   "who": "Idris Vance",
+   "by": "24 October"
+  },
+  {
+   "what": "Cargo lines published",
+   "who": "Mei Tanaka",
+   "by": "31 October"
+  },
+  {
+   "what": "First read of shipper accounts",
+   "who": "Mei Tanaka",
+   "by": "24 October"
+  }
+ ],
+ "kpis": {
+  "title": "One of four measures reports; the others start with acceptance and with the opening",
+  "here": "live",
+  "values": {
+   "age": "38 minutes on average, Berth Planner"
+  }
+ }
+}

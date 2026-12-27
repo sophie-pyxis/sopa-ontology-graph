@@ -1,0 +1,137 @@
+{
+ "date": "2025-10-08",
+ "state": "held",
+ "rag": "green",
+ "why": "Every date of the plan holds; one architecture design is looked at again.",
+ "title": "First source ready to go live",
+ "headline": "Two architecture designs were approved, and the first source is ready to go live.",
+ "brief": {
+  "progress": "Two architecture designs approved on 7 October.",
+  "problem": "Streaming temperatures costs four times as much as files.",
+  "ask": "None this week."
+ },
+ "tiles": [
+  {
+   "v": "4 of 5",
+   "l": "architecture designs approved",
+   "n": "one is looked at again"
+  },
+  {
+   "v": "8",
+   "l": "shippers in the first group",
+   "n": "it was twelve"
+  },
+  {
+   "v": "0",
+   "l": "exceptions to the charter"
+  }
+ ],
+ "wins": [
+  {
+   "t": "Architecture designs for customs and shipper accounts approved",
+   "so": "Both can be built without a further decision.",
+   "who": "Nadia Reyes (author), Tomas Lindqvist (review)",
+   "stream": "Architecture"
+  },
+  {
+   "t": "Berth times passed a full night of checks",
+   "so": "The first source can go live on 10 October.",
+   "who": "Owen Baptiste (build)",
+   "stream": "Building the sources"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Berth Planner",
+   "done": 4,
+   "doing": 1,
+   "rag": "green",
+   "note": "one night of checks passed",
+   "next": "Live, 10 October"
+  },
+  {
+   "name": "Cargo Manifest",
+   "done": 3,
+   "doing": 1,
+   "rag": "green",
+   "note": "container numbers are next",
+   "next": "Published, 31 October"
+  },
+  {
+   "name": "Customs Gateway",
+   "done": 1,
+   "doing": 1,
+   "rag": "green",
+   "note": "access is open",
+   "next": "Landed, 21 October"
+  },
+  {
+   "name": "Shipper CRM",
+   "done": 1,
+   "doing": 0,
+   "rag": "green",
+   "note": "architecture design approved",
+   "next": "Access, 22 October"
+  },
+  {
+   "name": "Reefer Telemetry",
+   "done": 0,
+   "doing": 1,
+   "rag": "amber",
+   "note": "the way of sending is looked at again",
+   "next": "Architecture design, 21 October"
+  }
+ ],
+ "risks": [
+  {
+   "label": "Repeated customs messages",
+   "l": 2,
+   "i": 1,
+   "cause": "the gateway sends a message again when it gets no receipt",
+   "event": "a declaration is counted twice",
+   "effect": "show a wrong total for a day",
+   "owner": "Data Engineer",
+   "plan": "remove repeats on landing",
+   "review": "22 October"
+  }
+ ],
+ "asks": [],
+ "plans": [
+  {
+   "what": "Compare a stream with 15-minute files",
+   "who": "Owen Baptiste",
+   "by": "14 October"
+  },
+  {
+   "what": "Show the three products to the Shippers' Desk",
+   "who": "Nadia Reyes",
+   "by": "10 October"
+  },
+  {
+   "what": "Put Berth Planner live",
+   "who": "Owen Baptiste",
+   "by": "10 October"
+  }
+ ],
+ "kpis": {
+  "title": "No measure reports yet; the first starts when Berth Planner is live",
+  "here": "design",
+  "values": {}
+ },
+ "outcome": {
+  "decisions": [
+   "Files every 15 minutes are accepted if the cost comparison confirms it."
+  ],
+  "actions": [
+   {
+    "who": "Priya Raman",
+    "what": "Check the effect on the opening date",
+    "by": "14 October",
+    "done": "Done on 14 October"
+   }
+  ],
+  "notes": [
+   "No exception to the charter is needed."
+  ]
+ }
+}

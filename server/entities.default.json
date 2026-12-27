@@ -1,0 +1,16 @@
+[
+ {"name": "design", "type": "concept", "aliases": ["designs", "desenho", "desenhos"], "about": "an architecture proposed for review: a source, a data product or a general one"},
+ {"name": "exception", "type": "concept", "aliases": ["exceptions", "exceção"], "about": "a recorded departure from a rule: the rule, what is done instead, why, who allowed it, until when"},
+ {"name": "charter", "type": "framework", "aliases": [], "about": "the rules that outrank every other text in the memory"},
+ {"name": "working agreement", "type": "document", "aliases": ["working-agreement"], "about": "how the team works together day to day"},
+ {"name": "bronze", "type": "layer", "aliases": ["bronze layer"], "about": "data as it arrived"},
+ {"name": "silver", "type": "layer", "aliases": ["silver layer"], "about": "cleaned and conformed data"},
+ {"name": "gold", "type": "layer", "aliases": ["gold layer"], "about": "data shaped for its readers"},
+ {"name": "sandbox", "type": "environment", "aliases": [], "about": "where an engineer tries things"},
+ {"name": "staging", "type": "environment", "aliases": [], "about": "where a release is rehearsed"},
+ {"name": "live", "type": "environment", "aliases": ["production"], "about": "what readers use"},
+ {"name": "personal data", "type": "concept", "aliases": ["PII"], "about": "anything that points to one living person"},
+ {"name": "freshness", "type": "concept", "aliases": [], "about": "the age of the newest good load when the reader looks"},
+ {"name": "MCP", "type": "concept", "aliases": ["Model Context Protocol"], "about": "the protocol this memory server speaks"},
+ {"name": "[[tracker.system]]", "type": "tool", "aliases": [], "about": "the tracker: status, owner and dates of the work live there"}
+]

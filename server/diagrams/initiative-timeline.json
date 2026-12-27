@@ -1,0 +1,65 @@
+{
+ "type": "timeline",
+ "title": "[[initiative.name]]: two gates before 8 December 2025",
+ "subtitle": "Dates of the demo plan: replace them with yours",
+ "represents": "the plan of the initiative on the calendar",
+ "start": "2025-09-01",
+ "end": "2025-12-19",
+ "today": "2025-10-17",
+ "lanes": [
+  {
+   "id": "src",
+   "label": "Sources"
+  },
+  {
+   "id": "prod",
+   "label": "Products"
+  },
+  {
+   "id": "gate",
+   "label": "Gates"
+  }
+ ],
+ "items": [
+  {
+   "id": "a",
+   "lane": "src",
+   "label": "[[sources.0.name]]",
+   "start": "2025-09-02",
+   "end": "2025-10-10",
+   "kind": "silver"
+  },
+  {
+   "id": "b",
+   "lane": "src",
+   "label": "Other four sources",
+   "start": "2025-09-15",
+   "end": "2025-11-14",
+   "kind": "bronze"
+  },
+  {
+   "id": "c",
+   "lane": "prod",
+   "label": "Three products",
+   "start": "2025-10-13",
+   "end": "2025-11-26",
+   "kind": "gold"
+  },
+  {
+   "id": "d",
+   "lane": "gate",
+   "label": "Freeze",
+   "start": "2025-11-28",
+   "milestone": true,
+   "kind": "decision"
+  },
+  {
+   "id": "e",
+   "lane": "gate",
+   "label": "Pilot opens",
+   "start": "2025-12-08",
+   "milestone": true,
+   "kind": "decision"
+  }
+ ]
+}

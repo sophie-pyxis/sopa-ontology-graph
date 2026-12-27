@@ -1,0 +1,16 @@
+{
+ "rule": "Leave an artifact alone unless its state allows the write. Not in this list = on_request. This register is a demo: put your own in ~/.sopa/artifacts.json.",
+ "states": {"live": "Live: refreshed by the routine", "weekly": "Weekly: on its day", "on_request": "Only when you ask", "closed": "Closed: a record"},
+ "items": [
+  {"id": "panel", "slug": "demo-panel", "title": "[[panel.title]]", "state": "live", "since": "2025-09-15", "why": "The daily page. Rebuilt every working day."},
+  {"id": "readiness", "slug": "demo-readiness", "title": "Source readiness sheet", "state": "live", "since": "2025-10-01", "why": "One line per source, read by the engineers each morning."},
+  {"id": "weekly", "slug": "demo-weekly", "title": "[[platform.name]]: weekly report and quick guide", "state": "weekly", "since": "2025-09-16", "why": "The page for the project manager."},
+  {"id": "leadership", "slug": "demo-leadership", "title": "[[initiative.name]]: leadership agenda", "state": "weekly", "weekday": 2, "since": "2025-09-17", "why": "One new week on top, before each leadership review."},
+  {"id": "starter-guide", "slug": "demo-starter-guide", "title": "[[platform.name]] for new joiners", "state": "on_request", "since": "2025-09-22", "why": "Changes when somebody joins, not every week."},
+  {"id": "manifest-design", "slug": "demo-manifest-design", "title": "[[sources.1.name]]: Design A", "state": "on_request", "since": "2025-10-02", "why": "Approved. A change goes through a new review."},
+  {"id": "access-map", "slug": "demo-access-map", "title": "Who can read what", "state": "on_request", "since": "2025-10-06", "why": "Changes with a decision on access, never by itself."},
+  {"id": "board", "slug": "demo-board", "title": "[[initiative.name]]: card board", "state": "on_request", "since": "2025-09-29", "why": "Printed for a workshop. The tracker holds the state of the cards."},
+  {"id": "stream-sketch", "slug": "demo-stream-sketch", "title": "[[sources.4.name]] as a stream: first sketch", "state": "closed", "since": "2025-10-08", "why": "Replaced by the 15-minute files."},
+  {"id": "kickoff", "slug": "demo-kickoff", "title": "Kick-off slides", "state": "closed", "since": "2025-09-12", "why": "A record of what was agreed that day."}
+ ]
+}

@@ -1,0 +1,93 @@
+[
+ {
+  "subject": "Builders: what is blocked",
+  "start": {
+   "dateTime": "2025-10-17T10:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-17T10:30:00"
+  }
+ },
+ {
+  "subject": "Reefer Telemetry: walk through version 2 with Owen",
+  "start": {
+   "dateTime": "2025-10-17T14:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-17T15:00:00"
+  }
+ },
+ {
+  "subject": "Shipper Pilot: start of the week",
+  "start": {
+   "dateTime": "2025-10-20T09:30:00"
+  },
+  "end": {
+   "dateTime": "2025-10-20T10:00:00"
+  }
+ },
+ {
+  "subject": "Reefer Telemetry: answer the comments",
+  "start": {
+   "dateTime": "2025-10-20T15:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-20T16:00:00"
+  }
+ },
+ {
+  "subject": "Design review",
+  "start": {
+   "dateTime": "2025-10-21T10:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-21T11:00:00"
+  }
+ },
+ {
+  "subject": "Leadership review",
+  "start": {
+   "dateTime": "2025-10-22T11:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-22T12:00:00"
+  }
+ },
+ {
+  "subject": "Shippers' Desk: account numbers",
+  "start": {
+   "dateTime": "2025-10-22T16:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-22T16:30:00"
+  }
+ },
+ {
+  "subject": "Company news",
+  "start": {
+   "dateTime": "2025-10-23T13:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-23T14:00:00"
+  },
+  "calendarOwnerResponse": "declined"
+ },
+ {
+  "subject": "Builders: what is blocked",
+  "start": {
+   "dateTime": "2025-10-24T10:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-24T10:30:00"
+  }
+ },
+ {
+  "subject": "Second design review, only if needed",
+  "start": {
+   "dateTime": "2025-10-24T14:00:00"
+  },
+  "end": {
+   "dateTime": "2025-10-24T14:45:00"
+  }
+ }
+]

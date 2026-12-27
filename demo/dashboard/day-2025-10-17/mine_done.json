@@ -1,0 +1,234 @@
+{
+ "issues": [
+  {
+   "key": "OPS-40",
+   "fields": {
+    "summary": "Platform — List of the old port reports",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-09-01T14:00:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-106",
+   "fields": {
+    "summary": "[SP] Berth Planner — Scope and design: version 3",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-09-23T11:05:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-112",
+   "fields": {
+    "summary": "[SP] Governance — Times: one rule for every source",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-09-24T15:30:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-107",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Scope and design: Design A",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-09-30T11:10:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-108",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Scope and design: Design A",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-07T10:50:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-109",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Scope and design: Design A",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-07T11:15:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-114",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Connect: stream client",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-08T13:00:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-110",
+   "fields": {
+    "summary": "[SP] Berth Planner — Scope and design: Design B, Arrival Board",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-09T16:10:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-115",
+   "fields": {
+    "summary": "[SP] Data products — Alerts by e-mail: compare the options",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-15T14:20:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-130",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: sample of files checked",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-16",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-16T16:45:00+00:00"
+   }
+  }
+ ]
+}

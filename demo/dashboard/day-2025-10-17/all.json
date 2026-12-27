@@ -1,0 +1,804 @@
+{
+ "issues": [
+  {
+   "key": "TIDE-100",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Governance",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-101",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Berth Planner",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-102",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Cargo Manifest",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-103",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Customs Gateway",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-104",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Shipper CRM",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-105",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Reefer Telemetry",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-118",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Conform: check digit and quarantine",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-22",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-119",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Publish: cargo lines for the products",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-120",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Scope and design: Design B, cargo lines",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-15",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-121",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Acceptance: two real shipments",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-21",
+    "assignee": {
+     "displayName": "Idris Vance"
+    }
+   }
+  },
+  {
+   "key": "TIDE-124",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Land: keep every message once",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-21",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-125",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Conform: latest status per declaration",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-126",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Scope and design: Design B, Clearance Tracker",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-29",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-127",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Publish: Clearance Tracker feed",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-14",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-128",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Scope and design: Design B, view per shipper",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-129",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Acceptance: two real shipments",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-24",
+    "assignee": {
+     "displayName": "Idris Vance"
+    }
+   }
+  },
+  {
+   "key": "TIDE-131",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: version 2",
+    "status": {
+     "name": "In review",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-21",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-132",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: Design B, Cold Chain Report",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-04",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-134",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Connect: first read of two tables",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-24",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-135",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Land: accounts and contacts",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-03",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-136",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Conform: one account per shipper",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-10",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  },
+  {
+   "key": "TIDE-137",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Publish: names for Arrival Board",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-14",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-138",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Connect: file drop every 15 minutes",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-28",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-139",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Land: readings in the order measured",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-05",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-140",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Conform: minutes outside the range",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-11",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-141",
+   "fields": {
+    "summary": "[SP] Governance — Access rule per shipper: who sees which container",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-12",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-142",
+   "fields": {
+    "summary": "[SP] Governance — Design review: agendas for October",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-143",
+   "fields": {
+    "summary": "[SP] Measures — Definition: minutes outside the range",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-07",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-144",
+   "fields": {
+    "summary": "[SP] Measures — Usage: what we count in the first month",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-12-04",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-145",
+   "fields": {
+    "summary": "[SP] Data products — Opening checklist",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-12-05",
+    "assignee": {
+     "displayName": "Priya Raman"
+    }
+   }
+  },
+  {
+   "key": "TIDE-146",
+   "fields": {
+    "summary": "[SP] Platform — Architecture page: redraw the reefer part",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-147",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Publish: Cold Chain Report feed",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-14",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-148",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Acceptance: two real shipments",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-25",
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-149",
+   "fields": {
+    "summary": "[SP] Berth Planner — Acceptance: two real shipments",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-24",
+    "assignee": {
+     "displayName": "Idris Vance"
+    }
+   }
+  },
+  {
+   "key": "TIDE-150",
+   "fields": {
+    "summary": "[SP] Berth Planner — Publish: show the age of the last file",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-20",
+    "assignee": {
+     "displayName": "Owen Baptiste"
+    }
+   }
+  },
+  {
+   "key": "TIDE-151",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Acceptance: the names shippers see",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-26",
+    "assignee": null
+   }
+  },
+  {
+   "key": "TIDE-152",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Conform: three names with two spellings",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-10",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    }
+   }
+  }
+ ]
+}

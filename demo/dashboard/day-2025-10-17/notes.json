@@ -1,0 +1,242 @@
+{
+ "changes": [
+  "Reefer Telemetry: version 2 of the design is written and waits for your comments",
+  "Asked Lena Hofmann for read access to two CRM tables, by 22 October (OPS-41)"
+ ],
+ "waiting_on_me": [
+  {
+   "who": "Owen Baptiste",
+   "what": "Comment on section 7 of the reefer design",
+   "why": "The design goes to review on Tuesday 21 October, and comments close on Monday.",
+   "how": "Read only section 7, late blocks, and write one remark.",
+   "since": "2025-10-17",
+   "link": "https://tracker.example.com/browse/TIDE-131"
+  },
+  {
+   "who": "Mei Tanaka",
+   "what": "Decide what happens to the 41 rows in quarantine",
+   "why": "Mei runs the check on all voyages next, and the rule must be written first.",
+   "how": "Open three of the 41 rows and note what they have in common.",
+   "since": "2025-10-15",
+   "link": "https://tracker.example.com/browse/TIDE-118"
+  },
+  {
+   "who": "Clara Duarte",
+   "what": "One sentence for the shippers about the new date",
+   "why": "Eight shippers have the date. They do not have the reason yet.",
+   "how": "Write the sentence without the word stream.",
+   "since": "2025-10-16"
+  }
+ ],
+ "waiting_on_others": [
+  {
+   "who": "Lena Hofmann",
+   "what": "Read access to two tables of Shipper CRM (OPS-41)",
+   "since": "2025-10-16",
+   "due": "2025-10-22"
+  },
+  {
+   "who": "Idris Vance",
+   "what": "Which of the eight shippers have more than one account number",
+   "since": "2025-10-13",
+   "due": "2025-10-22"
+  },
+  {
+   "who": "Priya Raman",
+   "what": "How long a temperature history stays available to a shipper",
+   "since": "2025-10-14",
+   "due": "2025-10-24"
+  },
+  {
+   "who": "Vendor of Customs Gateway",
+   "what": "Whether a withdrawn declaration sends a message",
+   "since": "2025-10-13"
+  }
+ ],
+ "cards_new": {
+  "TIDE-152": {
+   "hours": 5,
+   "start": "2025-11-05",
+   "end": "2025-11-10",
+   "ep": "TIDE-104",
+   "st": "Conform",
+   "owner": "mei",
+   "t": "[SP] Shipper CRM — Conform: three names with two spellings"
+  }
+ },
+ "meetings_new": [
+  {
+   "date": "2025-10-15",
+   "title": "Leadership review",
+   "summary": "The leadership heard the new date and the reason for it.",
+   "decided": [
+    "Temperature alerts by e-mail stay out of the pilot."
+   ],
+   "for_me": [
+    "Close the card on alerts."
+   ],
+   "for_others": [
+    "Priya: bring the question back after the opening."
+   ],
+   "tone": 1,
+   "reading": "The Enterprise Architect presented the change as routine. Nobody asked for the old date back.",
+   "outcome_for_me": "good"
+  },
+  {
+   "date": "2025-10-16",
+   "title": "Reefer files (ten samples)",
+   "summary": "Owen Baptiste and you checked ten sample files.",
+   "decided": [
+    "A reading is ordered by the time it was measured, not by the time it arrived."
+   ],
+   "for_me": [
+    "Comment on section 7, late blocks."
+   ],
+   "for_others": [
+    "Owen: write the case of a vessel at sea."
+   ],
+   "tone": 1,
+   "reading": "A quiet working session. The doubt about late blocks was said openly.",
+   "outcome_for_me": "good"
+  }
+ ],
+ "readings_new": [
+  {
+   "name": "Clara Duarte",
+   "date": "2025-10-16",
+   "where": "Chat",
+   "tone": 1,
+   "act": "praises",
+   "sought": "",
+   "to_me": 1,
+   "fact": "She wrote: \"The page with full dates is the only one I did not have to ask about.\"",
+   "reading": "Exact dates save her a question."
+  },
+  {
+   "name": "Lena Hofmann",
+   "date": "2025-10-16",
+   "where": "Ticket",
+   "tone": 0,
+   "act": "context",
+   "sought": "",
+   "to_me": 1,
+   "fact": "She confirmed that the request for two tables arrived and gave no date yet.",
+   "reading": "Neutral. Her earlier answers came by the date asked."
+  },
+  {
+   "name": "Owen Baptiste",
+   "date": "2025-10-17",
+   "where": "Chat",
+   "tone": 1,
+   "act": "seeks",
+   "sought": "review",
+   "to_me": 1,
+   "fact": "He sent version 2 of the reefer design and asked: \"Can you read section 7 first? I am least sure about late blocks.\"",
+   "reading": "He names his own doubt, which makes the review short."
+  }
+ ],
+ "stances": {
+  "Clara": {
+   "stance": "Growing support",
+   "confidence": "medium",
+   "moved": "It moved up on 16 October, when she wrote that the page answered her questions."
+  }
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary of the day",
+   "lead": "Six short paragraphs: where the pilot is, what moves, what is stuck, what changed, what needs you, what can wait.",
+   "blocks": [
+    {
+     "p": [
+      "**Where we are.** The pilot opens to eight shippers on Monday 8 December 2025. One source is live, one is being conformed, one is landing, one waits for access and one is in design.",
+      "**What moves.** Mei Tanaka works on the check digits of Cargo Manifest and on the repeated messages of Customs Gateway. Owen Baptiste adds the age of the last file to Arrival Board.",
+      "**What is stuck.** Nothing is blocked today. Shipper CRM cannot start before Lena Hofmann opens two tables. The date asked for is Wednesday 22 October.",
+      "**What changed.** Two cards closed on 16 October: the voyage number of Cargo Manifest, and the sample of reefer files. Version 2 of the reefer design is written.",
+      "**What needs you.** The reefer design needs your comments before Monday evening. Mei needs a yes or a no on 41 rows in quarantine.",
+      "**What can wait.** The Design B pages of Customs Gateway and Shipper CRM. They start on 22 October and 27 October."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "title": "What you need to do",
+   "lead": "One thing at a time. Each line has a first step that takes two minutes.",
+   "blocks": [
+    {
+     "h": "Today, Friday 17 October",
+     "ol": [
+      "**Read section 7 of the reefer design.** First two minutes: open the page at “Risks” and mark the sentence about late blocks.",
+      "**Decide on the 41 rows in quarantine.** First two minutes: open three rows and compare the owner code.",
+      "**Close Cargo Manifest, Design B, or give it a new date.** First two minutes: write in the card what is missing."
+     ]
+    },
+    {
+     "h": "Monday 20 October",
+     "ol": [
+      "Send version 2 for comments before 10:00, with one request and one date.",
+      "Answer the comments in the meeting at 15:00."
+     ]
+    },
+    {
+     "h": "Done is",
+     "ul": [
+      "The design: every comment has an answer on the page.",
+      "The 41 rows: the rule is written in the card TIDE-118, with one example.",
+      "The late card: it is closed, or it has a date you believe in."
+     ],
+     "note": "If only one thing gets done today, choose the reefer design. It is the only one with a review on Tuesday."
+    }
+   ]
+  }
+ ],
+ "mirror": {
+  "now": {
+   "t": "Send version 2 of the reefer design for comments",
+   "s": "It is the one design that can still move the opening date. Comments close on Monday 20 October.",
+   "steps": [
+    [
+     "Read section 7, late blocks",
+     "Owen marked it as his doubt",
+     "10 min"
+    ],
+    [
+     "Write the reader into section 1",
+     "Tomas asked for this on 9 September",
+     "5 min"
+    ],
+    [
+     "Send the page to the reviewers",
+     "one request, one date: 20 October",
+     "5 min"
+    ],
+    [
+     "Decide on the 41 rows",
+     "Mei waits for a yes or a no",
+     "15 min"
+    ]
+   ]
+  },
+  "voice": [
+   {
+    "d": "2025-10-14",
+    "r": "Design review",
+    "p": 17,
+    "n": 7,
+    "o": "The date was the subject. You explained the reason once."
+   }
+  ],
+  "lenses": [
+   {
+    "id": "shipper",
+    "level": 2,
+    "v": "Not shown yet: no shipper has seen a product."
+   }
+  ]
+ },
+ "takeaways": {
+  "funnel": "Two cards closed on 16 October; the next to close is the age of the last Berth Planner file."
+ }
+}

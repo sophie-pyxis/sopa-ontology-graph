@@ -1,0 +1,118 @@
+{
+ "title": "Shipper Pilot: weekly leadership agenda",
+ "what": "One page for the leadership review: what was delivered, where the plan stands, what could go wrong, and what is asked. The newest week is on top.",
+ "as_of": "2025-10-15",
+ "updated": "15 Oct 09:00",
+ "milestones": [
+  {
+   "date": "2025-09-02",
+   "label": "Kick-off",
+   "note": "Purpose, sources and products agreed."
+  },
+  {
+   "date": "2025-10-21",
+   "label": "Temperature architecture design approved",
+   "note": "A second review is booked for 24 October."
+  },
+  {
+   "date": "2025-10-31",
+   "label": "Cargo lines published",
+   "note": "The first data two products share."
+  },
+  {
+   "date": "2025-11-14",
+   "label": "All five sources published",
+   "note": "The last build step."
+  },
+  {
+   "date": "2025-11-26",
+   "label": "Three products accepted",
+   "note": "Checked by the Shippers' Desk with two real shipments each."
+  },
+  {
+   "date": "2025-11-28",
+   "label": "Live is frozen",
+   "note": "No change until the opening."
+  },
+  {
+   "date": "2025-12-08",
+   "label": "The pilot opens",
+   "note": "Eight shippers, three products."
+  }
+ ],
+ "milestones_source": "the delivery plan, as changed on 14 October 2025",
+ "steps": [
+  "Scope and design",
+  "Connect",
+  "Land",
+  "Conform",
+  "Publish",
+  "Acceptance"
+ ],
+ "rag_criteria": [
+  [
+   "g",
+   "On track",
+   "every date of the plan holds"
+  ],
+  [
+   "a",
+   "At risk",
+   "one date is in danger and has a way back"
+  ],
+  [
+   "r",
+   "Off track",
+   "a date is lost and the plan changes"
+  ]
+ ],
+ "roles": "The Delivery Lead sets the status. The Principal Data Architect rates the risks.",
+ "kpis": [
+  {
+   "id": "open",
+   "name": "Shippers who open a product",
+   "measures": "accounts with a visit in the week",
+   "from": "open"
+  },
+  {
+   "id": "age",
+   "name": "Age of the data",
+   "measures": "minutes since the last good file",
+   "from": "live"
+  },
+  {
+   "id": "calls",
+   "name": "Calls to the Shippers' Desk",
+   "measures": "calls about berth, cold chain or papers",
+   "from": "accept"
+  },
+  {
+   "id": "cost",
+   "name": "Cost per container",
+   "measures": "monthly cost of the platform divided by containers followed",
+   "from": "open"
+  }
+ ],
+ "kpi_stages": [
+  {
+   "id": "design",
+   "label": "Architecture designs approved",
+   "note": "One per source."
+  },
+  {
+   "id": "live",
+   "label": "First source live",
+   "note": "Berth Planner, since 10 October 2025."
+  },
+  {
+   "id": "accept",
+   "label": "Products accepted",
+   "note": "Planned for 26 November 2025."
+  },
+  {
+   "id": "open",
+   "label": "Pilot open",
+   "note": "Planned for 8 December 2025."
+  }
+ ]
+}

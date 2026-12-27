@@ -1,0 +1,70 @@
+{
+ "about": "Your names. Every key you leave out keeps the value of server/house.default.json (the fictional demo), so replace all of them.",
+ "company": {
+  "name": "My Company",
+  "short": "",
+  "about": ""
+ },
+ "platform": {
+  "name": "DATA",
+  "long": "Our Data Platform",
+  "about": "",
+  "repo": ""
+ },
+ "initiative": {
+  "name": "First Project",
+  "tag": "[FP]",
+  "label": "first-project",
+  "about": ""
+ },
+ "owner": {
+  "name": "Owner Name",
+  "first": "Owner",
+  "role": "Data Architect",
+  "language": "en"
+ },
+ "people": [
+  {
+   "name": "Owner Name",
+   "first": "Owner",
+   "role": "Data Architect",
+   "ask": ""
+  }
+ ],
+ "teams": {
+  "engineering": "Engineering",
+  "business": "Business Team"
+ },
+ "tracker": {
+  "system": "Tracker",
+  "url": "https://tracker.example.com/browse/",
+  "keys": [
+   "DATA"
+  ],
+  "main_key": "DATA"
+ },
+ "sources": [],
+ "naming": {
+  "streams": [
+   "First Project",
+   "Platform"
+  ],
+  "themes": [
+   "Platform",
+   "Governance",
+   "All sources"
+  ],
+  "substreams": {}
+ },
+ "clock": {
+  "timezone": "UTC"
+ },
+ "panel": {
+  "title": "My panel",
+  "hours_per_week": 40
+ },
+ "weekly": {
+  "audience": "Project Manager",
+  "weekday": 4
+ }
+}

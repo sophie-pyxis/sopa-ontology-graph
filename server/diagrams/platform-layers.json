@@ -1,0 +1,156 @@
+{
+ "title": "Four layers: each reads only the one below it",
+ "subtitle": "How data moves through [[platform.name]], from source to reader",
+ "represents": "the layers of the platform and what each one is allowed to read",
+ "layout": "bands",
+ "groups": [
+  {
+   "id": "use",
+   "label": "Readers"
+  },
+  {
+   "id": "gold",
+   "label": "Gold: shaped for readers"
+  },
+  {
+   "id": "silver",
+   "label": "Silver: cleaned and conformed"
+  },
+  {
+   "id": "bronze",
+   "label": "Bronze: as it arrived"
+  },
+  {
+   "id": "src",
+   "label": "Sources"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "page",
+   "label": "Product pages",
+   "sub": "read gold only",
+   "kind": "consumer",
+   "group": "use",
+   "icon": "ui/layout-dashboard"
+  },
+  {
+   "id": "report",
+   "label": "Weekly report",
+   "sub": "read gold only",
+   "kind": "consumer",
+   "group": "use",
+   "icon": "ui/report"
+  },
+  {
+   "id": "prod",
+   "label": "Data products",
+   "sub": "one owner each",
+   "kind": "gold",
+   "group": "gold",
+   "focus": true,
+   "icon": "ui/package"
+  },
+  {
+   "id": "conf",
+   "label": "Conformed tables",
+   "sub": "one key, one meaning",
+   "kind": "silver",
+   "group": "silver",
+   "icon": "ui/filter"
+  },
+  {
+   "id": "chk",
+   "label": "Quality checks",
+   "sub": "stop a bad batch",
+   "kind": "control",
+   "group": "silver",
+   "icon": "ui/checklist"
+  },
+  {
+   "id": "raw",
+   "label": "Stored originals",
+   "sub": "never edited",
+   "kind": "bronze",
+   "group": "bronze",
+   "icon": "ui/box"
+  },
+  {
+   "id": "files",
+   "label": "Files",
+   "sub": "dropped on a schedule",
+   "kind": "source",
+   "group": "src",
+   "icon": "ui/file-text"
+  },
+  {
+   "id": "db",
+   "label": "Databases",
+   "sub": "read-only access",
+   "kind": "source",
+   "group": "src",
+   "icon": "ui/database"
+  },
+  {
+   "id": "msg",
+   "label": "Messages",
+   "sub": "one per event",
+   "kind": "source",
+   "group": "src",
+   "icon": "ui/mail"
+  }
+ ],
+ "edges": [
+  {
+   "from": "files",
+   "to": "raw",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "db",
+   "to": "raw",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "msg",
+   "to": "raw",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "raw",
+   "to": "conf",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "chk",
+   "to": "conf",
+   "label": "gate",
+   "kind": "control"
+  },
+  {
+   "from": "conf",
+   "to": "prod",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "prod",
+   "to": "page",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "prod",
+   "to": "report",
+   "label": "",
+   "kind": "data"
+  }
+ ],
+ "notes": [
+  "Charter P2: the stored original is never edited"
+ ]
+}

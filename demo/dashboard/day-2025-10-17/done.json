@@ -1,0 +1,50 @@
+{
+ "issues": [
+  {
+   "key": "TIDE-123",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Conform: voyage number",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-17",
+    "assignee": {
+     "displayName": "Mei Tanaka"
+    },
+    "resolutiondate": "2025-10-16T15:20:00+00:00"
+   }
+  },
+  {
+   "key": "TIDE-130",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: sample of files checked",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-16",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    },
+    "resolutiondate": "2025-10-16T16:45:00+00:00"
+   }
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "status_why": {
+  "answer": "No. The date moved once, on 14 October, and the new plan holds.",
+  "why": [
+   "{done} cards of the sources are closed; {cards} are open, and {in_progress} of those are in progress.",
+   "Every source has a named builder.",
+   "The one risky step has a second review date."
+  ],
+  "turns_at_risk": [
+   "The temperature design has no go by 24 October.",
+   "Cargo Manifest is not published by 31 October.",
+   "A shipper sees the cargo of another shipper in a test."
+  ],
+  "who": "The Delivery Lead decides the status word, with the Principal Data Architect."
+ },
+ "with_you": [
+  {
+   "state": "open",
+   "what": "Tell the eight shippers the reason for the new date",
+   "detail": "They have the date. The sentence with the reason comes from the Principal Data Architect.",
+   "from": "Design review, 14 October"
+  },
+  {
+   "state": "in progress",
+   "what": "Move the November dates on the board",
+   "detail": "Six cards still carry the old opening date in their description.",
+   "from": "Conversation of 15 October"
+  },
+  {
+   "state": "to confirm",
+   "what": "Room and time for the acceptance sessions",
+   "detail": "Three sessions between 17 and 26 November, one per product.",
+   "from": "Products walk-through, 10 October"
+  },
+  {
+   "state": "every week",
+   "what": "The report",
+   "detail": "Copy the block at the top of this page. Change nothing in the dates.",
+   "from": "Agreed on 15 September"
+  }
+ ],
+ "sources_done": {
+  "Berth Planner": 7,
+  "Cargo Manifest": 5,
+  "Customs Gateway": 2,
+  "Shipper CRM": 1,
+  "Reefer Telemetry": 2
+ },
+ "tracker_changes": [
+  "Closed: the voyage number of Cargo Manifest and the sample of temperature files, both on 16 October.",
+  "New: three shipper names with two spellings have a card of their own.",
+  "Closed without a result: alerts by e-mail, which are out of the pilot."
+ ]
+}

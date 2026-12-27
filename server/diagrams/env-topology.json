@@ -1,0 +1,62 @@
+{
+ "title": "A change passes three environments before a reader sees it",
+ "subtitle": "One direction, one gate between each",
+ "represents": "where a change runs before it is live and who opens each gate",
+ "layout": "flow",
+ "nodes": [
+  {
+   "id": "br",
+   "label": "Branch",
+   "sub": "one per ticket",
+   "kind": "process",
+   "col": 0,
+   "row": 0,
+   "icon": "ui/git-branch"
+  },
+  {
+   "id": "sb",
+   "label": "Sandbox",
+   "sub": "one per engineer",
+   "kind": "env",
+   "col": 1,
+   "row": 0
+  },
+  {
+   "id": "st",
+   "label": "Staging",
+   "sub": "rehearsal on yesterday's data",
+   "kind": "env",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "lv",
+   "label": "Live",
+   "sub": "what readers use",
+   "kind": "env",
+   "col": 3,
+   "row": 0,
+   "focus": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "br",
+   "to": "sb",
+   "label": "automatic",
+   "kind": "deploy"
+  },
+  {
+   "from": "sb",
+   "to": "st",
+   "label": "review passed",
+   "kind": "deploy"
+  },
+  {
+   "from": "st",
+   "to": "lv",
+   "label": "checks green for one night",
+   "kind": "deploy"
+  }
+ ]
+}

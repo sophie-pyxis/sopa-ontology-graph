@@ -1,0 +1,17 @@
+{
+  "description": "Asks for a confirmation before anything is written to an artifact its owner has closed (dashboard/artifacts.json, or ~/.sopa/artifacts.json).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__(publish_files|publish_version|edit_version)|Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/dashboard/guard.py\" hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

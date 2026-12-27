@@ -1,0 +1,86 @@
+{
+ "title": "[[initiative.name]]: five sources feed three products",
+ "subtitle": "What is inside the initiative",
+ "represents": "the sources, the products and the group that accepts them",
+ "layout": "tiles",
+ "groups": [
+  {
+   "id": "src",
+   "label": "Sources"
+  },
+  {
+   "id": "prod",
+   "label": "Data products"
+  },
+  {
+   "id": "who",
+   "label": "Accepted by"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "label": "[[sources.0.name]]",
+   "sub": "[[sources.0.about]]",
+   "kind": "source",
+   "group": "src"
+  },
+  {
+   "id": "s1",
+   "label": "[[sources.1.name]]",
+   "sub": "[[sources.1.about]]",
+   "kind": "source",
+   "group": "src"
+  },
+  {
+   "id": "s2",
+   "label": "[[sources.2.name]]",
+   "sub": "[[sources.2.about]]",
+   "kind": "source",
+   "group": "src"
+  },
+  {
+   "id": "s3",
+   "label": "[[sources.3.name]]",
+   "sub": "[[sources.3.about]]",
+   "kind": "source",
+   "group": "src"
+  },
+  {
+   "id": "s4",
+   "label": "[[sources.4.name]]",
+   "sub": "[[sources.4.about]]",
+   "kind": "source",
+   "group": "src"
+  },
+  {
+   "id": "arr",
+   "label": "Arrival Board",
+   "sub": "",
+   "kind": "gold",
+   "group": "prod"
+  },
+  {
+   "id": "cold",
+   "label": "Cold Chain Report",
+   "sub": "",
+   "kind": "gold",
+   "group": "prod"
+  },
+  {
+   "id": "clr",
+   "label": "Clearance Tracker",
+   "sub": "",
+   "kind": "gold",
+   "group": "prod"
+  },
+  {
+   "id": "desk",
+   "label": "[[teams.business]]",
+   "sub": "says whether it is right",
+   "kind": "consumer",
+   "group": "who"
+  }
+ ],
+ "edges": []
+}

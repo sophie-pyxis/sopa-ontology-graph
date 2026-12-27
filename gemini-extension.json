@@ -1,0 +1,18 @@
+{
+  "name": "sopa-ontology-graph",
+  "version": "1.0.0",
+  "description": "Local memory for work, as an MCP server: a knowledge graph with an ontology, sources and as-of facts, plus a visual engine, page builders and 12 skills. Works with a fictional demo company out of the box.",
+  "contextFileName": "AGENTS.md",
+  "mcpServers": {
+    "sopa": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--script",
+        "${extensionPath}/server/kb.py",
+        "serve"
+      ]
+    }
+  }
+}

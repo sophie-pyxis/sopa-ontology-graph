@@ -1,0 +1,198 @@
+{"at": "2025-09-02T04:53:08.264+00:00", "action": "entity_put", "by": "demo", "name": "Quillhaven Logistics", "entityType": "company"}
+{"at": "2025-09-02T04:53:08.265+00:00", "action": "entity_put", "by": "demo", "name": "TIDE", "entityType": "platform"}
+{"at": "2025-09-02T04:53:08.265+00:00", "action": "entity_put", "by": "demo", "name": "Shipper Pilot", "entityType": "initiative"}
+{"at": "2025-09-02T04:53:08.266+00:00", "action": "entity_put", "by": "demo", "name": "Berth Planner", "entityType": "data-source"}
+{"at": "2025-09-02T04:53:08.266+00:00", "action": "entity_put", "by": "demo", "name": "Cargo Manifest", "entityType": "data-source"}
+{"at": "2025-09-02T04:53:08.267+00:00", "action": "entity_put", "by": "demo", "name": "Customs Gateway", "entityType": "data-source"}
+{"at": "2025-09-02T04:53:08.267+00:00", "action": "entity_put", "by": "demo", "name": "Shipper CRM", "entityType": "data-source"}
+{"at": "2025-09-02T04:53:08.268+00:00", "action": "entity_put", "by": "demo", "name": "Reefer Telemetry", "entityType": "data-source"}
+{"at": "2025-09-02T04:53:08.268+00:00", "action": "entity_put", "by": "demo", "name": "Arrival Board", "entityType": "use-case"}
+{"at": "2025-09-02T04:53:08.269+00:00", "action": "entity_put", "by": "demo", "name": "Cold Chain Report", "entityType": "use-case"}
+{"at": "2025-09-02T04:53:08.270+00:00", "action": "entity_put", "by": "demo", "name": "Clearance Tracker", "entityType": "use-case"}
+{"at": "2025-09-02T04:53:08.271+00:00", "action": "entity_put", "by": "demo", "name": "Nadia Reyes", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.271+00:00", "action": "entity_put", "by": "demo", "name": "Tomas Lindqvist", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.272+00:00", "action": "entity_put", "by": "demo", "name": "Priya Raman", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.273+00:00", "action": "entity_put", "by": "demo", "name": "Owen Baptiste", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.274+00:00", "action": "entity_put", "by": "demo", "name": "Mei Tanaka", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.275+00:00", "action": "entity_put", "by": "demo", "name": "Clara Duarte", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.276+00:00", "action": "entity_put", "by": "demo", "name": "Idris Vance", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.277+00:00", "action": "entity_put", "by": "demo", "name": "Lena Hofmann", "entityType": "person"}
+{"at": "2025-09-02T04:53:08.278+00:00", "action": "entity_put", "by": "demo", "name": "Principal Data Architect", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.279+00:00", "action": "entity_put", "by": "demo", "name": "Enterprise Architect", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.280+00:00", "action": "entity_put", "by": "demo", "name": "Delivery Lead", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.281+00:00", "action": "entity_put", "by": "demo", "name": "Data Engineer", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.282+00:00", "action": "entity_put", "by": "demo", "name": "Project Manager", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.283+00:00", "action": "entity_put", "by": "demo", "name": "Shippers' Desk Lead", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.284+00:00", "action": "entity_put", "by": "demo", "name": "Database Administrator", "entityType": "role"}
+{"at": "2025-09-02T04:53:08.285+00:00", "action": "entity_put", "by": "demo", "name": "Shippers' Desk", "entityType": "team"}
+{"at": "2025-09-02T04:53:08.287+00:00", "action": "entity_put", "by": "demo", "name": "Data Engineering", "entityType": "team"}
+{"at": "2025-09-02T04:53:08.288+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-100", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.289+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-101", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.290+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-102", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.292+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-103", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.293+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-104", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.294+00:00", "action": "entity_put", "by": "demo", "name": "TIDE-105", "entityType": "epic"}
+{"at": "2025-09-02T04:53:08.296+00:00", "action": "entity_put", "by": "demo", "name": "container key", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.297+00:00", "action": "entity_put", "by": "demo", "name": "design", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.298+00:00", "action": "entity_put", "by": "demo", "name": "exception", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.300+00:00", "action": "entity_put", "by": "demo", "name": "charter", "entityType": "framework"}
+{"at": "2025-09-02T04:53:08.301+00:00", "action": "entity_put", "by": "demo", "name": "working agreement", "entityType": "document"}
+{"at": "2025-09-02T04:53:08.303+00:00", "action": "entity_put", "by": "demo", "name": "bronze", "entityType": "layer"}
+{"at": "2025-09-02T04:53:08.304+00:00", "action": "entity_put", "by": "demo", "name": "silver", "entityType": "layer"}
+{"at": "2025-09-02T04:53:08.306+00:00", "action": "entity_put", "by": "demo", "name": "gold", "entityType": "layer"}
+{"at": "2025-09-02T04:53:08.308+00:00", "action": "entity_put", "by": "demo", "name": "sandbox", "entityType": "environment"}
+{"at": "2025-09-02T04:53:08.309+00:00", "action": "entity_put", "by": "demo", "name": "staging", "entityType": "environment"}
+{"at": "2025-09-02T04:53:08.311+00:00", "action": "entity_put", "by": "demo", "name": "live", "entityType": "environment"}
+{"at": "2025-09-02T04:53:08.313+00:00", "action": "entity_put", "by": "demo", "name": "personal data", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.315+00:00", "action": "entity_put", "by": "demo", "name": "freshness", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.316+00:00", "action": "entity_put", "by": "demo", "name": "MCP", "entityType": "concept"}
+{"at": "2025-09-02T04:53:08.318+00:00", "action": "entity_put", "by": "demo", "name": "Jira", "entityType": "tool"}
+{"at": "2025-09-02T04:53:08.320+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|has_role|Principal Data Architect", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.322+00:00", "action": "link", "by": "demo", "relation": "Tomas Lindqvist|has_role|Enterprise Architect", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.323+00:00", "action": "link", "by": "demo", "relation": "Priya Raman|has_role|Delivery Lead", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.325+00:00", "action": "link", "by": "demo", "relation": "Owen Baptiste|has_role|Data Engineer", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.326+00:00", "action": "link", "by": "demo", "relation": "Mei Tanaka|has_role|Data Engineer", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.327+00:00", "action": "link", "by": "demo", "relation": "Idris Vance|has_role|Shippers' Desk Lead", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.329+00:00", "action": "link", "by": "demo", "relation": "Lena Hofmann|has_role|Database Administrator", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.330+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.332+00:00", "action": "link", "by": "demo", "relation": "Tomas Lindqvist|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.333+00:00", "action": "link", "by": "demo", "relation": "Priya Raman|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.335+00:00", "action": "link", "by": "demo", "relation": "Owen Baptiste|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.336+00:00", "action": "link", "by": "demo", "relation": "Mei Tanaka|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.338+00:00", "action": "link", "by": "demo", "relation": "Clara Duarte|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.339+00:00", "action": "link", "by": "demo", "relation": "Idris Vance|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.341+00:00", "action": "link", "by": "demo", "relation": "Lena Hofmann|works_for|Quillhaven Logistics", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.342+00:00", "action": "link", "by": "demo", "relation": "Shipper Pilot|part_of|TIDE", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.344+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|designs|Berth Planner", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.345+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|designs|Cargo Manifest", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.347+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|designs|Customs Gateway", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.348+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|designs|Shipper CRM", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.350+00:00", "action": "link", "by": "demo", "relation": "Nadia Reyes|designs|Reefer Telemetry", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.351+00:00", "action": "link", "by": "demo", "relation": "Owen Baptiste|builds|Berth Planner", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.353+00:00", "action": "link", "by": "demo", "relation": "Owen Baptiste|builds|Customs Gateway", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.354+00:00", "action": "link", "by": "demo", "relation": "Mei Tanaka|builds|Cargo Manifest", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.356+00:00", "action": "link", "by": "demo", "relation": "Mei Tanaka|builds|Shipper CRM", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.357+00:00", "action": "link", "by": "demo", "relation": "Priya Raman|decides|Shipper Pilot", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.359+00:00", "action": "link", "by": "demo", "relation": "Principal Data Architect|decides|design", "ended": [], "source": "working agreement"}
+{"at": "2025-09-02T04:53:08.361+00:00", "action": "link", "by": "demo", "relation": "Enterprise Architect|decides|exception", "ended": [], "source": "charter exceptions"}
+{"at": "2025-09-02T04:53:08.362+00:00", "action": "link", "by": "demo", "relation": "Idris Vance|knows|Shipper CRM", "ended": [], "source": "F001"}
+{"at": "2025-09-02T04:53:08.364+00:00", "action": "fact_put", "by": "demo", "id": "FT-001", "key": "design.roles", "superseded": []}
+{"at": "2025-09-02T04:53:08.366+00:00", "action": "fact_put", "by": "demo", "id": "FT-002", "key": "design.people-view", "superseded": []}
+{"at": "2025-09-02T04:53:08.368+00:00", "action": "fact_put", "by": "demo", "id": "FT-003", "key": "design.placeholders", "superseded": []}
+{"at": "2025-09-02T04:53:08.369+00:00", "action": "fact_put", "by": "demo", "id": "FT-004", "key": "pilot.purpose", "superseded": []}
+{"at": "2025-09-02T04:53:08.371+00:00", "action": "fact_put", "by": "demo", "id": "FT-005", "key": "role.idris", "superseded": []}
+{"at": "2025-09-02T04:53:08.373+00:00", "action": "fact_put", "by": "demo", "id": "FT-006", "key": "pilot.open-date", "superseded": []}
+{"at": "2025-09-02T04:53:08.375+00:00", "action": "fact_put", "by": "demo", "id": "FT-007", "key": "design.review", "superseded": []}
+{"at": "2025-09-03T04:53:08.378+00:00", "action": "fact_put", "by": "demo", "id": "FT-008", "key": "platform.originals", "superseded": []}
+{"at": "2025-09-03T04:53:08.378+00:00", "action": "auto_nodes", "by": "demo", "names": ["ADR-0001"]}
+{"at": "2025-09-03T04:53:08.380+00:00", "action": "fact_put", "by": "demo", "id": "FT-009", "key": "team.language", "superseded": []}
+{"at": "2025-09-03T04:53:08.381+00:00", "action": "auto_nodes", "by": "demo", "names": ["Owner-chat 2025-09-03"]}
+{"at": "2025-09-04T04:53:08.383+00:00", "action": "link", "by": "demo", "relation": "Lena Hofmann|knows|Berth Planner", "ended": [], "source": "F002"}
+{"at": "2025-09-04T04:53:08.385+00:00", "action": "fact_put", "by": "demo", "id": "FT-010", "key": "source.berth.export", "superseded": []}
+{"at": "2025-09-04T04:53:08.388+00:00", "action": "fact_put", "by": "demo", "id": "FT-011", "key": "source.berth.time", "superseded": []}
+{"at": "2025-09-05T04:53:08.390+00:00", "action": "link", "by": "demo", "relation": "Berth Planner|part_of|Shipper Pilot", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.393+00:00", "action": "link", "by": "demo", "relation": "Cargo Manifest|part_of|Shipper Pilot", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.395+00:00", "action": "link", "by": "demo", "relation": "Customs Gateway|part_of|Shipper Pilot", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.398+00:00", "action": "link", "by": "demo", "relation": "Shipper CRM|part_of|Shipper Pilot", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.400+00:00", "action": "link", "by": "demo", "relation": "Reefer Telemetry|part_of|Shipper Pilot", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.403+00:00", "action": "link", "by": "demo", "relation": "Berth Planner|feeds|Arrival Board", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.405+00:00", "action": "link", "by": "demo", "relation": "Cargo Manifest|feeds|Arrival Board", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.407+00:00", "action": "link", "by": "demo", "relation": "Cargo Manifest|feeds|Clearance Tracker", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.410+00:00", "action": "link", "by": "demo", "relation": "Customs Gateway|feeds|Clearance Tracker", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.412+00:00", "action": "link", "by": "demo", "relation": "Reefer Telemetry|feeds|Cold Chain Report", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.415+00:00", "action": "link", "by": "demo", "relation": "Shipper CRM|feeds|Arrival Board", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.417+00:00", "action": "link", "by": "demo", "relation": "Shippers' Desk|validates|Arrival Board", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.420+00:00", "action": "link", "by": "demo", "relation": "Shippers' Desk|validates|Cold Chain Report", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.422+00:00", "action": "link", "by": "demo", "relation": "Shippers' Desk|validates|Clearance Tracker", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.425+00:00", "action": "link", "by": "demo", "relation": "Cold Chain Report|depends_on|Reefer Telemetry", "ended": [], "source": "DEC-001"}
+{"at": "2025-09-05T04:53:08.427+00:00", "action": "fact_put", "by": "demo", "id": "FT-012", "key": "pilot.steps", "superseded": []}
+{"at": "2025-09-05T04:53:08.430+00:00", "action": "fact_put", "by": "demo", "id": "FT-013", "key": "pilot.scope", "superseded": []}
+{"at": "2025-09-05T04:53:08.430+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-001"]}
+{"at": "2025-09-08T04:53:08.433+00:00", "action": "link", "by": "demo", "relation": "Berth Planner|tracked_by|TIDE-101", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.436+00:00", "action": "link", "by": "demo", "relation": "Cargo Manifest|tracked_by|TIDE-102", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.438+00:00", "action": "link", "by": "demo", "relation": "Customs Gateway|tracked_by|TIDE-103", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.441+00:00", "action": "link", "by": "demo", "relation": "Shipper CRM|tracked_by|TIDE-104", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.443+00:00", "action": "link", "by": "demo", "relation": "Reefer Telemetry|tracked_by|TIDE-105", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.446+00:00", "action": "link", "by": "demo", "relation": "Shipper Pilot|tracked_by|TIDE-100", "ended": [], "source": "F009"}
+{"at": "2025-09-08T04:53:08.449+00:00", "action": "fact_put", "by": "demo", "id": "FT-014", "key": "team.absolute-dates", "superseded": []}
+{"at": "2025-09-08T04:53:08.449+00:00", "action": "auto_nodes", "by": "demo", "names": ["Owner-chat 2025-09-08"]}
+{"at": "2025-09-08T04:53:08.452+00:00", "action": "fact_put", "by": "demo", "id": "FT-015", "key": "team.one-next-step", "superseded": []}
+{"at": "2025-09-09T04:53:08.455+00:00", "action": "fact_put", "by": "demo", "id": "FT-016", "key": "panel.focus", "superseded": []}
+{"at": "2025-09-09T04:53:08.455+00:00", "action": "auto_nodes", "by": "demo", "names": ["Owner-chat 2025-09-09"]}
+{"at": "2025-09-10T04:53:08.458+00:00", "action": "fact_put", "by": "demo", "id": "FT-017", "key": "source.reefer.feed", "superseded": []}
+{"at": "2025-09-10T04:53:08.458+00:00", "action": "auto_nodes", "by": "demo", "names": ["ADR-0002"]}
+{"at": "2025-09-10T04:53:08.462+00:00", "action": "fact_put", "by": "demo", "id": "FT-018", "key": "source.reefer.volume", "superseded": []}
+{"at": "2025-09-11T04:53:08.465+00:00", "action": "fact_put", "by": "demo", "id": "FT-019", "key": "pilot.group", "superseded": []}
+{"at": "2025-09-15T04:53:08.468+00:00", "action": "link", "by": "demo", "relation": "Clara Duarte|has_role|Project Manager", "ended": [], "source": "F005"}
+{"at": "2025-09-15T04:53:08.471+00:00", "action": "fact_put", "by": "demo", "id": "FT-020", "key": "role.clara", "superseded": []}
+{"at": "2025-09-15T04:53:08.474+00:00", "action": "fact_put", "by": "demo", "id": "FT-021", "key": "team.brief", "superseded": []}
+{"at": "2025-09-16T04:53:08.477+00:00", "action": "fact_put", "by": "demo", "id": "FT-022", "key": "source.manifest.corrections", "superseded": []}
+{"at": "2025-09-17T04:53:08.480+00:00", "action": "fact_put", "by": "demo", "id": "FT-023", "key": "research.check-digit", "superseded": []}
+{"at": "2025-09-17T04:53:08.480+00:00", "action": "auto_nodes", "by": "demo", "names": ["https://en.wikipedia.org/wiki/ISO_6346"]}
+{"at": "2025-09-18T04:53:08.484+00:00", "action": "link", "by": "demo", "relation": "Clearance Tracker|depends_on|container key", "ended": [], "source": "ADR-0003"}
+{"at": "2025-09-18T04:53:08.487+00:00", "action": "link", "by": "demo", "relation": "Cargo Manifest|governed_by|container key", "ended": [], "source": "ADR-0003"}
+{"at": "2025-09-18T04:53:08.491+00:00", "action": "fact_put", "by": "demo", "id": "FT-024", "key": "platform.container-key", "superseded": []}
+{"at": "2025-09-18T04:53:08.491+00:00", "action": "auto_nodes", "by": "demo", "names": ["ADR-0003"]}
+{"at": "2025-09-23T04:53:08.495+00:00", "action": "fact_put", "by": "demo", "id": "FT-025", "key": "source.berth.time", "superseded": ["FT-011"]}
+{"at": "2025-09-23T04:53:08.495+00:00", "action": "auto_nodes", "by": "demo", "names": ["ADR-0005"]}
+{"at": "2025-09-23T04:53:08.499+00:00", "action": "fact_put", "by": "demo", "id": "FT-026", "key": "platform.time", "superseded": []}
+{"at": "2025-09-24T04:53:08.502+00:00", "action": "fact_put", "by": "demo", "id": "FT-027", "key": "platform.personal-data", "superseded": []}
+{"at": "2025-09-24T04:53:08.502+00:00", "action": "auto_nodes", "by": "demo", "names": ["platform-standards/access.md"]}
+{"at": "2025-09-25T04:53:08.507+00:00", "action": "fact_put", "by": "demo", "id": "FT-028", "key": "research.freshness", "superseded": []}
+{"at": "2025-09-25T04:53:08.507+00:00", "action": "auto_nodes", "by": "demo", "names": ["https://bitol-io.github.io/open-data-contract-standard/"]}
+{"at": "2025-09-26T04:53:08.511+00:00", "action": "fact_put", "by": "demo", "id": "FT-029", "key": "pilot.alerts-draft", "superseded": []}
+{"at": "2025-09-29T04:53:08.515+00:00", "action": "fact_put", "by": "demo", "id": "FT-030", "key": "source.crm.fields", "superseded": []}
+{"at": "2025-09-29T04:53:08.515+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-002"]}
+{"at": "2025-09-30T04:53:08.520+00:00", "action": "link", "by": "demo", "relation": "Owen Baptiste|builds|Reefer Telemetry", "ended": [], "source": "F006"}
+{"at": "2025-09-30T04:53:08.524+00:00", "action": "link", "by": "demo", "relation": "Mei Tanaka|builds|Customs Gateway", "ended": [], "source": "F006"}
+{"at": "2025-09-30T04:53:08.528+00:00", "action": "unlink", "by": "demo", "relation": "Owen Baptiste|builds|Customs Gateway", "why": "moved to Mei Tanaka so that Owen Baptiste can start Reefer Telemetry"}
+{"at": "2025-09-30T04:53:08.532+00:00", "action": "fact_put", "by": "demo", "id": "FT-031", "key": "team.builders", "superseded": []}
+{"at": "2025-10-01T04:53:08.536+00:00", "action": "fact_put", "by": "demo", "id": "FT-032", "key": "source.customs.messages", "superseded": []}
+{"at": "2025-10-02T04:53:08.540+00:00", "action": "fact_put", "by": "demo", "id": "FT-033", "key": "pilot.group", "superseded": ["FT-019"]}
+{"at": "2025-10-02T04:53:08.540+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-003"]}
+{"at": "2025-10-03T04:53:08.545+00:00", "action": "fact_put", "by": "demo", "id": "FT-034", "key": "env.sandbox", "superseded": []}
+{"at": "2025-10-03T04:53:08.545+00:00", "action": "auto_nodes", "by": "demo", "names": ["platform-standards/environments.md"]}
+{"at": "2025-10-03T04:53:08.550+00:00", "action": "fact_put", "by": "demo", "id": "FT-035", "key": "env.staging", "superseded": []}
+{"at": "2025-10-03T04:53:08.554+00:00", "action": "fact_put", "by": "demo", "id": "FT-036", "key": "env.live", "superseded": []}
+{"at": "2025-10-07T04:53:08.558+00:00", "action": "fact_put", "by": "demo", "id": "FT-037", "key": "source.reefer.cost", "superseded": []}
+{"at": "2025-10-08T04:53:08.563+00:00", "action": "fact_put", "by": "demo", "id": "FT-038", "key": "source.reefer.feed", "superseded": ["FT-017"]}
+{"at": "2025-10-08T04:53:08.563+00:00", "action": "auto_nodes", "by": "demo", "names": ["ADR-0004"]}
+{"at": "2025-10-09T04:53:08.568+00:00", "action": "fact_put", "by": "demo", "id": "FT-039", "key": "source.customs.status", "superseded": []}
+{"at": "2025-10-09T04:53:08.568+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-004"]}
+{"at": "2025-10-10T04:53:08.573+00:00", "action": "fact_put", "by": "demo", "id": "FT-040", "key": "source.berth.state", "superseded": []}
+{"at": "2025-10-10T04:53:08.573+00:00", "action": "auto_nodes", "by": "demo", "names": ["TIDE-111"]}
+{"at": "2025-10-10T04:53:08.579+00:00", "action": "fact_put", "by": "demo", "id": "FT-041", "key": "source.words", "superseded": []}
+{"at": "2025-10-10T04:53:08.584+00:00", "action": "fact_put", "by": "demo", "id": "FT-042", "key": "product.arrival", "superseded": []}
+{"at": "2025-10-10T04:53:08.588+00:00", "action": "fact_put", "by": "demo", "id": "FT-043", "key": "product.clearance", "superseded": []}
+{"at": "2025-10-10T04:53:08.593+00:00", "action": "fact_put", "by": "demo", "id": "FT-044", "key": "product.cold", "superseded": []}
+{"at": "2025-10-14T04:53:08.598+00:00", "action": "fact_put", "by": "demo", "id": "FT-045", "key": "pilot.open-date", "superseded": ["FT-006"]}
+{"at": "2025-10-14T04:53:08.598+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-005"]}
+{"at": "2025-10-14T04:53:08.604+00:00", "action": "fact_put", "by": "demo", "id": "FT-046", "key": "pilot.freeze", "superseded": []}
+{"at": "2025-10-15T04:53:08.609+00:00", "action": "fact_put", "by": "demo", "id": "FT-047", "key": "pilot.alerts", "superseded": []}
+{"at": "2025-10-15T04:53:08.609+00:00", "action": "auto_nodes", "by": "demo", "names": ["DEC-006"]}
+{"at": "2025-10-16T04:53:08.615+00:00", "action": "fact_put", "by": "demo", "id": "FT-048", "key": "state.manifest", "superseded": []}
+{"at": "2025-10-16T04:53:08.615+00:00", "action": "auto_nodes", "by": "demo", "names": ["TIDE-118"]}
+{"at": "2025-10-16T04:53:08.621+00:00", "action": "fact_put", "by": "demo", "id": "FT-049", "key": "state.customs", "superseded": []}
+{"at": "2025-10-16T04:53:08.621+00:00", "action": "auto_nodes", "by": "demo", "names": ["TIDE-124"]}
+{"at": "2025-10-16T04:53:08.627+00:00", "action": "fact_put", "by": "demo", "id": "FT-050", "key": "state.crm", "superseded": []}
+{"at": "2025-10-16T04:53:08.627+00:00", "action": "auto_nodes", "by": "demo", "names": ["OPS-41"]}
+{"at": "2025-10-16T04:53:08.633+00:00", "action": "fact_put", "by": "demo", "id": "FT-051", "key": "state.reefer", "superseded": []}
+{"at": "2025-10-16T04:53:08.633+00:00", "action": "auto_nodes", "by": "demo", "names": ["TIDE-131"]}
+{"at": "2025-10-16T04:53:08.639+00:00", "action": "fact_put", "by": "demo", "id": "FT-052", "key": "personal.access-requests", "superseded": []}
+{"at": "2025-10-17T04:53:08.645+00:00", "action": "fact_put", "by": "demo", "id": "FT-053", "key": "next", "superseded": []}
+{"at": "2025-10-17T04:53:08.645+00:00", "action": "auto_nodes", "by": "demo", "names": ["Owner-chat 2025-10-17"]}
+{"at": "2025-10-15T04:53:08.651+00:00", "action": "fact_close", "by": "demo", "id": "FT-029", "why": "draft idea, answered by DEC-006", "by_fact": ""}
+{"at": "2025-10-17T04:53:08.657+00:00", "action": "fact_put", "by": "demo", "id": "FT-054", "key": "source.reefer.risk", "superseded": []}
+{"at": "2025-10-17T04:53:08.663+00:00", "action": "fact_put", "by": "demo", "id": "FT-055", "key": "source.crm.risk", "superseded": []}
+{"at": "2025-10-17T04:53:08.669+00:00", "action": "entity_put", "by": "demo", "name": "ADR-0001", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.674+00:00", "action": "entity_put", "by": "demo", "name": "DEC-001", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.680+00:00", "action": "entity_put", "by": "demo", "name": "ADR-0002", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.686+00:00", "action": "entity_put", "by": "demo", "name": "ADR-0003", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.692+00:00", "action": "entity_put", "by": "demo", "name": "ADR-0005", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.697+00:00", "action": "entity_put", "by": "demo", "name": "DEC-002", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.703+00:00", "action": "entity_put", "by": "demo", "name": "DEC-003", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.709+00:00", "action": "entity_put", "by": "demo", "name": "ADR-0004", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.715+00:00", "action": "entity_put", "by": "demo", "name": "DEC-004", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.720+00:00", "action": "entity_put", "by": "demo", "name": "DEC-005", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.726+00:00", "action": "entity_put", "by": "demo", "name": "DEC-006", "entityType": "rule"}
+{"at": "2025-10-17T04:53:08.734+00:00", "action": "consolidate", "by": "demo", "moved": 17}

@@ -1,0 +1,266 @@
+{
+ "issues": [
+  {
+   "key": "TIDE-100",
+   "fields": {
+    "summary": "TIDE / Shipper Pilot / Governance",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Epic"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-120",
+   "fields": {
+    "summary": "[SP] Cargo Manifest — Scope and design: Design B, cargo lines",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-15",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-126",
+   "fields": {
+    "summary": "[SP] Customs Gateway — Scope and design: Design B, Clearance Tracker",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-29",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-128",
+   "fields": {
+    "summary": "[SP] Shipper CRM — Scope and design: Design B, view per shipper",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-131",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: version 2",
+    "status": {
+     "name": "In review",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-21",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-132",
+   "fields": {
+    "summary": "[SP] Reefer Telemetry — Scope and design: Design B, Cold Chain Report",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-04",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-141",
+   "fields": {
+    "summary": "[SP] Governance — Access rule per shipper: who sees which container",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-12",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-142",
+   "fields": {
+    "summary": "[SP] Governance — Design review: agendas for October",
+    "status": {
+     "name": "In progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-10-31",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-143",
+   "fields": {
+    "summary": "[SP] Measures — Definition: minutes outside the range",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-11-07",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-144",
+   "fields": {
+    "summary": "[SP] Measures — Usage: what we count in the first month",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": "2025-12-04",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "TIDE-146",
+   "fields": {
+    "summary": "[SP] Platform — Architecture page: redraw the reefer part",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [
+     "shipper-pilot"
+    ],
+    "duedate": null,
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  },
+  {
+   "key": "OPS-43",
+   "fields": {
+    "summary": "Platform — Storage bill: comment on the forecast for November",
+    "status": {
+     "name": "To do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "labels": [],
+    "duedate": "2025-10-23",
+    "assignee": {
+     "displayName": "Nadia Reyes"
+    }
+   }
+  }
+ ]
+}

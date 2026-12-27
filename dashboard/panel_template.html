@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[panel.title]]</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d0e;--panel:#14181b;--line:#2a3036;--ink:#f2f4f3;--ink2:#b9c3ca;--mute:#8d98a0;--mint:#b8f5d0;--warn:#f6c177;--hot:#ff9b9b;--info:#8fd3ff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(30px,4.4vw,48px);margin:6px 0 14px;max-width:24ch}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:10px;max-width:34ch}h3{font-size:20px;margin:22px 0 8px}
+section{max-width:1240px;margin:0 auto;padding:40px 20px;border-top:1px solid var(--line)}p,li{max-width:78ch}p{margin:10px 0}a{color:var(--mint)}strong{color:#fff}
+.why{color:var(--ink2);font-size:16px}.eyebrow{color:var(--mute);font-size:15px;letter-spacing:.02em}
+nav{position:sticky;top:0;z-index:5;background:#0b0d0ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .in{max-width:1240px;margin:0 auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}nav a{flex:none;color:var(--ink2);text-decoration:none;padding:8px 9px;border-radius:8px;font-size:15px}
+nav a:hover{color:var(--mint)}nav button{flex:none;min-height:38px;font-size:14px}.nv{position:relative}.nv summary{list-style:none;cursor:pointer;color:var(--ink2);padding:8px 9px;font-size:15px}.nv summary::after{content:" ▾"}.nv summary:hover{color:var(--mint)}.nv>div{position:absolute;z-index:9;top:100%;right:0;width:min(440px,90vw);display:flex;flex-wrap:wrap;gap:2px 4px;background:#11171b;border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 18px 40px #000a}@media(max-width:900px){.nv[open]{flex:1 1 100%}.nv>div{position:static;width:100%}}@media(max-width:900px){nav{position:static}}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.do{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:n}.do>li{counter-increment:n;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:14px;padding:14px 16px;max-width:none}
+.do>li.done{opacity:.55}.do>li.done b.t{text-decoration:line-through}.do b.t{font-size:19px}.do b.t::before{content:counter(n) ". "}.do p{margin:4px 0;color:var(--ink2);font-size:16px}
+.do label{display:inline-flex;gap:8px;align-items:center;margin-top:6px;font-size:15px;color:var(--ink2);cursor:pointer}.do input{width:20px;height:20px}
+.side{background:var(--mint);color:#0b0d0e;border-radius:18px;padding:20px;display:grid;gap:12px}.side a,.side strong{color:#0b0d0e}.side .big{font:700 34px/1.05 "Space Grotesk",sans-serif}
+.side small{display:block;font-size:15px;opacity:.85}.side .row{border-top:1px solid #0b0d0e33;padding-top:10px}
+.lst{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.lst li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:none}
+.lst small{color:var(--mute);font-size:14px;display:block}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.day{color:var(--warn);font-weight:600}.note{background:#1d1a12;border:1px solid #6b5426;border-left:4px solid var(--warn);border-radius:12px;padding:12px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}th{color:var(--mute);font-weight:600;font-size:14px}tr.grp th{color:var(--mint);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding-top:18px;border-bottom:2px solid var(--line)}
+.txt{padding-left:22px;margin:8px 0}.txt li{margin:6px 0}.kv{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:6px 18px;margin:10px 0;max-width:1000px}
+.kv dt{color:var(--mute);font-size:15px;padding-top:2px}.kv dd{margin:0}@media(max-width:700px){.kv{grid-template-columns:1fr}.kv dt{margin-top:8px}}
+.tw{overflow-x:auto}.tw table{min-width:640px}section h3{color:var(--mint)}
+.priv-gate{background:#16131d;border:1px solid #4b3f6b;border-left:4px solid #c4a7ff;border-radius:14px;padding:14px 18px;margin:12px 0;max-width:78ch}
+.priv-gate button{background:#c4a7ff;color:#0b0d0e;border:0;font-weight:600}.priv-on .priv-gate{display:none}section.priv>h2::after{content:" · personal";font-size:15px;color:#c4a7ff;font-weight:500}
+.bd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding:4px 2px 12px;margin:12px 0;align-items:start;scroll-snap-type:x proximity}
+.bcol{background:#101315;border:1px solid var(--line);border-radius:14px;padding:10px;max-width:none;margin:0;border-top:1px solid var(--line);scroll-snap-align:start;display:grid;gap:8px;min-width:0}
+.bcol h3{font-size:15px;margin:0 2px 2px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;font-family:inherit}.bcol h3 span{color:var(--mute);font-weight:500}
+.bc{background:var(--panel);border:1px solid var(--line);border-left:4px solid #55606a;border-radius:10px;padding:8px 10px;display:grid;gap:3px}.bc.prog{border-left-color:var(--info)}.bc.late{border-left-color:var(--hot)}
+.bc.done{border-left-color:var(--mint)}.due.ok{color:var(--mint);font-weight:600}
+.bc.mine{border-left-color:var(--mint)}.bh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:14px}.bh a{font-weight:700;text-decoration:none;white-space:nowrap}.due{white-space:nowrap}.due{color:var(--ink2)}.late .due{color:var(--hot);font-weight:600}.due.nd{color:var(--mute)}
+.bs{font-size:13px;color:var(--warn);letter-spacing:.02em}.bt{font-size:15px;line-height:1.35}.bw{font-size:13px;color:var(--mute)}.bw.o0{font-style:italic}.bx{font-size:13px;color:var(--mute)}
+.lane{grid-auto-columns:minmax(170px,1fr)}.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin:6px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.toc{columns:2;column-gap:28px;padding-left:20px;max-width:900px}@media(max-width:700px){.toc{columns:1}}.toc li{margin:4px 0;break-inside:avoid}
+footer{max-width:1240px;margin:0 auto;padding:24px 20px 60px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+{{SOPAV_CSS}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="in"><a href="#today">Today</a><a href="#todo">To do</a><a href="#people">People</a><details class="nv"><summary>All sections</summary><div><a href="#meetings">Meetings</a><a class="pers" href="#me">Your role</a><a href="#scripts">Scripts</a><a href="#deadlines">Due dates</a><a href="#board">Board</a><a href="#cards">Your cards</a>{{NAV_COMPLETED}}<a href="#week">Week</a><a href="#load">Load</a><a href="#sources">Sources</a><a class="pers" href="#politics">Interests</a><a href="#decisions">Decisions</a><a href="#artifacts">Artifacts</a><a href="#rules">Rules</a></div></details><button id="meet-toggle" type="button" aria-pressed="false">Meeting mode: off</button><button id="sopa-motion" type="button" data-on="Motion: on" data-off="Motion: paused" aria-pressed="true">Motion: on</button></div></nav>
+<section id="today" style="border-top:0">
+<p class="eyebrow">{{DATE_LONG}} · updated {{UPDATED}} · read from: {{SOURCES}}</p>
+{{STALE}}
+<div class="hero"><div>
+<h1>{{H1}}</h1>
+<p class="why">Do them in this order. Each action says why it matters and what to do in the first two minutes. Tick it when it is done: this browser remembers until tomorrow.</p>
+<ol class="do" id="do">{{ACTIONS}}</ol>
+</div><aside class="side">{{SIDE}}</aside></div>
+{{FIG:kpis}}
+{{CHANGES}}
+</section>
+<section id="summary">{{LONG:summary}}
+<h3>Contents of this panel</h3><ol class="toc"><li><a href="#today">The actions of today</a></li><li><a href="#summary">Summary of the day</a></li><li><a href="#meetings">Recap of the last meetings</a></li><li><a href="#room">Reading of the room</a> (personal)</li><li><a href="#me">Your role here</a> (personal)</li><li><a href="#todo">What you need to do</a></li><li><a href="#scripts">Ready-made scripts</a></li><li><a href="#weekly">The weekly report</a></li><li><a href="#deadlines">Due dates and milestones</a></li><li><a href="#board">Board and open points</a></li><li><a href="#cards">Your cards as a board</a></li>{{TOC_COMPLETED}}<li><a href="#week">Week and meetings</a></li><li><a href="#load">Load and hours</a></li><li><a href="#plan">The plan, explained</a></li><li><a href="#sources">The sources, each with its board</a></li><li><a href="#kpis">The measures</a></li><li><a href="#initiative">The initiative in numbers</a></li><li><a href="#people">Whom to ask for what</a></li><li><a href="#people-txt">Who each person is to you</a> (personal)</li><li><a href="#politics">Who wants what at the moment</a> (personal)</li><li><a href="#questions">Questions to ask this week</a></li><li><a href="#decisions">Decisions and facts that hold today</a></li><li><a href="#risks">Risks and open questions</a></li><li><a href="#artifacts">Where everything is</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#rules">Rules and short names</a></li><li><a href="#how">How this panel is made</a></li></ol></section>
+<section id="meetings">{{LONG:meetings}}</section>
+<section id="room" class="priv">{{LONG:room}}</section>
+<section id="me" class="priv">{{LONG:me}}</section>
+<section id="todo">{{LONG:todo}}</section>
+<section id="scripts">{{LONG:scripts}}</section>
+<section id="weekly">{{LONG:weekly}}</section>
+<section id="deadlines"><h2>{{H2_DEADLINES}}</h2><p class="why">From the nearest to the furthest. The dates come from [[tracker.system]]; the milestones are those of the [[initiative.name]].</p>{{FIG:heat}}{{FIG:milestones}}{{FIG:nnl}}{{LONG:deadlines_txt}}</section>
+<section id="board"><h2>{{H2_BOARD}}</h2><p class="why">Four columns: what waits for you, what is in progress, what comes in the next 14 days, and what you wait for from others.</p>{{FIG:kanban}}
+<div class="two"><div><h3>Waiting for you</h3><ul class="lst">{{WAIT_ME}}</ul></div><div><h3>You wait for</h3><ul class="lst">{{WAIT_OTHERS}}</ul></div></div></section>
+<section id="cards"><h2>Your cards as a board</h2><p class="why">All your open cards in [[tracker.system]], in columns by date: what already moves, what is due in the next 14 days, then one column per month, then what has no date. The key opens the card. Scroll sideways to see every column.</p><p class="leg"><span><i style="background:var(--info)"></i>in progress</span><span><i style="background:var(--hot)"></i>late</span><span><i style="background:#55606a"></i>to do</span></p>{{MYCARDS}}</section>
+{{COMPLETED}}
+<section id="week"><h2>{{H2_WEEK}}</h2><p class="why">Times in [[comms.timezone_label]]. There are no meeting links here: open them from the calendar.</p><div class="two"><div><ul class="lst">{{AGENDA}}</ul></div><div>{{FIG:agenda}}</div></div>{{LONG:week_txt}}</section>
+<section id="load"><h2>{{H2_LOAD}}</h2><p class="why">Hours of your cards in the plan, per week, against the hours you have ({{HOURS}} a week, less time off and holidays).</p>{{FIG:load}}{{FIG:bullet}}{{LONG:load_txt}}</section>
+<section id="plan">{{LONG:plan}}</section>
+<section id="sources"><h2>{{H2_SOURCES}}</h2><p class="why">For each source: how many cards are done, how many are in progress and who carries them.</p>{{FIG:sources}}{{FIG:ladder}}<p class="leg"><span><i style="background:var(--mint)"></i>with you</span><span><i style="background:#55606a"></i>with someone else, or without an owner</span><span><i style="background:var(--info)"></i>in progress</span></p>{{LONG:sources_txt}}</section>
+<section id="kpis">{{LONG:kpis}}</section>
+<section id="initiative"><h2>{{H2_INITIATIVE}}</h2><div class="two"><div>{{FIG:owners}}</div><div>{{FIG:funnel}}</div></div></section>
+<section id="people"><h2>Whom to ask for what</h2><p class="why">The roles of today, in a table. You are in it too, in the third person, as the team sees the role.</p>{{FIG:people}}</section>
+<section id="people-txt" class="priv">{{LONG:people_txt}}</section>
+<section id="politics" class="priv">{{LONG:politics}}</section>
+<section id="questions">{{LONG:questions}}</section>
+<section id="decisions">{{LONG:decisions}}</section>
+<section id="risks">{{LONG:risks}}</section>
+<section id="artifacts">{{LONG:artifacts}}</section>
+<section id="glossary">{{LONG:glossary}}</section>
+<section id="rules">{{LONG:rules}}</section>
+<section id="how">{{LONG:how}}</section>
+<footer>[[panel.title]] · {{WORDS}} words of text today · built by the SOPA plugin (dashboard/build_panel.py) · the data is in <code>data.json</code>, next to this page</footer>
+<script>{{SOPAV_JS}}</script>
+<script>(function(){var K="sopa-panel-meeting",b=document.getElementById("meet-toggle");
+function set(on,keep){document.body.classList.toggle("meet",on);if(b){b.textContent=on?"Meeting mode: on":"Meeting mode: off";b.setAttribute("aria-pressed",on?"true":"false")}if(keep){try{on?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}}
+document.body.classList.add("priv-on");document.querySelectorAll(".priv-body").forEach(function(x){x.hidden=false});
+var was=false;try{was=localStorage.getItem(K)==="1"}catch(e){}set(was,false);
+if(b)b.addEventListener("click",function(){set(!document.body.classList.contains("meet"),true)});})();</script>
+<script>{SOPAV.initBoard();}
+(function(){var K="sopa-panel-"+{{DAY_JSON}},S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+document.querySelectorAll("#do>li").forEach(function(li){var id=li.dataset.id,cb=li.querySelector("input");if(!cb)return;if(S[id]){cb.checked=true;li.classList.add("done")}
+cb.addEventListener("change",function(){S[id]=cb.checked;li.classList.toggle("done",cb.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})})})();</script>
+</body>
+</html>

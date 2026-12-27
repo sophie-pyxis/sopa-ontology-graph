@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[platform.name]]: weekly report and quick guide</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d0e;--panel:#14181b;--line:#2a3036;--ink:#f2f4f3;--ink2:#b9c3ca;--mute:#8d98a0;--mint:#b8f5d0;--warn:#f6c177;--hot:#ff9b9b;--info:#8fd3ff;--vio:#c4a7ff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0}h1{font-size:clamp(32px,5vw,54px);margin:8px 0 12px;max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px;max-width:30ch}h3{font-size:20px;margin:18px 0 6px;color:var(--mint)}
+section{max-width:1180px;margin:0 auto;padding:44px 20px;border-top:1px solid var(--line)}p,li{max-width:72ch}p{margin:10px 0}a{color:var(--mint)}strong{color:#fff}
+.why{color:var(--ink2);font-size:17px}.eyebrow{color:var(--mute);font-size:15px;letter-spacing:.02em}.plain{color:var(--ink2);font-size:16px;border-left:3px solid var(--vio);padding-left:12px;margin:14px 0}
+nav{position:sticky;top:0;z-index:5;background:#0b0d0ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .in{max-width:1180px;margin:0 auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}nav a{color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+nav a:hover{color:var(--mint)}nav button{margin-left:auto;min-height:38px;font-size:14px}@media(max-width:800px){nav{position:static}}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.rep{background:#f6f3ea;color:#16181a;border-radius:20px;padding:26px 28px;margin:16px 0;max-width:900px;font-size:17px;line-height:1.55}.rep strong{color:#16181a}.rep h3{color:#16181a;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 4px}
+.rep .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:8px}.rep .nm{font:700 30px/1 "Space Grotesk",sans-serif}.chip{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.chip.ok{background:#bfe8cf;color:#0f3d24}.chip.risk{background:#f7d39a;color:#4a2f00}.chip.off{background:#f3b0b0;color:#4a0d0d}.rep ul{margin:4px 0;padding-left:20px}.rep li{margin:5px 0;max-width:none}.rep p{margin:6px 0;max-width:none}
+.rep .cu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.rep .cu div{background:#ebe6d8;border-radius:12px;padding:10px 12px}.rep .cu b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5a5446}
+.rep .kd{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#5a5446}
+.rep .tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:6px 0 12px;user-select:none}.rep .tools small{font-size:14px;color:#5a5446}.rep .tools .msg{font-weight:700;color:#0f3d24}
+.rep button{min-height:40px;border-radius:999px;border:1px solid #16181a;background:#16181a;color:#f6f3ea;font-weight:700;font-size:14px;padding:6px 14px}.rep button.tg{background:transparent;color:#16181a}.rep button.tg[aria-pressed=true]{background:#d9d2bd}
+.rep button:focus-visible,.rep .ln:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.blk{border-top:1px solid #d9d2bd;padding:10px 0 6px}.bh{display:flex;align-items:center;justify-content:space-between;gap:10px}.bh h3{margin:0}.bh button{min-height:34px;padding:4px 12px;background:transparent;color:#16181a;user-select:none}
+.rep .ln{cursor:copy;border-radius:6px;padding:1px 3px;margin:-1px -3px}.rep .ln:hover{background:#e6dfc9}.rep .ln.ok{background:#bfe8cf}
+.rep .src{display:none;font-size:14px;color:#5a5446;margin:2px 0 4px;user-select:none}.rep .src::before{content:"Where it comes from: ";font-weight:700}.rep.show-src .src{display:block}
+.rep dl.ag{display:grid;grid-template-columns:minmax(96px,130px) minmax(0,1fr);gap:4px 14px;margin:6px 0}.rep dl.ag dt{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5a5446;padding-top:3px}.rep dl.ag dd{margin:0}
+@media(max-width:560px){.rep{padding:20px 16px}.rep dl.ag{grid-template-columns:1fr}}
+.yes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:22px;margin:14px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:1000px}.two ul{margin:6px 0;padding-left:20px}.two li{font-size:16px;color:var(--ink2);margin:6px 0;max-width:none}
+.todo{position:relative}.st{display:inline-block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-bottom:8px;background:#23303a;color:var(--info)}.st-open{background:#3a2a12;color:var(--warn)}.st-toconfirm{background:#2c2440;color:var(--vio)}.st-inprogress,.st-everyweek,.st-done{background:#16301f;color:var(--mint)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.acts button{background:var(--mint);color:#0b0d0e;border:0;font-weight:700}.acts small{color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}.cd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.cd h3{margin:0 0 4px}.cd p{margin:4px 0;font-size:16px;color:var(--ink2);max-width:none}.cd small{color:var(--mute);font-size:14px;display:block;margin-top:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pick button[aria-pressed=true]{background:var(--mint);color:#0b0d0e;border-color:var(--mint);font-weight:700}
+.out{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:14px;padding:14px 18px;max-width:900px;min-height:120px}.out dl{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:6px 16px;margin:6px 0}.out dt{color:var(--mute);font-size:15px}.out dd{margin:0}
+@media(max-width:640px){.out dl{grid-template-columns:1fr}}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;min-width:620px}th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}th{color:var(--mute);font-weight:600;font-size:14px}tr.grp th{color:var(--mint);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding-top:20px;border-bottom:2px solid var(--line)}td strong{white-space:nowrap}
+.ttl{font:600 clamp(16px,2.4vw,22px)/1.5 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;max-width:900px;overflow-x:auto;white-space:nowrap}
+.ttl span{padding:2px 4px;border-radius:6px}.t1{background:#3a2f55}.t2{background:#1f4a3a}.t3{background:#4a3a1c}.t4{background:#1d3f55}.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--ink2)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;max-width:900px}summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px}details .rep{margin:8px 0 14px}
+.note{background:#1d1a12;border:1px solid #6b5426;border-left:4px solid var(--warn);border-radius:12px;padding:12px 16px;margin:12px 0;max-width:900px}
+footer{max-width:1180px;margin:0 auto;padding:24px 20px 60px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+{{SOPAV_CSS}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="in"><a href="#report">Report</a><a href="#status">Status</a><a href="#with-you">With you</a><a href="#questions">Questions</a><a href="#platform">What it is</a><a href="#project">Project</a><a href="#sources">Sources</a><a href="#people">People</a><a href="#tracker">[[tracker.system]]</a><a href="#words">Words</a><a href="#earlier">Earlier</a><button id="sopa-motion" type="button" data-on="Motion: on" data-off="Motion: paused" aria-pressed="true">Motion: on</button></div></nav>
+<section id="report" style="border-top:0">
+<p class="eyebrow">{{DATE_LONG}} · updated {{UPDATED}} · this page is rebuilt every {{WEEKDAY}}</p>
+<h1>[[platform.name]]: the report of the week and a quick guide</h1>
+<p class="why">The [[platform.name]] block, ready for your own update. Copy the whole block, one field or one line. Below it, in plain words: the status and the reason for it, what is with you, ready answers and a guide to the project.</p>
+{{STATE}}
+{{REPORT}}
+<p class="plain"><strong>In plain words, in one sentence:</strong> {{REPORT_PLAIN}}</p>
+</section>
+<section id="status"><h2>Are we late?</h2>
+{{STATUS_WHY}}
+{{FIG:kpis}}</section>
+<section id="with-you"><h2>What is with you</h2><p class="why">Taken from the meeting recaps and from conversations with you. An item leaves this list when it is closed.</p>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">{{WITH_YOU}}</div></section>
+<section id="questions"><h2>Questions people may ask you</h2><p class="why">Choose a question. You get what is behind it, so that you understand it, and a sentence you can use as it is.</p>
+<div class="pick" id="askpick" role="group" aria-label="Questions">{{ASK_BTNS}}</div><div class="out" id="askout" aria-live="polite"></div></section>
+<section id="platform"><h2>What [[platform.name]] is, in one minute</h2>
+<p>[[platform.name]] ([[platform.long]]) is <strong>[[platform.about]] of [[company.name]]</strong>. Every system of the company keeps its data in its own way. The platform brings a copy of each to one place, puts it in order, protects personal data and hands it over ready for use.</p>
+<p>Think of three shelves, always in the same order: <strong>the exact copy</strong> of the system, <strong>the tidy data</strong> and <strong>the data ready for the business</strong>. The team calls them bronze, silver and gold.</p>
+{{FIG:platform}}</section>
+<section id="project"><h2>The project: [[initiative.name]]</h2>
+<p>[[initiative.name]]: {{ABOUT}}.</p>
+{{FIG:milestones}}
+<h3>Every source takes the same {{N_STEPS}} steps</h3><p class="why">Understand this path once and you understand the status of any source.</p>
+{{FIG:steps}}</section>
+<section id="sources"><h2>The sources: what each one is and where it stands</h2>
+<p class="why">A source is a system that sends data to [[platform.name]]. There are {{N_SOURCES}} in this project. Choose one to see what it is, who looks after it and which step it is on.</p>
+<div class="pick" id="srcpick" role="group" aria-label="Sources">{{SRC_BTNS}}</div><div class="out" id="srcout" aria-live="polite"></div>
+{{FIG:sources}}{{FIG:roles}}
+<h3>What the data will be used for first</h3><div class="cards">{{USES}}</div></section>
+<section id="people"><h2>Who is who, and what each person has in hand now</h2>
+<p class="why">Three groups: who decides or approves, who builds, and who supports or checks. Each line gives the person's role and what they have in hand this week.</p>
+<div class="tw"><table><thead><tr><th>Person</th><th>Role</th><th>Looks after</th><th>In hand now</th><th>Open cards</th></tr></thead><tbody>{{PEOPLE}}</tbody></table></div></section>
+<section id="tracker"><h2>[[tracker.system]] today</h2>
+<p class="why">One initiative, one epic per source, and each card is one step of the path.</p>
+{{FIG:tree}}
+<h3>How to read the title of a card</h3>
+<div class="ttl"><span class="t1">[[initiative.tag]]</span> <span class="t2">{{EX_SOURCE}}</span> — <span class="t3">{{EX_STEP}}</span>: <span class="t4">{{EX_DETAIL}}</span></div>
+<p class="key"><span><i style="background:#3a2f55"></i>the initiative</span><span><i style="background:#1f4a3a"></i>the source or the subject</span><span><i style="background:#4a3a1c"></i>the step of the path</span><span><i style="background:#1d3f55"></i>the detail</span></p>
+<p>Epic: <code>[[platform.name]][[naming.epic_separator]][[initiative.name]][[naming.epic_separator]]{{EX_SOURCE}}</code>. A title carries no person's name, no status and no date: the owner is the assignee of the card.</p>
+<h3>What changed in [[tracker.system]] this week</h3><ul>{{TRACKER_CHANGES}}</ul></section>
+<section id="words"><h2>The words of the team, translated</h2>
+<p class="why">Choose a word. You see what it means and how to write the same thing for readers outside the team.</p>
+<div class="pick" id="glopick" role="group" aria-label="Words">{{GLO_BTNS}}</div><div class="out" id="gloout" aria-live="polite"></div></section>
+<section id="earlier"><h2>Earlier reports</h2><p class="why">Reports already sent: {{N_HIST}}, newest first, exactly as they went out. The report of this week is at the top of the page, not here.</p>{{HISTORY}}</section>
+<footer>[[platform.name]]: weekly report and quick guide · the data is in <code>data.json</code>, next to this page · rebuilt every {{WEEKDAY}}</footer>
+<script type="application/json" id="d-src">{{SRC_JSON}}</script><script type="application/json" id="d-glo">{{GLO_JSON}}</script><script type="application/json" id="d-ask">{{ASK_JSON}}</script>
+<script>{{SOPAV_JS}}</script>
+<script>{SOPAV.initBoard();}</script>
+<script>(function(){function J(id){try{return JSON.parse(document.getElementById(id).textContent)}catch(e){return[]}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wire(pick,out,data,render){var bs=[].slice.call(document.querySelectorAll("#"+pick+" button"));function show(i){bs.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});document.getElementById(out).innerHTML=render(data[i])}
+bs.forEach(function(b,i){b.addEventListener("click",function(){show(i)})});if(bs.length)show(0)}
+wire("srcpick","srcout",J("d-src"),function(s){return"<h3>"+esc(s.name)+"</h3><dl><dt>What it is</dt><dd>"+esc(s.what)+"</dd><dt>Who looks after it</dt><dd>"+esc(s.who)+"</dd><dt>Where it is now</dt><dd>"+esc(s.now)+"</dd><dt>What comes next</dt><dd>"+esc(s.next)+"</dd><dt>In [[tracker.system]]</dt><dd>"+esc(s.tracker)+"</dd></dl>"});
+wire("glopick","gloout",J("d-glo"),function(g){return"<h3>"+esc(g.term)+"</h3><dl><dt>It means</dt><dd>"+esc(g.means)+"</dd><dt>For other readers, write</dt><dd><strong>"+esc(g.write)+"</strong></dd></dl>"});
+wire("askpick","askout",J("d-ask"),function(q){return"<h3>"+esc(q.q)+"</h3><dl><dt>What is behind it</dt><dd>"+esc(q.background)+"</dd><dt>Also asked as</dt><dd>"+esc(q.also)+"</dd><dt>You can say</dt><dd><strong>"+esc(q.say)+"</strong></dd></dl>"});
+function clean(n){var c=n.cloneNode(true);[].forEach.call(c.querySelectorAll(".src,button"),function(x){x.parentNode.removeChild(x)});[].forEach.call(c.querySelectorAll("*"),function(x){while(x.attributes.length)x.removeAttribute(x.attributes[0].name)});return c.innerHTML}
+function legacy(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+function put(text,htm,card,what){var m=card.querySelector(".msg");function ok(){m.textContent="Copied: "+what+"."}function no(){if(legacy(text))ok();else m.textContent="Copying did not work here. Select the text and press Ctrl+C."}
+try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([text],{type:"text/plain"}),"text/html":new Blob([htm],{type:"text/html"})})]).then(ok,no);return}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,no);return}}catch(e){}no()}
+function line(el){var card=el.closest(".rep"),t=el.getAttribute("data-line");put(t,"<p>"+clean(el)+"</p>",card,"the line");el.classList.add("ok");setTimeout(function(){el.classList.remove("ok")},900)}
+[].forEach.call(document.querySelectorAll(".rep"),function(card){card.addEventListener("click",function(e){var b=e.target.closest("button"),l=e.target.closest(".ln");
+if(b){var k=b.getAttribute("data-cp");if(k==="src"){var on=card.classList.toggle("show-src");b.setAttribute("aria-pressed",on?"true":"false")}
+else if(k==="blk"){var bl=b.closest(".blk");put(bl.getAttribute("data-text"),clean(bl.querySelector(".bb")),card,"the block "+bl.querySelector("h3").textContent)}
+else if(k==="all"){var h="<p><b>"+esc(card.getAttribute("data-head"))+"</b></p>";[].forEach.call(card.querySelectorAll(".blk"),function(x){h+="<p><b>"+esc(x.querySelector("h3").textContent.toUpperCase())+"</b></p>"+clean(x.querySelector(".bb"))});put(card.getAttribute("data-all"),h,card,"the whole report")}}
+else if(l){line(l)}});
+card.addEventListener("keydown",function(e){var l=e.target.closest&&e.target.closest(".ln");if(l&&e.target===l&&(e.key==="Enter"||e.key===" ")){e.preventDefault();line(l)}})});
+})();</script>
+</body></html>

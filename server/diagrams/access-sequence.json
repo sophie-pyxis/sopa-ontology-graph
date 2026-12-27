@@ -1,0 +1,66 @@
+{
+ "type": "sequence",
+ "title": "Read access to a source: three hand-overs, one check",
+ "subtitle": "The request names the question before the table",
+ "represents": "who asks whom, in what order, before a source can be read",
+ "participants": [
+  {
+   "id": "en",
+   "label": "Data Engineer",
+   "kind": "person"
+  },
+  {
+   "id": "da",
+   "label": "[[owner.role]]",
+   "kind": "person"
+  },
+  {
+   "id": "db",
+   "label": "[[people.7.role]]",
+   "kind": "person"
+  },
+  {
+   "id": "sr",
+   "label": "Source",
+   "kind": "source"
+  }
+ ],
+ "messages": [
+  {
+   "from": "en",
+   "to": "da",
+   "label": "question, tables, fields",
+   "kind": "sync"
+  },
+  {
+   "from": "da",
+   "to": "en",
+   "label": "agreed list, fewer fields",
+   "kind": "return"
+  },
+  {
+   "from": "en",
+   "to": "db",
+   "label": "ticket with the list",
+   "kind": "sync"
+  },
+  {
+   "from": "db",
+   "to": "sr",
+   "label": "creates a read-only account",
+   "kind": "sync"
+  },
+  {
+   "from": "db",
+   "to": "en",
+   "label": "account is in the key store",
+   "kind": "return"
+  },
+  {
+   "from": "en",
+   "to": "sr",
+   "label": "test read of ten rows",
+   "kind": "sync"
+  }
+ ]
+}

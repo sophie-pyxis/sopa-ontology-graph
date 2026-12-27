@@ -1,0 +1,217 @@
+{
+ "date": "2025-10-15",
+ "state": "agenda",
+ "rag": "green",
+ "why": "The opening moved by two weeks, and every new date holds. One architecture design must be approved by 24 October.",
+ "title": "A new opening date, with its reason",
+ "headline": "The pilot opens on 8 December, two weeks later, because temperatures will arrive in a simpler way at a quarter of the cost.",
+ "brief": {
+  "progress": "The first source is live since 10 October.",
+  "problem": "The architecture design for temperatures starts again.",
+  "ask": "Confirm that the pilot opens without e-mail alerts."
+ },
+ "tiles": [
+  {
+   "v": "1 of 5",
+   "l": "sources live",
+   "n": "Berth Planner"
+  },
+  {
+   "v": "3",
+   "l": "products shown to the Shippers' Desk"
+  },
+  {
+   "v": "54",
+   "l": "days to the opening",
+   "n": "counted from 15 October"
+  }
+ ],
+ "wins": [
+  {
+   "t": "Berth Planner is live",
+   "so": "Arrival Board can show the next 72 hours of vessel calls.",
+   "who": "Owen Baptiste (build), Nadia Reyes (architecture)",
+   "stream": "Building the sources"
+  },
+  {
+   "t": "The three products were walked through with the business",
+   "so": "Two unclear words were replaced before they reached a shipper.",
+   "who": "Idris Vance (business), Nadia Reyes (architecture)",
+   "stream": "Data products"
+  },
+  {
+   "t": "Temperature feed changed to 15-minute files",
+   "so": "The feed costs about a quarter of the first plan.",
+   "who": "Owen Baptiste (cost comparison), Tomas Lindqvist (review)",
+   "stream": "Architecture"
+  }
+ ],
+ "kept": [
+  {
+   "what": "Compare a stream with 15-minute files",
+   "by": "14 October",
+   "state": "done",
+   "note": "Files were chosen on 8 October."
+  },
+  {
+   "what": "Show the three products to the Shippers' Desk",
+   "by": "10 October",
+   "state": "done",
+   "note": "Walk-through held on 10 October."
+  },
+  {
+   "what": "Put Berth Planner live",
+   "by": "10 October",
+   "state": "done",
+   "note": "Live on the planned day."
+  }
+ ],
+ "people": [
+  {
+   "name": "Owen Baptiste",
+   "role": "Data Engineer",
+   "did": "Put the first source live and wrote the cost comparison.",
+   "made": "The choice between stream and files took one meeting."
+  },
+  {
+   "name": "Idris Vance",
+   "role": "Shippers' Desk Lead",
+   "did": "Read the three products with the eyes of a shipper.",
+   "made": "The word arrival now has one meaning."
+  },
+  {
+   "name": "Nadia Reyes",
+   "role": "Principal Data Architect",
+   "did": "Replaced an earlier decision and wrote down why.",
+   "made": "The builders know which version holds."
+  }
+ ],
+ "pace": {
+  "label": "Cards closed",
+  "from": "2025-09-02",
+  "to": "2025-12-08",
+  "done": 16,
+  "of": 49,
+  "title": "A third of the cards are closed, and less than half of the time is used"
+ },
+ "sources": [
+  {
+   "name": "Berth Planner",
+   "done": 5,
+   "doing": 0,
+   "rag": "green",
+   "note": "live since 10 October",
+   "next": "Accepted, 26 November"
+  },
+  {
+   "name": "Cargo Manifest",
+   "done": 3,
+   "doing": 1,
+   "rag": "green",
+   "note": "container numbers are being checked",
+   "next": "Published, 31 October"
+  },
+  {
+   "name": "Customs Gateway",
+   "done": 2,
+   "doing": 1,
+   "rag": "green",
+   "note": "messages arrive; repeats are next",
+   "next": "Conformed, 31 October"
+  },
+  {
+   "name": "Shipper CRM",
+   "done": 1,
+   "doing": 1,
+   "rag": "green",
+   "note": "access is being asked for",
+   "next": "Access, 22 October"
+  },
+  {
+   "name": "Reefer Telemetry",
+   "done": 0,
+   "doing": 1,
+   "rag": "amber",
+   "note": "version 2 is being written",
+   "next": "Architecture design, 21 October"
+  }
+ ],
+ "lowlights": [
+  "No product has been accepted by the business yet.",
+  "The length of the temperature history is not agreed."
+ ],
+ "risks": [
+  {
+   "label": "Temperature architecture design not approved",
+   "l": 2,
+   "i": 3,
+   "top": true,
+   "cause": "one source changed the way it sends data",
+   "event": "its architecture design is not approved on 21 October",
+   "effect": "use the spare days of the plan",
+   "owner": "Principal Data Architect",
+   "plan": "second review on 24 October",
+   "review": "22 October"
+  },
+  {
+   "label": "One shipper sees the cargo of another",
+   "l": 1,
+   "i": 3,
+   "cause": "three products share one access rule",
+   "event": "the rule misses a case",
+   "effect": "close a product until it is fixed",
+   "owner": "Principal Data Architect",
+   "plan": "a test account for each shipper",
+   "review": "12 November"
+  },
+  {
+   "label": "Repeated customs messages",
+   "l": 2,
+   "i": 1,
+   "cause": "the gateway sends a message again when it gets no receipt",
+   "event": "a declaration is counted twice",
+   "effect": "show a wrong total for a day",
+   "owner": "Data Engineer",
+   "plan": "remove repeats on landing",
+   "review": "22 October"
+  }
+ ],
+ "asks": [
+  {
+   "who": "Leadership group",
+   "what": "Confirm that the pilot opens without temperature alerts by e-mail.",
+   "by": "15 October"
+  }
+ ],
+ "topics": [
+  {
+   "t": "Alerts by e-mail",
+   "why": "An alert at night needs somebody who answers, and no team has that duty.",
+   "position": "Open without alerts and look at the question again after the opening."
+  }
+ ],
+ "plans": [
+  {
+   "what": "Version 2 of the temperature architecture design, ready for review",
+   "who": "Nadia Reyes and Owen Baptiste",
+   "by": "20 October"
+  },
+  {
+   "what": "Container checks on every voyage",
+   "who": "Mei Tanaka",
+   "by": "22 October"
+  },
+  {
+   "what": "Tell the eight shippers the new date",
+   "who": "Clara Duarte",
+   "by": "16 October"
+  }
+ ],
+ "kpis": {
+  "title": "One of four measures reports; the others start with acceptance and with the opening",
+  "here": "live",
+  "values": {
+   "age": "42 minutes on average, Berth Planner"
+  }
+ }
+}

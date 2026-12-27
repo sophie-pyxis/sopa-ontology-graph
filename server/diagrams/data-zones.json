@@ -1,0 +1,77 @@
+{
+ "title": "Personal data stops at one gate",
+ "subtitle": "Who may read what",
+ "represents": "the zones personal data may be in and the gate between them",
+ "layout": "flow",
+ "nodes": [
+  {
+   "id": "src",
+   "label": "[[sources.3.name]]",
+   "sub": "account names and e-mails",
+   "kind": "source",
+   "col": 0,
+   "row": 0
+  },
+  {
+   "id": "res",
+   "label": "Restricted zone",
+   "sub": "two named roles read it",
+   "kind": "bronze",
+   "col": 1,
+   "row": 0,
+   "icon": "ui/lock"
+  },
+  {
+   "id": "gate",
+   "label": "Masking step",
+   "sub": "same input, same mask",
+   "kind": "control",
+   "col": 2,
+   "row": 0,
+   "focus": true,
+   "icon": "ui/shield-check"
+  },
+  {
+   "id": "open",
+   "label": "Open zone",
+   "sub": "no personal data",
+   "kind": "silver",
+   "col": 3,
+   "row": 0
+  },
+  {
+   "id": "rd",
+   "label": "Readers",
+   "sub": "products and reports",
+   "kind": "consumer",
+   "col": 4,
+   "row": 0
+  }
+ ],
+ "edges": [
+  {
+   "from": "src",
+   "to": "res",
+   "label": "as received",
+   "kind": "data"
+  },
+  {
+   "from": "res",
+   "to": "gate",
+   "label": "",
+   "kind": "access"
+  },
+  {
+   "from": "gate",
+   "to": "open",
+   "label": "masked",
+   "kind": "data"
+  },
+  {
+   "from": "open",
+   "to": "rd",
+   "label": "read",
+   "kind": "access"
+  }
+ ]
+}

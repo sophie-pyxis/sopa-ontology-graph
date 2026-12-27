@@ -1,0 +1,69 @@
+{
+ "type": "matrix",
+ "title": "Five kinds of work, one owner for each",
+ "subtitle": "Roles, not people",
+ "represents": "which role owns, does, is consulted on or is informed of each kind of work",
+ "rows": [
+  {
+   "id": "des",
+   "label": "Design of a source"
+  },
+  {
+   "id": "bld",
+   "label": "Build of a source"
+  },
+  {
+   "id": "exc",
+   "label": "Exception to a rule"
+  },
+  {
+   "id": "ord",
+   "label": "Scope and order"
+  },
+  {
+   "id": "acc",
+   "label": "Acceptance of a product"
+  }
+ ],
+ "cols": [
+  {
+   "id": "da",
+   "label": "[[people.0.role]]"
+  },
+  {
+   "id": "ea",
+   "label": "[[people.1.role]]"
+  },
+  {
+   "id": "dl",
+   "label": "[[people.2.role]]"
+  },
+  {
+   "id": "de",
+   "label": "Data Engineer"
+  },
+  {
+   "id": "bz",
+   "label": "[[teams.business]]"
+  }
+ ],
+ "cells": {
+  "des|da": "owns",
+  "des|ea": "consulted",
+  "des|de": "consulted",
+  "des|dl": "informed",
+  "bld|de": "owns and does",
+  "bld|da": "consulted",
+  "bld|dl": "informed",
+  "exc|ea": "owns",
+  "exc|da": "does",
+  "exc|de": "informed",
+  "ord|dl": "owns",
+  "ord|da": "consulted",
+  "ord|bz": "consulted",
+  "acc|bz": "owns",
+  "acc|de": "does",
+  "acc|dl": "informed"
+ },
+ "width": 1080
+}

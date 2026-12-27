@@ -1,0 +1,14 @@
+{
+  "name": "sopa",
+  "description": "SOPA Ontology Graph: a local memory with an ontology, provenance and as-of facts",
+  "owner": {
+    "name": "Sophie Pyxis"
+  },
+  "plugins": [
+    {
+      "name": "sopa-ontology-graph",
+      "source": "./",
+      "description": "Local memory for work, as an MCP server: a knowledge graph with an ontology, sources and as-of facts, plus a visual engine, page builders and 12 skills. Works with a fictional demo company out of the box."
+    }
+  ]
+}

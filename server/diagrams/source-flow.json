@@ -1,0 +1,120 @@
+{
+ "title": "[[sources.0.name]]: from the source to two products in five steps",
+ "subtitle": "One source followed end to end",
+ "represents": "the path of one source, with the check that can stop it",
+ "layout": "flow",
+ "groups": [
+  {
+   "id": "out",
+   "label": "Source side"
+  },
+  {
+   "id": "plat",
+   "label": "[[platform.name]]"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s",
+   "label": "[[sources.0.name]]",
+   "sub": "hourly export",
+   "kind": "source",
+   "col": 0,
+   "row": 0,
+   "group": "out"
+  },
+  {
+   "id": "l",
+   "label": "Landing",
+   "sub": "files kept as sent",
+   "kind": "ingestion",
+   "col": 1,
+   "row": 0,
+   "group": "plat"
+  },
+  {
+   "id": "b",
+   "label": "Bronze",
+   "sub": "one row per line received",
+   "kind": "bronze",
+   "col": 2,
+   "row": 0,
+   "group": "plat"
+  },
+  {
+   "id": "q",
+   "label": "Checks",
+   "sub": "row count, key, time zone",
+   "kind": "control",
+   "col": 2,
+   "row": 1,
+   "group": "plat"
+  },
+  {
+   "id": "v",
+   "label": "Silver",
+   "sub": "one row per vessel call",
+   "kind": "silver",
+   "col": 3,
+   "row": 0,
+   "group": "plat",
+   "focus": true
+  },
+  {
+   "id": "g1",
+   "label": "Arrival view",
+   "sub": "next 72 hours",
+   "kind": "gold",
+   "col": 4,
+   "row": 0,
+   "group": "plat"
+  },
+  {
+   "id": "g2",
+   "label": "Clearance view",
+   "sub": "calls with open papers",
+   "kind": "gold",
+   "col": 4,
+   "row": 1,
+   "group": "plat"
+  }
+ ],
+ "edges": [
+  {
+   "from": "s",
+   "to": "l",
+   "label": "files",
+   "kind": "data"
+  },
+  {
+   "from": "l",
+   "to": "b",
+   "label": "load",
+   "kind": "data"
+  },
+  {
+   "from": "b",
+   "to": "v",
+   "label": "conform",
+   "kind": "data"
+  },
+  {
+   "from": "q",
+   "to": "v",
+   "label": "stops a bad batch",
+   "kind": "control"
+  },
+  {
+   "from": "v",
+   "to": "g1",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "v",
+   "to": "g2",
+   "label": "",
+   "kind": "data"
+  }
+ ]
+}

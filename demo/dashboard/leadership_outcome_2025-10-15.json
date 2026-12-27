@@ -1,0 +1,17 @@
+{
+ "date": "2025-10-15",
+ "decisions": [
+  "The pilot opens without temperature alerts by e-mail.",
+  "8 December 2025 is the opening date."
+ ],
+ "actions": [
+  {
+   "who": "Priya Raman",
+   "what": "Bring the question of alerts back",
+   "by": "after the opening"
+  }
+ ],
+ "notes": [
+  "The change from stream to files needs no exception."
+ ]
+}

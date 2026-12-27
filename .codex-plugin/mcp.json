@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "sopa": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--script",
+        "./server/kb.py",
+        "serve"
+      ],
+      "cwd": "."
+    }
+  }
+}

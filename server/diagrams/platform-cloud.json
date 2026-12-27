@@ -1,0 +1,113 @@
+{
+ "title": "One account per environment, one way in for sources",
+ "subtitle": "A cloud view with generic parts: put your provider's names in",
+ "represents": "where the parts of the platform run",
+ "layout": "flow",
+ "groups": [
+  {
+   "id": "site",
+   "label": "Company network"
+  },
+  {
+   "id": "net",
+   "label": "Private network in the cloud"
+  },
+  {
+   "id": "edge",
+   "label": "Public edge"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sys",
+   "label": "Source systems",
+   "sub": "on site",
+   "kind": "source",
+   "col": 0,
+   "row": 0,
+   "group": "site"
+  },
+  {
+   "id": "gw",
+   "label": "Private link",
+   "sub": "no public address",
+   "kind": "control",
+   "col": 1,
+   "row": 0,
+   "group": "net",
+   "icon": "ui/link"
+  },
+  {
+   "id": "land",
+   "label": "Object storage",
+   "sub": "stored originals",
+   "kind": "bronze",
+   "col": 2,
+   "row": 0,
+   "group": "net",
+   "icon": "ui/box"
+  },
+  {
+   "id": "eng",
+   "label": "Compute",
+   "sub": "runs the loads",
+   "kind": "process",
+   "col": 3,
+   "row": 0,
+   "group": "net",
+   "icon": "ui/cpu"
+  },
+  {
+   "id": "keys",
+   "label": "Key store",
+   "sub": "passwords live only here",
+   "kind": "control",
+   "col": 3,
+   "row": 1,
+   "group": "net",
+   "icon": "ui/key"
+  },
+  {
+   "id": "api",
+   "label": "Read API",
+   "sub": "product pages call it",
+   "kind": "app",
+   "col": 4,
+   "row": 0,
+   "group": "edge",
+   "icon": "ui/api"
+  }
+ ],
+ "edges": [
+  {
+   "from": "sys",
+   "to": "gw",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "gw",
+   "to": "land",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "land",
+   "to": "eng",
+   "label": "",
+   "kind": "data"
+  },
+  {
+   "from": "keys",
+   "to": "eng",
+   "label": "reads at start",
+   "kind": "access"
+  },
+  {
+   "from": "eng",
+   "to": "api",
+   "label": "",
+   "kind": "data"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "updated": "2025-10-16T09:00:00Z",
+ "artifacts": [
+  {
+   "id": "ART-01",
+   "title": "Shipper Pilot: weekly brief",
+   "url": "",
+   "kind": "page",
+   "status": "current",
+   "version": "1",
+   "snapshot": "weekly-brief.md",
+   "snapshot_at": "2025-10-14T09:00:00Z"
+  },
+  {
+   "id": "ART-02",
+   "title": "Arrival Board: first sketch",
+   "url": "",
+   "kind": "design",
+   "status": "current",
+   "version": "1",
+   "snapshot": "arrival-board-sketch.md",
+   "snapshot_at": "2025-10-10T09:00:00Z"
+  },
+  {
+   "id": "ART-03",
+   "title": "Shipper Pilot: opening plan for 24 November",
+   "url": "",
+   "kind": "deck",
+   "status": "superseded",
+   "version": "1",
+   "snapshot": "opening-plan-november.md",
+   "snapshot_at": "2025-09-12T09:00:00Z"
+  }
+ ]
+}

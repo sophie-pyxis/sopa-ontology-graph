@@ -1,0 +1,361 @@
+[
+ {
+  "name": "Quillhaven Logistics",
+  "type": "company",
+  "aliases": [
+   "Quillhaven"
+  ],
+  "about": "fictional port and freight operator"
+ },
+ {
+  "name": "TIDE",
+  "type": "platform",
+  "aliases": [
+   "Trusted Integrated Data Environment"
+  ],
+  "about": "Quillhaven's data platform"
+ },
+ {
+  "name": "Shipper Pilot",
+  "type": "initiative",
+  "aliases": [
+   "pilot"
+  ],
+  "about": "five sources and three data products, opened to a first group of shippers"
+ },
+ {
+  "name": "Berth Planner",
+  "type": "data-source",
+  "aliases": [
+   "berth plan"
+  ],
+  "about": "vessel calls and berth windows; hourly export"
+ },
+ {
+  "name": "Cargo Manifest",
+  "type": "data-source",
+  "aliases": [
+   "manifest"
+  ],
+  "about": "what each vessel carries, line by line"
+ },
+ {
+  "name": "Customs Gateway",
+  "type": "data-source",
+  "aliases": [
+   "customs feed"
+  ],
+  "about": "declaration status messages, one per change"
+ },
+ {
+  "name": "Shipper CRM",
+  "type": "data-source",
+  "aliases": [
+   "CRM"
+  ],
+  "about": "shipper accounts and contacts"
+ },
+ {
+  "name": "Reefer Telemetry",
+  "type": "data-source",
+  "aliases": [
+   "reefer feed",
+   "reefer readings",
+   "telemetry"
+  ],
+  "about": "temperature readings from refrigerated containers"
+ },
+ {
+  "name": "Arrival Board",
+  "type": "use-case",
+  "aliases": [],
+  "about": "expected arrivals for the next 72 hours, per shipper"
+ },
+ {
+  "name": "Cold Chain Report",
+  "type": "use-case",
+  "aliases": [
+   "cold chain"
+  ],
+  "about": "temperature history of each refrigerated container"
+ },
+ {
+  "name": "Clearance Tracker",
+  "type": "use-case",
+  "aliases": [],
+  "about": "where each declaration stands"
+ },
+ {
+  "name": "Nadia Reyes",
+  "type": "person",
+  "aliases": [
+   "Nadia"
+  ],
+  "about": "designs the platform's data and its access rules"
+ },
+ {
+  "name": "Tomas Lindqvist",
+  "type": "person",
+  "aliases": [
+   "Tomas"
+  ],
+  "about": "platform choices across the company"
+ },
+ {
+  "name": "Priya Raman",
+  "type": "person",
+  "aliases": [
+   "Priya"
+  ],
+  "about": "scope, order and dates of the pilot"
+ },
+ {
+  "name": "Owen Baptiste",
+  "type": "person",
+  "aliases": [
+   "Owen"
+  ],
+  "about": "builds Berth Planner and Reefer Telemetry"
+ },
+ {
+  "name": "Mei Tanaka",
+  "type": "person",
+  "aliases": [
+   "Mei"
+  ],
+  "about": "builds Cargo Manifest, Customs Gateway and Shipper CRM"
+ },
+ {
+  "name": "Clara Duarte",
+  "type": "person",
+  "aliases": [
+   "Clara"
+  ],
+  "about": "the board, the calendar and the weekly brief"
+ },
+ {
+  "name": "Idris Vance",
+  "type": "person",
+  "aliases": [
+   "Idris"
+  ],
+  "about": "speaks for the shippers"
+ },
+ {
+  "name": "Lena Hofmann",
+  "type": "person",
+  "aliases": [
+   "Lena"
+  ],
+  "about": "database access and load"
+ },
+ {
+  "name": "Principal Data Architect",
+  "type": "role",
+  "aliases": [
+   "data architect"
+  ],
+  "about": "data design and access; gives the go or no-go on a design"
+ },
+ {
+  "name": "Enterprise Architect",
+  "type": "role",
+  "aliases": [],
+  "about": "platform choices; rules on exceptions"
+ },
+ {
+  "name": "Delivery Lead",
+  "type": "role",
+  "aliases": [],
+  "about": "scope, order and dates"
+ },
+ {
+  "name": "Data Engineer",
+  "type": "role",
+  "aliases": [],
+  "about": "builds sources and products"
+ },
+ {
+  "name": "Project Manager",
+  "type": "role",
+  "aliases": [
+   "PM"
+  ],
+  "about": "board, calendar, weekly brief"
+ },
+ {
+  "name": "Shippers' Desk Lead",
+  "type": "role",
+  "aliases": [],
+  "about": "what shippers need, and acceptance"
+ },
+ {
+  "name": "Database Administrator",
+  "type": "role",
+  "aliases": [
+   "DBA"
+  ],
+  "about": "access to source databases"
+ },
+ {
+  "name": "Shippers' Desk",
+  "type": "team",
+  "aliases": [],
+  "about": "the team that answers shippers and accepts the products"
+ },
+ {
+  "name": "Data Engineering",
+  "type": "team",
+  "aliases": [],
+  "about": "the team that builds on TIDE"
+ },
+ {
+  "name": "TIDE-100",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Governance"
+ },
+ {
+  "name": "TIDE-101",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Berth Planner"
+ },
+ {
+  "name": "TIDE-102",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Cargo Manifest"
+ },
+ {
+  "name": "TIDE-103",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Customs Gateway"
+ },
+ {
+  "name": "TIDE-104",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Shipper CRM"
+ },
+ {
+  "name": "TIDE-105",
+  "type": "epic",
+  "aliases": [],
+  "about": "TIDE / Shipper Pilot / Reefer Telemetry"
+ },
+ {
+  "name": "container key",
+  "type": "concept",
+  "aliases": [
+   "container_id"
+  ],
+  "about": "owner code + serial + check digit; the one key that joins sources"
+ },
+ {
+  "name": "design",
+  "type": "concept",
+  "aliases": [
+   "desenho",
+   "desenhos",
+   "designs"
+  ],
+  "about": "an architecture proposed for review: a source, a data product or a general one"
+ },
+ {
+  "name": "exception",
+  "type": "concept",
+  "aliases": [
+   "exceptions",
+   "exceção"
+  ],
+  "about": "a recorded departure from a rule: the rule, what is done instead, why, who allowed it, until when"
+ },
+ {
+  "name": "charter",
+  "type": "framework",
+  "aliases": [],
+  "about": "the rules that outrank every other text in the memory"
+ },
+ {
+  "name": "working agreement",
+  "type": "document",
+  "aliases": [
+   "working-agreement"
+  ],
+  "about": "how the team works together day to day"
+ },
+ {
+  "name": "bronze",
+  "type": "layer",
+  "aliases": [
+   "bronze layer"
+  ],
+  "about": "data as it arrived"
+ },
+ {
+  "name": "silver",
+  "type": "layer",
+  "aliases": [
+   "silver layer"
+  ],
+  "about": "cleaned and conformed data"
+ },
+ {
+  "name": "gold",
+  "type": "layer",
+  "aliases": [
+   "gold layer"
+  ],
+  "about": "data shaped for its readers"
+ },
+ {
+  "name": "sandbox",
+  "type": "environment",
+  "aliases": [],
+  "about": "where an engineer tries things"
+ },
+ {
+  "name": "staging",
+  "type": "environment",
+  "aliases": [],
+  "about": "where a release is rehearsed"
+ },
+ {
+  "name": "live",
+  "type": "environment",
+  "aliases": [
+   "production"
+  ],
+  "about": "what readers use"
+ },
+ {
+  "name": "personal data",
+  "type": "concept",
+  "aliases": [
+   "PII"
+  ],
+  "about": "anything that points to one living person"
+ },
+ {
+  "name": "freshness",
+  "type": "concept",
+  "aliases": [],
+  "about": "the age of the newest good load when the reader looks"
+ },
+ {
+  "name": "MCP",
+  "type": "concept",
+  "aliases": [
+   "Model Context Protocol"
+  ],
+  "about": "the protocol this memory server speaks"
+ },
+ {
+  "name": "Jira",
+  "type": "tool",
+  "aliases": [],
+  "about": "the tracker: status, owner and dates of the work live there"
+ }
+]

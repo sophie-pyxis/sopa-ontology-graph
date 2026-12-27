@@ -1,0 +1,63 @@
+{
+ "kind": "Delivery",
+ "target": "Open to eight shippers on 8 December 2025",
+ "coming": [
+  {
+   "when": "31 October 2025",
+   "what": "cargo lines ready for the products"
+  },
+  {
+   "when": "26 November 2025",
+   "what": "products accepted by the Shippers' Desk"
+  },
+  {
+   "when": "8 December 2025",
+   "what": "the pilot opens to eight shippers"
+  }
+ ],
+ "week_of": "2025-10-13",
+ "week_label": "13 to 17 October 2025",
+ "status": "On track",
+ "glance": {
+  "text": "The Shipper Pilot, the first use of TIDE by people outside the company, has a new opening date, 8 December 2025, and every step before it has an owner.",
+  "src": "Design review of 14 October, DEC-005"
+ },
+ "attention": {
+  "text": "The design for temperature readings goes to review on 21 October; it is the one step that could still move the opening date.",
+  "src": "Card TIDE-131 and risk R-01"
+ },
+ "this_week": [
+  {
+   "text": "The opening moved by two weeks because temperature readings will arrive as files and not as a stream; this costs about a quarter as much.",
+   "src": "ADR-0004 and the cost note of 7 October"
+  },
+  {
+   "text": "Checks on container numbers now run on cargo lists; 41 rows are set aside for a closer look.",
+   "src": "Card TIDE-118, 16 October"
+  },
+  {
+   "text": "The pilot will not send temperature alerts by e-mail; the question comes back after the opening.",
+   "src": "Leadership review of 15 October, DEC-006"
+  }
+ ],
+ "watch": [
+  {
+   "label": "Temperature design",
+   "text": "if it is not approved on 21 October, a second review is held on 24 October and the date still holds.",
+   "src": "Risk R-01"
+  },
+  {
+   "label": "Access to shipper accounts",
+   "text": "requested for 22 October; a delay affects one view and not the opening.",
+   "src": "Ticket OPS-41"
+  }
+ ],
+ "ahead": [
+  {
+   "text": "Next week brings the design review, the first check of vessel times with two real shipments, and the first read of shipper accounts.",
+   "src": "Calendar and cards of 20 to 24 October"
+  }
+ ],
+ "target_date": "Changes to the live system stop on 28 November 2025, and the pilot opens on 8 December 2025.",
+ "plain": "The date moved once, for a cheaper and simpler way to receive temperatures, and it holds if one design is approved next week."
+}
