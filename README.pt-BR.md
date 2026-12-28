@@ -6,6 +6,13 @@
 
 Uma memória local e open source para assistentes de IA. Ela sabe dizer de onde veio um fato, desde quando ele vale e o que ele substituiu.
 
+<!-- portfolio:top -->
+[![Página interativa](https://img.shields.io/badge/P%C3%A1gina%20interativa-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)
+[![In English](https://img.shields.io/badge/In%20English-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/sopa-ontology-graph/)
+[![Versão](https://img.shields.io/github/v/release/sophie-pyxis/sopa-ontology-graph?style=for-the-badge&label=vers%C3%A3o&labelColor=14181b&color=2f6b4c)](https://github.com/sophie-pyxis/sopa-ontology-graph/releases)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a%20MIT-14181b?style=for-the-badge)](LICENSE)
+<!-- /portfolio:top -->
+
 > **Projeto open source** de Sophie Pyxis. A empresa da demonstração, Quillhaven Logistics, a plataforma TIDE e todas as pessoas são fictícias.
 
 **[Abrir a página interativa](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)**, em português e em inglês: todas as figuras, e uma parte em que você escolhe um dia e vê o que a memória sabia naquela data.
@@ -140,6 +147,18 @@ Estes documentos estão em inglês.
 | [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
 | [Privacidade](docs/privacy.md) | O que sai do meu computador? |
 | [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |
+
+<!-- portfolio:bottom -->
+## Mais deste portfólio
+
+<table><tr>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/adr_hub/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/adr_hub/main/docs/img/pt/hero.svg" width="100%" alt="À noite, um observatório ilumina a única ficha em vigor, acima de uma parede de gavetas"></a><br><b><a href="https://github.com/sophie-pyxis/adr_hub/blob/main/README.pt-BR.md">ADR Hub</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/sopa-architecture-formation/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/sopa-architecture-formation/main/assets/img/trilha.svg" width="100%" alt="A trilha do curso, do primeiro print à arquitetura"></a><br><b><a href="https://github.com/sophie-pyxis/sopa-architecture-formation/blob/main/README.pt-BR.md">Sopa Architecture Formation</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/README.pt-BR.md"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-review-rating-nlp/main/docs/img/pt/hero.svg" width="100%" alt="Lanternas de papel sobem de uma feira noturna até cinco constelações, de uma a cinco estrelas"></a><br><b><a href="https://github.com/sophie-pyxis/case-review-rating-nlp/blob/main/README.pt-BR.md">Estrelas a partir do texto da avaliação</a></b></td>
+</tr></table>
+
+[Todos os projetos](https://github.com/sophie-pyxis/sophie-pyxis/blob/main/README.pt-BR.md#projetos-em-destaque) · [Site](https://sophie-pyxis.github.io/?lang=pt) · [LinkedIn](https://www.linkedin.com/in/sophie-pyxis/) · [Artigos](https://dev.to/sophie-pyxis)
+<!-- /portfolio:bottom -->
 
 ## Licença e créditos
 

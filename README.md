@@ -6,6 +6,13 @@
 
 A local, open-source memory for AI assistants. It can say where a fact came from, since when it holds, and what it replaced.
 
+<!-- portfolio:top -->
+[![Interactive page](https://img.shields.io/badge/Interactive%20page-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/sopa-ontology-graph/)
+[![Em português](https://img.shields.io/badge/Em%20portugu%C3%AAs-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)
+[![Version](https://img.shields.io/github/v/release/sophie-pyxis/sopa-ontology-graph?style=for-the-badge&label=version&labelColor=14181b&color=2f6b4c)](https://github.com/sophie-pyxis/sopa-ontology-graph/releases)
+[![MIT licence](https://img.shields.io/badge/MIT%20licence-14181b?style=for-the-badge)](LICENSE)
+<!-- /portfolio:top -->
+
 > **Open-source project** by Sophie Pyxis. The company in the demo, Quillhaven Logistics, its platform TIDE and all its people are fictional.
 
 **[Open the interactive page](https://sophie-pyxis.github.io/sopa-ontology-graph/)**, in English and in Portuguese: every figure, and a part where you pick a day and see what the memory knew then.
@@ -138,6 +145,18 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |
 | [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How do I change it, or report a problem? |
+
+<!-- portfolio:bottom -->
+## More from this portfolio
+
+<table><tr>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/adr_hub"><img src="https://raw.githubusercontent.com/sophie-pyxis/adr_hub/main/docs/img/hero.svg" width="100%" alt="At night, an observatory lights the one card that is in force, above a wall of card drawers"></a><br><b><a href="https://github.com/sophie-pyxis/adr_hub">ADR Hub</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/sopa-architecture-formation"><img src="https://raw.githubusercontent.com/sophie-pyxis/sopa-architecture-formation/main/assets/img/trilha.svg" width="100%" alt="The course path, from first print to architecture"></a><br><b><a href="https://github.com/sophie-pyxis/sopa-architecture-formation">Sopa Architecture Formation</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-review-rating-nlp"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-review-rating-nlp/main/docs/img/hero.svg" width="100%" alt="Paper lanterns rise from a night market into five constellations, from one star to five"></a><br><b><a href="https://github.com/sophie-pyxis/case-review-rating-nlp">Star rating from review text</a></b></td>
+</tr></table>
+
+[All projects](https://github.com/sophie-pyxis#featured-projects) · [Website](https://sophie-pyxis.github.io/) · [LinkedIn](https://www.linkedin.com/in/sophie-pyxis/) · [Articles](https://dev.to/sophie-pyxis)
+<!-- /portfolio:bottom -->
 
 ## Licence and credits
 
