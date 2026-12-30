@@ -34,7 +34,7 @@ One mode per answer unless the user asks for more. End with one next step and wh
 python3 <this skill>/scripts/decision_check.py record.md
 python3 <this skill>/scripts/decision_check.py --suggest --scope platform --cost --personal-data
 ```
-The first line checks a Markdown record (English or Portuguese headings) against its level. The second suggests a level. `--rules file.json` replaces the levels and approver roles with the company's own. Exit code 1 means something required is missing. The script reads structure, not quality: read the record yourself and say whether the reasons hold.
+The first line checks a Markdown record (English or Portuguese headings) against its level. The second suggests a level. `--rules file.json` replaces the levels and approver roles with the company's own. `examples/` holds a complete record and one with two gaps. Exit code 1 means something required is missing. The script reads structure, not quality: read the record yourself and say whether the reasons hold.
 
 ## 4. Eight working rules
 1. **The process decides, the architect runs it.** Both options, their consequences and the criterion go in the record. The approvers decide.

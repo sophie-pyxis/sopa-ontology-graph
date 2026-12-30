@@ -15,6 +15,7 @@ This plugin gives you a local memory (`kb_*` tools, MCP server `sopa`) and 13 sk
 
 - `server/`: the engine. `kb.py` is the MCP server, `graph.py` the knowledge graph, `diagram*.py` the figures, `house.py` the names.
 - `dashboard/`: the page builders. `demo/`: the fictional company. `templates/`: an empty start. `charter/`: the rules.
+- `skills/corporate-architect-practice/`: the decision levels are in `references/decisions.md` and in `scripts/decision_check.py`; change both together.
 - Tests: `python3 server/selftest.py` (5 seconds at most) and `python3 server/mcp_smoke.py`.
 - After a change to a tool description or a skill's front matter: `python3 scripts/build_docs.py`.
 - Never write a real company, person, ticket or link into this repository.

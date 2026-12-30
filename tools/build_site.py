@@ -35,12 +35,13 @@ def measure():
     import graph as G
     kb = (ROOT / "server/kb.py").read_text(encoding="utf-8")
     test = subprocess.run([sys.executable, "-B", str(ROOT / "server/selftest.py")], capture_output=True, text=True).stdout
+    decision = subprocess.run([sys.executable, "-B", str(ROOT / "skills/corporate-architect-practice/scripts/decision_check.py"), "--selftest"], capture_output=True, text=True).stdout
     n, of, secs = re.search(r"(\d+) of (\d+) in ([\d.]+) s", test).groups()
     import diagram_catalog
     g = G.Graph(GRAPH)
     rep, b = g.check(), g.bench()
     return {"tools": len(re.findall(r"@mcp\.tool\(\)", kb)), "visuals": len(diagram_catalog.CATALOG), "skills": len(list((ROOT / "skills").glob("*/SKILL.md"))),
-            "tests": [int(n), int(of)], "test_seconds": float(secs), "facts": len(g.facts), "facts_current": sum(g.layers()["facts"].values()), "relations": len(g.live_edges()),
+            "decision_tests": [int(x) for x in re.search(r"(\d+) of (\d+)", decision).groups()], "tests": [int(n), int(of)], "test_seconds": float(secs), "facts": len(g.facts), "facts_current": sum(g.layers()["facts"].values()), "relations": len(g.live_edges()),
             "layers": g.layers()["facts"], "errors": len(rep["errors"]), "questions": [sum(c["ok"] for c in rep["competency"]), len(rep["competency"])],
             "search_ms": b["p50_ms"], "searches": b["searches"], "weights": [G.TIER_WEIGHT[i] for i in range(1, 7)]}
 
@@ -89,6 +90,7 @@ def results(R):
             (P("Skills", "Skills"), str(R["skills"])), (P("Facts in the demo, current and replaced", "Fatos na demonstração, atuais e substituídos"), f"{R['facts_current']} + {R['facts'] - R['facts_current']}"),
             (P("Questions the demo must answer, and does", "Perguntas que a demonstração precisa responder, e responde"), f"{R['questions'][0]} / {R['questions'][1]}"),
             (P("Errors in the check of the demo", "Erros na checagem da demonstração"), str(R["errors"])), (P("Self-test, checks passed", "Autoteste, checagens aprovadas"), f"{R['tests'][0]} / {R['tests'][1]}"),
+            (P("Decision check, its own tests passed", "Checagem de decisões, testes dela aprovados"), f"{R['decision_tests'][0]} / {R['decision_tests'][1]}"),
             (P("Self-test, time", "Autoteste, tempo"), sec), (P("Median ranked search in the graph", "Mediana de uma busca ordenada no grafo"), f"{R['search_ms']:.2f} ms")]
 
 
@@ -114,6 +116,8 @@ CAPTION = {
     "saving": P("Without a source the fact is refused. With something that looks like a password, too.", "Sem fonte, o fato é recusado. Com algo que parece senha, também."),
     "authority": P("Date counts as well: between two texts of the same kind, the newer one comes first.", "A data também conta: entre dois textos do mesmo tipo, o mais novo vem primeiro."),
     "layers": P("Counted in the demo memory that ships with the project.", "Contado na memória de demonstração que vem com o projeto."),
+    "levels": P("A level is not a rank of importance. It says who must agree, and so who shares the decision. The names are roles: change them to yours.", "Nível não é nota de importância. Ele diz quem precisa concordar e, portanto, quem divide a decisão. Os nomes são papéis: troque pelos seus."),
+    "domains": P("The architect asks. The person who answers for each domain replies.", "A arquitetura pergunta. Quem responde por cada domínio dá a resposta."),
     "literal": P("The rule is general: it helps literal readers, people working in a second language and people who are tired.", "A regra é geral: ajuda quem lê ao pé da letra, quem trabalha em outra língua e quem está cansado.")}
 TITLE = P("SOPA: a memory that knows since when", "SOPA: uma memória que sabe desde quando")
 LEAD = P("AI assistants answer fast. SOPA is a local, open-source memory that lets them say where a fact came from, since when it holds and what it replaced.",
@@ -133,6 +137,12 @@ def simulator(Q):
             f'<svg viewBox="0 0 400 70" role="img" aria-label="{T(P("Periods in which each answer held", "Períodos em que cada resposta valeu"))}" style="width:100%;height:auto"><g id="sbars"></g><path id="smark" d="M-7 4h14l-7 13z" fill="#facc15"/></svg></div>'
             f'<div role="status" aria-live="polite"><p id="sa" style="font-size:1.35rem;font-weight:700;margin-top:0"></p><p id="sm" class="soft"></p><p id="sn"></p></div></div>'
             f'<script type="application/json" id="sdata">{json.dumps({"q": data, "t": tx, "lang": words.current}, ensure_ascii=False).replace("</", "<\\/")}</script>')
+
+
+def record_check():
+    """The real answer of decision_check.py to the example record, so the page cannot drift from the program."""
+    base = ROOT / "skills/corporate-architect-practice"
+    return subprocess.run([sys.executable, "-B", str(base / "scripts/decision_check.py"), str(base / "examples/incomplete.md")], capture_output=True, text=True).stdout.strip()
 
 
 SIM_JS = """(() => {
@@ -172,13 +182,17 @@ def page(R, Q, figures):
         [words.same("Claude Code"), "<code>claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph</code>", P("installed and connected", "instalou e conectou")],
         [words.same("Codex"), "<code>codex plugin marketplace add sophie-pyxis/sopa-ontology-graph && codex plugin add sopa-ontology-graph@sopa</code>".replace("&&", "&amp;&amp;"), P("installed; no chat was run", "instalou; nenhum chat foi rodado")],
         [words.same("Gemini CLI"), "<code>gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph</code>", P("installed and connected", "instalou e conectou")]])
-    ask = [("Who builds Customs Gateway, and who built it on 20 September?", "Quem constrói o Customs Gateway, e quem construía em 20 de setembro?"), ("What could move the opening date?", "O que pode mudar a data de abertura?"), ("Draw the initiative map.", "Desenhe o mapa da iniciativa.")]
+    ask = [("Who builds Customs Gateway, and who built it on 20 September?", "Quem constrói o Customs Gateway, e quem construía em 20 de setembro?"), ("What could move the opening date?", "O que pode mudar a data de abertura?"), ("Draw the initiative map.", "Desenhe o mapa da iniciativa."), ("What level is this decision, and who approves it?", "Qual é o nível desta decisão, e quem aprova?")]
     sections = [
         ("summary", P("Summary", "Resumo"), '<ul class="cards">' + "".join(f"<li><strong>{escape(words.say(v))}</strong><span>{T(m)}</span><small>{T(s)}</small></li>" for v, m, s in cards) + "</ul>"
          + f'<p>{T(P("SOPA stands for Shape-validated Ontology with Provenance and As-of facts. In plain words: the memory is checked against rules, things have types and named relations, each fact names its source, and each fact has a date.", "SOPA vem de Shape-validated Ontology with Provenance and As-of facts. Em palavras simples: a memória é conferida por regras, as coisas têm tipo e relações com nome, cada fato diz a sua fonte, e cada fato tem data."))}</p>'),
         ("design", P("How it works", "Como funciona"), "".join(fig(n) for n in ("anatomy", "history", "parts", "saving", "authority", "layers"))),
         ("simulator", P("Try it: what did it know that day?", "Teste: o que ela sabia naquele dia?"), simulator(Q)),
         ("reading", P("Written for literal readers too", "Escrito também para quem lê ao pé da letra"), f'<p>{T(P("Say the request first. Name what is ambiguous. Use full dates. Give one next step. Mark a guess as a guess, with its evidence. Same evidence, same reading.", "Diga o pedido primeiro. Dê nome ao que é ambíguo. Use datas completas. Dê um próximo passo. Marque palpite como palpite, com a evidência. Mesma evidência, mesma leitura."))}</p>' + fig("literal") + f'<p>{link(doc("neuroinclusive-design.md"), P("Read the nine rules", "Ler as nove regras (em inglês)"))}</p>'),
+        ("practice", P("For architects: who decides?", "Para arquitetura: quem decide?"),
+         f'<p>{T(P("Many architects must get good decisions made without giving orders. One skill holds a way of working for that: who approves what, what a decision record must hold, how to run a review, how to map capabilities, and what to say when a talk gets hard.", "Muita gente de arquitetura precisa conseguir boas decisões sem dar ordens. Uma skill guarda um jeito de trabalhar para isso: quem aprova o quê, o que um registro de decisão precisa ter, como conduzir uma revisão, como mapear capacidades e o que dizer quando a conversa fica difícil."))}</p>'
+         + fig("levels") + f'<p>{T(P("A small program reads a decision record and lists what its level still needs. This is its answer to a record that forgot the cost and the second option:", "Um programa pequeno lê um registro de decisão e lista o que ainda falta para o nível dele. Esta é a resposta para um registro que esqueceu o custo e a segunda opção:"))}</p>'
+         + code(record_check()) + fig("domains") + f'<p>{link(doc("architect-practice.md"), P("Read the guide, with examples", "Ler o guia, com exemplos (em inglês)"))}</p>'),
         ("install", P("Install", "Instalar"), f'<p>{T(P("You need uv, which fetches Python and the libraries by itself. The first start brings a fictional company to try it on.", "Você precisa do uv, que baixa o Python e as bibliotecas sozinho. O primeiro uso já traz uma empresa fictícia para experimentar."))} {link("https://docs.astral.sh/uv/getting-started/installation/", P("Install uv", "Instalar o uv"))}</p>'
          + code("npx plugins add sophie-pyxis/sopa-ontology-graph") + install + f'<p>{T(P("Then ask your assistant:", "Depois, pergunte ao seu assistente:"))}</p><ul class="list">' + "".join(f"<li>{T(P(a, b))}</li>" for a, b in ask) + "</ul>"),
         ("results", P("Results", "Resultados"), table(P("Measured by tools/build_site.py --measure on the demo memory", "Medidos por tools/build_site.py --measure na memória de demonstração"), [P("Measure", "Medida"), P("Value", "Valor")], [[a, escape(words.say(b))] for a, b in results(R)])),
@@ -232,9 +246,9 @@ def main():
     for name, comma in (("README.md", False), ("README.pt-BR.md", True)):          # the tables of both READMEs hold the measured values
         text = (ROOT / name).read_text(encoding="utf-8")
         ms = f"{R['search_ms']:.2f}"
-        want = [f"| {v} |" for _, v in results(R)[:7]] + [(ms.replace(".", ",") if comma else ms) + " ms"]
+        want = [f"| {v} |" for _, v in results(R)[:8]] + [(ms.replace(".", ",") if comma else ms) + " ms"]
         bad += [f"{name} lacks {w}" for w in want if w not in text]
-    print("stale: " + ", ".join(bad) if bad else "docs/: 2 pages, 16 figures, " + ("up to date" if "--check" in sys.argv else "written"))
+    print("stale: " + ", ".join(bad) if bad else "docs/: 2 pages, 20 figures, " + ("up to date" if "--check" in sys.argv else "written"))
     return 1 if bad else 0
 
 

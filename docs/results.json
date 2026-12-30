@@ -2,6 +2,10 @@
  "tools": 39,
  "visuals": 45,
  "skills": 13,
+ "decision_tests": [
+  17,
+  17
+ ],
  "tests": [
   24,
   24

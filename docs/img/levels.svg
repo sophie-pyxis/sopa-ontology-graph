@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 546" width="760" role="img" aria-labelledby="levels-t levels-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="levels-t">The wider the decision, the more roles must agree</title>
+<desc id="levels-d">Five levels, from one component, approved by the tech lead, to the whole organisation, approved by the architect, the business owner and legal.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="546" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">The wider the decision, the more roles must agree</text>
+<g transform="translate(0 54)">
+<path d="M354 65L436 65" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 65) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M354 65L436 65"/></circle>
+<path d="M354 143L436 143" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 143) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M354 143L436 143"/></circle>
+<path d="M354 221L436 221" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 221) rotate(0)" fill="#38bdf8"/>
+<circle class="dot" r="4.2" fill="#38bdf8" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M354 221L436 221"/></circle>
+<path d="M354 299L436 299" fill="none" stroke="#c084fc" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 299) rotate(0)" fill="#c084fc"/>
+<circle class="dot" r="4.2" fill="#c084fc" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M354 299L436 299"/></circle>
+<path d="M354 377L436 377" fill="none" stroke="#facc15" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 377) rotate(0)" fill="#facc15"/>
+<circle class="dot" r="4.2" fill="#facc15" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M354 377L436 377"/></circle>
+<text x="24" y="18" font-size="14" font-weight="700" fill="#b9c3ca" text-anchor="start">How far it reaches</text>
+<text x="436" y="18" font-size="14" font-weight="700" fill="#b9c3ca" text-anchor="start">Who approves</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="24" y="32" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="32" width="330" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="30" y="42" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="44" y="61" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">1 Operational</text>
+<text x="44" y="80" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">one component</text>
+<path transform="translate(323 42) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="436" y="32" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="32" width="300" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="442" y="42" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="456" y="69.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Tech Lead</text>
+<path transform="translate(705 42) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="24" y="110" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="110" width="330" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="30" y="120" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="44" y="139" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">2 Component</text>
+<text x="44" y="158" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">several parts of one system</text>
+<path transform="translate(323 120) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="436" y="110" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="110" width="300" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="442" y="120" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="456" y="147.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Tech Lead</text>
+<path transform="translate(705 120) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="24" y="188" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="188" width="330" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="30" y="198" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="44" y="217" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">3 Platform</text>
+<text x="44" y="236" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">several teams</text>
+<path transform="translate(323 198) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="436" y="188" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="188" width="300" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="442" y="198" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="456" y="225.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Architect</text>
+<path transform="translate(705 198) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="24" y="266" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="266" width="330" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="30" y="276" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="44" y="295" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">4 Strategic</text>
+<text x="44" y="314" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">a business area or a budget</text>
+<path transform="translate(323 276) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="436" y="266" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="266" width="300" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="442" y="276" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="456" y="303.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Architect + Business Owner</text>
+<path transform="translate(705 276) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="24" y="344" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="344" width="330" height="66" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="2.6"/>
+<rect x="30" y="354" width="4" height="46" rx="2" fill="#facc15"/>
+</g>
+<text x="44" y="373" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">5 Principle</text>
+<text x="44" y="392" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">the whole organisation</text>
+<path transform="translate(323 354) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.5s">
+<rect x="436" y="344" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="344" width="300" height="66" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="2.6"/>
+<rect x="442" y="354" width="4" height="46" rx="2" fill="#facc15"/>
+</g>
+<text x="456" y="372" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Architect + Business Owner +</text>
+<text x="456" y="391" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Legal</text>
+<path transform="translate(705 354) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="492" x2="740" y2="492" stroke="#2a3036"/>
+<text x="20" y="512" font-size="13" fill="#b9c3ca">Two columns. Left: how far the decision reaches. Right: who approves it. A decision that is hard to undo goes up</text>
+<text x="20" y="530" font-size="13" fill="#b9c3ca">one level.</text>
+</svg>

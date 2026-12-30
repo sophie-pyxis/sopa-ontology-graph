@@ -186,4 +186,43 @@ def literal(_):
     return f
 
 
-ALL = {"anatomy": anatomy, "history": history, "parts": parts, "saving": saving, "authority": authority, "layers": layers, "literal": literal}
+def levels(_):
+    f = Figure("levels", P("The wider the decision, the more roles must agree", "Quanto mais ampla a decisão, mais papéis precisam concordar"), P("Two columns", "Duas colunas"),
+               P("Left: how far the decision reaches. Right: who approves it. A decision that is hard to undo goes up one level.", "À esquerda: até onde a decisão vai. À direita: quem aprova. Decisão difícil de desfazer sobe um nível."),
+               P("Five levels, from one component, approved by the tech lead, to the whole organisation, approved by the architect, the business owner and legal.",
+                 "Cinco níveis, de um componente, aprovado pela liderança técnica, até a organização inteira, aprovada por arquitetura, negócio e jurídico."), height=424)
+    f.text(24, 18, P("How far it reaches", "Até onde vai"), 14, INK_SOFT, True)
+    f.text(436, 18, P("Who approves", "Quem aprova"), 14, INK_SOFT, True)
+    for i, (en, pt, a, b, who, quem, kind) in enumerate((
+            ("1 Operational", "1 Operacional", "one component", "um componente", "Tech Lead", "Liderança técnica", "external"),
+            ("2 Component", "2 Componente", "several parts of one system", "várias partes de um sistema", "Tech Lead", "Liderança técnica", "external"),
+            ("3 Platform", "3 Plataforma", "several teams", "vários times", "Architect", "Arquitetura", "data"),
+            ("4 Strategic", "4 Estratégico", "a business area or a budget", "uma área ou um orçamento", "Architect + Business Owner", "Arquitetura + negócio", "app"),
+            ("5 Principle", "5 Princípio", "the whole organisation", "a organização inteira", "Architect + Business Owner + Legal", "Arquitetura + negócio + jurídico", "gold"))):
+        y = 32 + 78 * i
+        f.box(f"l{i}", 24, y, 330, 66, kind, P(en, pt), P(a, b), "layers", i == 4)
+        f.box(f"w{i}", 436, y, 300, 66, kind, P(who, quem), icon="person", focus=i == 4)
+        f.arrow(f"l{i}", f"w{i}", out="right", into="left", kind=kind)
+    return f
+
+
+def domains(_):
+    f = Figure("domains", P("One decision, six questions that no single team asks", "Uma decisão, seis perguntas que nenhum time faz sozinho"), P("Concept map", "Mapa de conceito"),
+               P("The decision is in the middle. Each box is one domain and its question. “No effect” is a good answer.", "A decisão está no meio. Cada caixa é um domínio e a sua pergunta. “Sem efeito” é uma boa resposta."),
+               P("A decision linked to integration, data, cloud, AI, security and cost, each with one question.", "Uma decisão ligada a integração, dados, nuvem, IA, segurança e custo, cada um com uma pergunta."), height=350)
+    f.box("d", 250, 136, 260, 74, "core", P("One decision", "Uma decisão"), P("level 3 or higher", "nível 3 ou maior"), "file", True)
+    top = (("int", "Integration", "Integração", "What depends on it?", "O que depende dela?", "app", "graph"), ("dat", "Data", "Dados", "Whose data moves?", "De quem é o dado?", "data", "database"),
+           ("clo", "Cloud", "Nuvem", "Where, and why there?", "Onde roda, e por quê?", "external", "cloud"))
+    low = (("ai", "AI", "IA", "Who checks the answer?", "Quem confere a resposta?", "person", "code"), ("sec", "Security", "Segurança", "What does it open?", "O que ela expõe?", "control", "shield"),
+           ("cst", "Cost", "Custo", "What makes it grow?", "O que faz crescer?", "gold", "chart"))
+    for row, y, out, into in ((top, 8, "bottom", "top"), (low, 268, "top", "bottom")):
+        for i, (n, en, pt, q, t, kind, icon) in enumerate(row):
+            f.box(n, 14 + 250 * i, y, 232, 72, kind, P(en, pt), P(q, t), icon)
+            if i == 1:
+                f.arrow(n, "d", out=out, into=into, kind=kind)
+            else:
+                f.arrow(n, "d", out=out, into="left" if i == 0 else "right", in_at=.3 if y < 100 else .7, kind=kind)
+    return f
+
+
+ALL = {"anatomy": anatomy, "history": history, "parts": parts, "saving": saving, "authority": authority, "layers": layers, "literal": literal, "levels": levels, "domains": domains}

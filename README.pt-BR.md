@@ -88,6 +88,7 @@ A demonstração funciona como se hoje fosse 17 de outubro de 2025. Pergunte ao 
 4. **"O que pode mudar a data de abertura?"** Uma inferência, marcada como inferência, com os fatos em que se apoia e confiança de 0,7.
 5. **"Desenhe o mapa da iniciativa."** Uma figura interativa.
 6. **"Confira a memória."** Nenhum erro, e todas as perguntas dela respondidas.
+7. **"Confira o registro em `skills/corporate-architect-practice/examples/incomplete.md`."** Faltam duas coisas: a segunda opção e o custo.
 
 Para começar a sua própria memória, rode isto duas vezes: na primeira, ele cria um arquivo para os seus nomes; na segunda, monta um espaço vazio.
 
@@ -111,6 +112,28 @@ Por isso, o SOPA diz o pedido primeiro, dá nome ao que é ambíguo, usa datas c
 
 ![Um pedido vago com três dúvidas ao lado de um literal, com o pedido, a data e o motivo](docs/img/pt/literal.svg)
 
+## Para quem faz arquitetura: quem decide, e está escrito?
+
+Muita gente de arquitetura precisa conseguir boas decisões sem dar ordens. Uma skill guarda um jeito de trabalhar para isso: quem aprova o quê, o que um registro de decisão precisa ter, como conduzir uma revisão, como mapear capacidades e o que dizer quando a conversa fica difícil.
+
+![Cinco níveis de decisão, de um componente até a organização inteira, cada um com os papéis que aprovam](docs/img/pt/levels.svg)
+
+Um programa pequeno lê um registro de decisão e lista o que ainda falta para o nível dele. Ele aceita títulos em português; a resposta sai em inglês:
+
+```bash
+python3 skills/corporate-architect-practice/scripts/decision_check.py skills/corporate-architect-practice/examples/incomplete.md
+```
+
+```text
+Level 3 Platform, approved by: Architect
+MISSING  options: name at least two, each with the reason it was not chosen
+MISSING  cost: a cost estimate
+```
+
+Aqui faltam a segunda opção e a estimativa de custo. Os níveis e os papéis podem ser os seus. O [guia para arquitetura](docs/architect-practice.md), em inglês, tem o resto, com exemplos.
+
+![Uma decisão ligada a integração, dados, nuvem, IA, segurança e custo, cada um com uma pergunta](docs/img/pt/domains.svg)
+
 ## Resultados
 
 Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava [docs/results.json](docs/results.json). `--check` compara esta tabela com aquele arquivo.
@@ -124,6 +147,7 @@ Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava
 | Perguntas que a demonstração precisa responder, e responde | 22 / 22 |
 | Erros na checagem da demonstração | 0 |
 | Autoteste, checagens aprovadas | 24 / 24 |
+| Checagem de decisões, testes dela aprovados | 17 / 17 |
 
 Uma busca ordenada no grafo levou 0,46 ms, mediana de 110 buscas, em um computador Apple. A demonstração é pequena: leia isso como "rápido o bastante para perguntar sempre", e não como um benchmark.
 
@@ -144,6 +168,8 @@ Estes documentos estão em inglês.
 | [Formato dos dados](docs/data-schema.md) | O que há em cada arquivo? |
 | [Ferramentas](docs/tools.md) | O que o servidor faz? |
 | [Skills](docs/skills.md) | O que fazem as 13 skills? |
+| [Guia para arquitetura](docs/architect-practice.md) | Quem aprova uma decisão, e o registro está completo? |
+| [Páginas com voz](skills/corporate-visuals/references/narration.md) | Como coloco voz em uma página? |
 | [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
 | [Privacidade](docs/privacy.md) | O que sai do meu computador? |
 | [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |

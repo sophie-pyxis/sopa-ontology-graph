@@ -104,7 +104,7 @@ footer { margin-block: 5rem 3rem; color: var(--soft); border-top: 1px solid var(
 td code { overflow-wrap: anywhere; font-size: .92em; }
 </style></head><body>
 <a class="skip" href="#summary">Ir para o conteúdo</a><div class="progress" aria-hidden="true"></div>
-<nav aria-label="Seções"><a href="#summary">Resumo</a><a href="#design">Como funciona</a><a href="#simulator">Teste: o que ela sabia naquele dia?</a><a href="#reading">Escrito também para quem lê ao pé da letra</a><a href="#install">Instalar</a><a href="#results">Resultados</a><a href="#decisions">Decisões</a><a href="#limits">Limites</a><a id="language" href="../index.html" hreflang="en-GB" lang="en-GB">English</a><button type="button" id="motion" data-stop="Parar movimento" data-start="Iniciar movimento" aria-pressed="false">Parar movimento</button></nav>
+<nav aria-label="Seções"><a href="#summary">Resumo</a><a href="#design">Como funciona</a><a href="#simulator">Teste: o que ela sabia naquele dia?</a><a href="#reading">Escrito também para quem lê ao pé da letra</a><a href="#practice">Para arquitetura: quem decide?</a><a href="#install">Instalar</a><a href="#results">Resultados</a><a href="#decisions">Decisões</a><a href="#limits">Limites</a><a id="language" href="../index.html" hreflang="en-GB" lang="en-GB">English</a><button type="button" id="motion" data-stop="Parar movimento" data-start="Iniciar movimento" aria-pressed="false">Parar movimento</button></nav>
 <header><h1>SOPA: uma memória que sabe desde quando</h1><p>Assistentes de IA respondem rápido. O SOPA é uma memória local e open source que os deixa dizer de onde veio um fato, desde quando vale e o que ele substituiu.</p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph">Abrir o repositório</a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" width="760" role="img" aria-labelledby="hero-t hero-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="hero-t">Entra uma sopa de anotações. Sai um fato, com a fonte e a data</title>
 <desc id="hero-d">À noite, à beira de um porto, papéis caem numa panela acesa de sopa de letrinhas. O vapor vira uma pequena constelação de fatos ligados, e o mais brilhante chega a um balão de fala.</desc>
@@ -584,7 +584,214 @@ td code { overflow-wrap: anywhere; font-size: .92em; }
 <text x="20" y="418" font-size="13" fill="#b9c3ca">Comparação. À esquerda: o que uma indireta deixa em aberto. À direita: quem, o quê e até quando, na primeira</text>
 <text x="20" y="436" font-size="13" fill="#b9c3ca">frase.</text>
 </svg>
-</div><figcaption>A regra é geral: ajuda quem lê ao pé da letra, quem trabalha em outra língua e quem está cansado.</figcaption></figure><p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Ler as nove regras (em inglês)</a></p></section><section id="install"><h2>Instalar</h2><p>Você precisa do uv, que baixa o Python e as bibliotecas sozinho. O primeiro uso já traz uma empresa fictícia para experimentar. <a href="https://docs.astral.sh/uv/getting-started/installation/">Instalar o uv</a></p><pre class="panel" style="display:block;overflow-x:auto"><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></pre><div class="scroll" tabindex="0" role="group" aria-label="Um comando por cliente"><table><caption>Um comando por cliente</caption><thead><tr><th scope="col">Cliente</th><th scope="col">Comando</th><th scope="col">O que foi testado no macOS</th></tr></thead><tbody><tr><td>Claude Code e Codex</td><td><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></td><td>instalou nos dois; todas as ferramentas responderam</td></tr><tr><td>Claude Code</td><td><code>claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr><tr><td>Codex</td><td><code>codex plugin marketplace add sophie-pyxis/sopa-ontology-graph &amp;&amp; codex plugin add sopa-ontology-graph@sopa</code></td><td>instalou; nenhum chat foi rodado</td></tr><tr><td>Gemini CLI</td><td><code>gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr></tbody></table></div><p>Depois, pergunte ao seu assistente:</p><ul class="list"><li>Quem constrói o Customs Gateway, e quem construía em 20 de setembro?</li><li>O que pode mudar a data de abertura?</li><li>Desenhe o mapa da iniciativa.</li></ul></section><section id="results"><h2>Resultados</h2><div class="scroll" tabindex="0" role="group" aria-label="Medidos por tools/build_site.py --measure na memória de demonstração"><table><caption>Medidos por tools/build_site.py --measure na memória de demonstração</caption><thead><tr><th scope="col">Medida</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>Ferramentas que respondem via MCP</td><td>39</td></tr><tr><td>Tipos de figura que ele desenha</td><td>45</td></tr><tr><td>Skills</td><td>13</td></tr><tr><td>Fatos na demonstração, atuais e substituídos</td><td>50 + 5</td></tr><tr><td>Perguntas que a demonstração precisa responder, e responde</td><td>22 / 22</td></tr><tr><td>Erros na checagem da demonstração</td><td>0</td></tr><tr><td>Autoteste, checagens aprovadas</td><td>24 / 24</td></tr><tr><td>Autoteste, tempo</td><td>0.1 s</td></tr><tr><td>Mediana de uma busca ordenada no grafo</td><td>0.46 ms</td></tr></tbody></table></div></section><section id="decisions"><h2>Decisões</h2><ul class="list"><li><b>Fatos nunca são apagados.</b> Uma pergunta sobre um dia passado precisa da resposta daquele dia. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Um fato sem fonte é recusado.</b> Uma resposta que não dá para rastrear é um boato. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Dois relógios: quando passou a valer e quando foi escrito.</b> Notícia que chega atrasada não pode substituir a mais nova. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Uma inferência fica separada, com os motivos e a confiança.</b> Um palpite com cara de fato é o erro mais caro. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Tudo é arquivo de texto.</b> Dá para ler, copiar e ir embora. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Roda no seu computador.</b> Anotações sobre trabalho e pessoas não deveriam exigir conta em outro lugar. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/privacy.md">Detalhes</a></li><li><b>Escreve de forma literal.</b> Indiretas falham para muita gente; palavras claras, para pouca. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Detalhes</a></li></ul></section><section id="limits"><h2>Limites</h2><ul class="list"><li>Testado só no macOS. Windows e Linux não foram testados.</li><li>As respostas vão para o seu assistente e, portanto, para a empresa que roda o modelo. Não guarde na memória o que ela não pode ver.</li><li>A checagem de senhas pega as formas comuns, não todas.</li><li>Os arquivos não são criptografados. Use a criptografia do seu disco.</li><li>A memória é tão boa quanto as fontes. Ela guarda uma anotação errada com a mesma fidelidade de uma certa.</li><li>A demonstração é pequena: 55 fatos. A velocidade não foi medida em uma memória grande.</li></ul></section></main>
+</div><figcaption>A regra é geral: ajuda quem lê ao pé da letra, quem trabalha em outra língua e quem está cansado.</figcaption></figure><p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Ler as nove regras (em inglês)</a></p></section><section id="practice"><h2>Para arquitetura: quem decide?</h2><p>Muita gente de arquitetura precisa conseguir boas decisões sem dar ordens. Uma skill guarda um jeito de trabalhar para isso: quem aprova o quê, o que um registro de decisão precisa ter, como conduzir uma revisão, como mapear capacidades e o que dizer quando a conversa fica difícil.</p><figure><div class="scroll" tabindex="0" role="group" aria-label="Nível não é nota de importância. Ele diz quem precisa concordar e, portanto, quem divide a decisão. Os nomes são papéis: troque pelos seus."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 546" width="760" role="img" aria-labelledby="levels-t levels-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="levels-t">Quanto mais ampla a decisão, mais papéis precisam concordar</title>
+<desc id="levels-d">Cinco níveis, de um componente, aprovado pela liderança técnica, até a organização inteira, aprovada por arquitetura, negócio e jurídico.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="546" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Quanto mais ampla a decisão, mais papéis precisam concordar</text>
+<g transform="translate(0 54)">
+<path d="M354 65L436 65" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 65) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.00s" repeatCount="indefinite" path="M354 65L436 65"/></circle>
+<path d="M354 143L436 143" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 143) rotate(0)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M354 143L436 143"/></circle>
+<path d="M354 221L436 221" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 221) rotate(0)" fill="#38bdf8"/>
+<circle class="dot" r="4.2" fill="#38bdf8" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.80s" repeatCount="indefinite" path="M354 221L436 221"/></circle>
+<path d="M354 299L436 299" fill="none" stroke="#c084fc" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 299) rotate(0)" fill="#c084fc"/>
+<circle class="dot" r="4.2" fill="#c084fc" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.20s" repeatCount="indefinite" path="M354 299L436 299"/></circle>
+<path d="M354 377L436 377" fill="none" stroke="#facc15" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(436 377) rotate(0)" fill="#facc15"/>
+<circle class="dot" r="4.2" fill="#facc15" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M354 377L436 377"/></circle>
+<text x="24" y="18" font-size="14" font-weight="700" fill="#b9c3ca" text-anchor="start">Até onde vai</text>
+<text x="436" y="18" font-size="14" font-weight="700" fill="#b9c3ca" text-anchor="start">Quem aprova</text>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="24" y="32" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="32" width="330" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="30" y="42" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="44" y="61" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">1 Operacional</text>
+<text x="44" y="80" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">um componente</text>
+<path transform="translate(323 42) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="436" y="32" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="32" width="300" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="442" y="42" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="456" y="69.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Liderança técnica</text>
+<path transform="translate(705 42) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="24" y="110" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="110" width="330" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="30" y="120" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="44" y="139" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">2 Componente</text>
+<text x="44" y="158" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">várias partes de um sistema</text>
+<path transform="translate(323 120) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="436" y="110" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="110" width="300" height="66" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="442" y="120" width="4" height="46" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="456" y="147.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Liderança técnica</text>
+<path transform="translate(705 120) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="24" y="188" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="188" width="330" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="30" y="198" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="44" y="217" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">3 Plataforma</text>
+<text x="44" y="236" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">vários times</text>
+<path transform="translate(323 198) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="436" y="188" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="188" width="300" height="66" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="442" y="198" width="4" height="46" rx="2" fill="#38bdf8"/>
+</g>
+<text x="456" y="225.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Arquitetura</text>
+<path transform="translate(705 198) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="24" y="266" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="266" width="330" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="30" y="276" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="44" y="295" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">4 Estratégico</text>
+<text x="44" y="314" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">uma área ou um orçamento</text>
+<path transform="translate(323 276) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.6s">
+<rect x="436" y="266" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="266" width="300" height="66" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="442" y="276" width="4" height="46" rx="2" fill="#c084fc"/>
+</g>
+<text x="456" y="303.5" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Arquitetura + negócio</text>
+<path transform="translate(705 276) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.05s">
+<rect x="24" y="344" width="330" height="66" rx="12" fill="#14181b"/>
+<rect x="24" y="344" width="330" height="66" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="2.6"/>
+<rect x="30" y="354" width="4" height="46" rx="2" fill="#facc15"/>
+</g>
+<text x="44" y="373" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">5 Princípio</text>
+<text x="44" y="392" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">a organização inteira</text>
+<path transform="translate(323 354) scale(.85)" d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:4.5s">
+<rect x="436" y="344" width="300" height="66" rx="12" fill="#14181b"/>
+<rect x="436" y="344" width="300" height="66" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="2.6"/>
+<rect x="442" y="354" width="4" height="46" rx="2" fill="#facc15"/>
+</g>
+<text x="456" y="372" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Arquitetura + negócio +</text>
+<text x="456" y="391" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">jurídico</text>
+<path transform="translate(705 354) scale(.85)" d="M12 4a4 4 0 1 0 .01 0M4 21c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="492" x2="740" y2="492" stroke="#2a3036"/>
+<text x="20" y="512" font-size="13" fill="#b9c3ca">Duas colunas. À esquerda: até onde a decisão vai. À direita: quem aprova. Decisão difícil de desfazer sobe um</text>
+<text x="20" y="530" font-size="13" fill="#b9c3ca">nível.</text>
+</svg>
+</div><figcaption>Nível não é nota de importância. Ele diz quem precisa concordar e, portanto, quem divide a decisão. Os nomes são papéis: troque pelos seus.</figcaption></figure><p>Um programa pequeno lê um registro de decisão e lista o que ainda falta para o nível dele. Esta é a resposta para um registro que esqueceu o custo e a segunda opção:</p><pre class="panel" style="display:block;overflow-x:auto"><code>Level 3 Platform, approved by: Architect
+MISSING  options: name at least two, each with the reason it was not chosen
+MISSING  cost: a cost estimate</code></pre><figure><div class="scroll" tabindex="0" role="group" aria-label="A arquitetura pergunta. Quem responde por cada domínio dá a resposta."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" width="760" role="img" aria-labelledby="domains-t domains-d" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="domains-t">Uma decisão, seis perguntas que nenhum time faz sozinho</title>
+<desc id="domains-d">Uma decisão ligada a integração, dados, nuvem, IA, segurança e custo, cada um com uma pergunta.</desc>
+<style>
+.wave{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,30%,100%{opacity:1}15%{opacity:.62}}
+.breathe{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.72}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.still .wave,.still .breathe,.still .float,.still .twinkle{animation:none}.still .dot{display:none}
+@media (prefers-reduced-motion:reduce){.wave,.breathe,.float,.twinkle{animation:none}.dot{display:none}}
+</style>
+<rect width="760" height="472" rx="18" fill="#0b0d0e"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#f2f4f3">Uma decisão, seis perguntas que nenhum time faz sozinho</text>
+<g transform="translate(0 54)">
+<path d="M130 80L130 158.2L250 158.2" fill="none" stroke="#c084fc" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(250 158.2) rotate(0)" fill="#c084fc"/>
+<circle class="dot" r="4.2" fill="#c084fc" aria-hidden="true"><animateMotion dur="2.83s" begin="-0.00s" repeatCount="indefinite" path="M130 80L130 158.2L250 158.2"/></circle>
+<path d="M380 80L380 136" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 136) rotate(90)" fill="#38bdf8"/>
+<circle class="dot" r="4.2" fill="#38bdf8" aria-hidden="true"><animateMotion dur="1.80s" begin="-0.40s" repeatCount="indefinite" path="M380 80L380 136"/></circle>
+<path d="M630 80L630 158.2L510 158.2" fill="none" stroke="#a1a1aa" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 158.2) rotate(180)" fill="#a1a1aa"/>
+<circle class="dot" r="4.2" fill="#a1a1aa" aria-hidden="true"><animateMotion dur="2.83s" begin="-0.80s" repeatCount="indefinite" path="M630 80L630 158.2L510 158.2"/></circle>
+<path d="M130 268L130 187.8L250 187.8" fill="none" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(250 187.8) rotate(0)" fill="#f472b6"/>
+<circle class="dot" r="4.2" fill="#f472b6" aria-hidden="true"><animateMotion dur="2.86s" begin="-1.20s" repeatCount="indefinite" path="M130 268L130 187.8L250 187.8"/></circle>
+<path d="M380 268L380 210" fill="none" stroke="#bef264" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(380 210) rotate(-90)" fill="#bef264"/>
+<circle class="dot" r="4.2" fill="#bef264" aria-hidden="true"><animateMotion dur="1.80s" begin="-1.60s" repeatCount="indefinite" path="M380 268L380 210"/></circle>
+<path d="M630 268L630 187.8L510 187.8" fill="none" stroke="#facc15" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M0 0L-10 -5L-10 5z" transform="translate(510 187.8) rotate(180)" fill="#facc15"/>
+<circle class="dot" r="4.2" fill="#facc15" aria-hidden="true"><animateMotion dur="2.86s" begin="-2.00s" repeatCount="indefinite" path="M630 268L630 187.8L510 187.8"/></circle>
+<g class="wave" style="animation-delay:0.45s">
+<rect x="250" y="136" width="260" height="74" rx="12" fill="#14181b"/>
+<rect x="250" y="136" width="260" height="74" rx="12" fill="#6ee7b7" fill-opacity="0.13" stroke="#6ee7b7" stroke-width="2.6"/>
+<rect x="256" y="146" width="4" height="54" rx="2" fill="#6ee7b7"/>
+</g>
+<text x="270" y="169" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Uma decisão</text>
+<text x="270" y="188" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">nível 3 ou maior</text>
+<path transform="translate(479 146) scale(.85)" d="M5 2h10l4 4v16H5zM15 2v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:0.9s">
+<rect x="14" y="8" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="8" width="232" height="72" rx="12" fill="#c084fc" fill-opacity="0.13" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="20" y="18" width="4" height="52" rx="2" fill="#c084fc"/>
+</g>
+<text x="34" y="40" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Integração</text>
+<text x="34" y="59" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">O que depende dela?</text>
+<path transform="translate(215 18) scale(.85)" d="M5 5l14 2-7 12zM5 3a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 17a2 2 0 1 0 .01 0" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.35s">
+<rect x="264" y="8" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="264" y="8" width="232" height="72" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="270" y="18" width="4" height="52" rx="2" fill="#38bdf8"/>
+</g>
+<text x="284" y="40" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Dados</text>
+<text x="284" y="59" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">De quem é o dado?</text>
+<path transform="translate(465 18) scale(.85)" d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:1.8s">
+<rect x="514" y="8" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="514" y="8" width="232" height="72" rx="12" fill="#a1a1aa" fill-opacity="0.13" stroke="#a1a1aa" stroke-width="1.4"/>
+<rect x="520" y="18" width="4" height="52" rx="2" fill="#a1a1aa"/>
+</g>
+<text x="534" y="40" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Nuvem</text>
+<text x="534" y="59" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">Onde roda, e por quê?</text>
+<path transform="translate(715 18) scale(.85)" d="M7 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.500 4.500 0 0 1 0 9z" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.25s">
+<rect x="14" y="268" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="14" y="268" width="232" height="72" rx="12" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-width="1.4"/>
+<rect x="20" y="278" width="4" height="52" rx="2" fill="#f472b6"/>
+</g>
+<text x="34" y="300" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">IA</text>
+<text x="34" y="319" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">Quem confere a resposta?</text>
+<path transform="translate(215 278) scale(.85)" d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:2.7s">
+<rect x="264" y="268" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="264" y="268" width="232" height="72" rx="12" fill="#bef264" fill-opacity="0.13" stroke="#bef264" stroke-width="1.4"/>
+<rect x="270" y="278" width="4" height="52" rx="2" fill="#bef264"/>
+</g>
+<text x="284" y="300" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Segurança</text>
+<text x="284" y="319" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">O que ela expõe?</text>
+<path transform="translate(465 278) scale(.85)" d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="wave" style="animation-delay:3.15s">
+<rect x="514" y="268" width="232" height="72" rx="12" fill="#14181b"/>
+<rect x="514" y="268" width="232" height="72" rx="12" fill="#facc15" fill-opacity="0.13" stroke="#facc15" stroke-width="1.4"/>
+<rect x="520" y="278" width="4" height="52" rx="2" fill="#facc15"/>
+</g>
+<text x="534" y="300" font-size="15" font-weight="700" fill="#f2f4f3" text-anchor="start">Custo</text>
+<text x="534" y="319" font-size="13" font-weight="400" fill="#b9c3ca" text-anchor="start">O que faz crescer?</text>
+<path transform="translate(715 278) scale(.85)" d="M3 21h18M6 21v-7M11 21V9M16 21v-9M20 21V4" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<line x1="20" y1="418" x2="740" y2="418" stroke="#2a3036"/>
+<text x="20" y="438" font-size="13" fill="#b9c3ca">Mapa de conceito. A decisão está no meio. Cada caixa é um domínio e a sua pergunta. “Sem efeito” é uma boa</text>
+<text x="20" y="456" font-size="13" fill="#b9c3ca">resposta.</text>
+</svg>
+</div><figcaption>A arquitetura pergunta. Quem responde por cada domínio dá a resposta.</figcaption></figure><p><a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/architect-practice.md">Ler o guia, com exemplos (em inglês)</a></p></section><section id="install"><h2>Instalar</h2><p>Você precisa do uv, que baixa o Python e as bibliotecas sozinho. O primeiro uso já traz uma empresa fictícia para experimentar. <a href="https://docs.astral.sh/uv/getting-started/installation/">Instalar o uv</a></p><pre class="panel" style="display:block;overflow-x:auto"><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></pre><div class="scroll" tabindex="0" role="group" aria-label="Um comando por cliente"><table><caption>Um comando por cliente</caption><thead><tr><th scope="col">Cliente</th><th scope="col">Comando</th><th scope="col">O que foi testado no macOS</th></tr></thead><tbody><tr><td>Claude Code e Codex</td><td><code>npx plugins add sophie-pyxis/sopa-ontology-graph</code></td><td>instalou nos dois; todas as ferramentas responderam</td></tr><tr><td>Claude Code</td><td><code>claude plugin install sopa-ontology-graph --marketplace sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr><tr><td>Codex</td><td><code>codex plugin marketplace add sophie-pyxis/sopa-ontology-graph &amp;&amp; codex plugin add sopa-ontology-graph@sopa</code></td><td>instalou; nenhum chat foi rodado</td></tr><tr><td>Gemini CLI</td><td><code>gemini extensions install https://github.com/sophie-pyxis/sopa-ontology-graph</code></td><td>instalou e conectou</td></tr></tbody></table></div><p>Depois, pergunte ao seu assistente:</p><ul class="list"><li>Quem constrói o Customs Gateway, e quem construía em 20 de setembro?</li><li>O que pode mudar a data de abertura?</li><li>Desenhe o mapa da iniciativa.</li><li>Qual é o nível desta decisão, e quem aprova?</li></ul></section><section id="results"><h2>Resultados</h2><div class="scroll" tabindex="0" role="group" aria-label="Medidos por tools/build_site.py --measure na memória de demonstração"><table><caption>Medidos por tools/build_site.py --measure na memória de demonstração</caption><thead><tr><th scope="col">Medida</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>Ferramentas que respondem via MCP</td><td>39</td></tr><tr><td>Tipos de figura que ele desenha</td><td>45</td></tr><tr><td>Skills</td><td>13</td></tr><tr><td>Fatos na demonstração, atuais e substituídos</td><td>50 + 5</td></tr><tr><td>Perguntas que a demonstração precisa responder, e responde</td><td>22 / 22</td></tr><tr><td>Erros na checagem da demonstração</td><td>0</td></tr><tr><td>Autoteste, checagens aprovadas</td><td>24 / 24</td></tr><tr><td>Checagem de decisões, testes dela aprovados</td><td>17 / 17</td></tr><tr><td>Autoteste, tempo</td><td>0.1 s</td></tr><tr><td>Mediana de uma busca ordenada no grafo</td><td>0.46 ms</td></tr></tbody></table></div></section><section id="decisions"><h2>Decisões</h2><ul class="list"><li><b>Fatos nunca são apagados.</b> Uma pergunta sobre um dia passado precisa da resposta daquele dia. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Um fato sem fonte é recusado.</b> Uma resposta que não dá para rastrear é um boato. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Dois relógios: quando passou a valer e quando foi escrito.</b> Notícia que chega atrasada não pode substituir a mais nova. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Uma inferência fica separada, com os motivos e a confiança.</b> Um palpite com cara de fato é o erro mais caro. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/ontology.md">Detalhes</a></li><li><b>Tudo é arquivo de texto.</b> Dá para ler, copiar e ir embora. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/data-schema.md">Detalhes</a></li><li><b>Roda no seu computador.</b> Anotações sobre trabalho e pessoas não deveriam exigir conta em outro lugar. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/privacy.md">Detalhes</a></li><li><b>Escreve de forma literal.</b> Indiretas falham para muita gente; palavras claras, para pouca. <a href="https://github.com/sophie-pyxis/sopa-ontology-graph/blob/main/docs/neuroinclusive-design.md">Detalhes</a></li></ul></section><section id="limits"><h2>Limites</h2><ul class="list"><li>Testado só no macOS. Windows e Linux não foram testados.</li><li>As respostas vão para o seu assistente e, portanto, para a empresa que roda o modelo. Não guarde na memória o que ela não pode ver.</li><li>A checagem de senhas pega as formas comuns, não todas.</li><li>Os arquivos não são criptografados. Use a criptografia do seu disco.</li><li>A memória é tão boa quanto as fontes. Ela guarda uma anotação errada com a mesma fidelidade de uma certa.</li><li>A demonstração é pequena: 55 fatos. A velocidade não foi medida em uma memória grande.</li></ul></section></main>
 <footer>Projeto open source de Sophie Pyxis, licença MIT. A Quillhaven Logistics, a plataforma TIDE e todas as pessoas da demonstração são fictícias.</footer>
 <script>// Shared behaviour of the page: motion switch, reading progress, menu and explained code.
 // Called once by docs/index.html. It changes the page and returns nothing.

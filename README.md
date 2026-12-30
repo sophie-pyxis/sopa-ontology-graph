@@ -88,6 +88,7 @@ The demo reads as if today were 17 October 2025. Ask your assistant, in this ord
 4. **"What could move the opening date?"** An inference, marked as one, with the facts it rests on and a confidence of 0.7.
 5. **"Draw the initiative map."** An interactive figure.
 6. **"Check the memory."** No errors, and every one of its own questions answered.
+7. **"Check the record in `skills/corporate-architect-practice/examples/incomplete.md`."** Two things are missing: a second option and the cost.
 
 To start your own memory, run this twice: the first time it writes a file for your names, the second time it builds an empty workspace.
 
@@ -111,6 +112,28 @@ So SOPA says the request first, names what is ambiguous, uses full dates, gives 
 
 ![A vague request with three open questions beside a literal one with the request, the date and the reason](docs/img/literal.svg)
 
+## For architects: who decides, and is it written down?
+
+Many architects must get good decisions made without giving orders. One skill holds a way of working for that: who approves what, what a decision record must hold, how to run a review, how to map capabilities, and what to say when a talk gets hard.
+
+![Five levels of decision, from one component to the whole organisation, each with the roles that approve it](docs/img/levels.svg)
+
+A small program reads a decision record and lists what its level still needs:
+
+```bash
+python3 skills/corporate-architect-practice/scripts/decision_check.py skills/corporate-architect-practice/examples/incomplete.md
+```
+
+```text
+Level 3 Platform, approved by: Architect
+MISSING  options: name at least two, each with the reason it was not chosen
+MISSING  cost: a cost estimate
+```
+
+The levels and the roles can be your own. The [guide for architects](docs/architect-practice.md) has the rest, with examples.
+
+![One decision linked to integration, data, cloud, AI, security and cost, each with one question](docs/img/domains.svg)
+
 ## Results
 
 Measured on the demo by `python3 tools/build_site.py --measure`, which writes [docs/results.json](docs/results.json). `--check` compares this table with that file.
@@ -124,6 +147,7 @@ Measured on the demo by `python3 tools/build_site.py --measure`, which writes [d
 | Questions the demo must answer, and does | 22 / 22 |
 | Errors in the check of the demo | 0 |
 | Self-test, checks passed | 24 / 24 |
+| Decision check, its own tests passed | 17 / 17 |
 
 A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple computer. The demo is small, so read that as "fast enough to ask often", not as a benchmark.
 
@@ -142,6 +166,8 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 | [Data schema](docs/data-schema.md) | What is in each file? |
 | [Tools](docs/tools.md) | What can the server do? |
 | [Skills](docs/skills.md) | What do the 13 skills do? |
+| [Guide for architects](docs/architect-practice.md) | Who approves a decision, and is its record complete? |
+| [Pages that can be heard](skills/corporate-visuals/references/narration.md) | How do I add a voice to a page? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |
 | [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How do I change it, or report a problem? |

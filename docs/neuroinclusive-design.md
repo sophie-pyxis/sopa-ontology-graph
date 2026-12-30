@@ -32,6 +32,8 @@ Much workplace writing hides its meaning in hints, soft requests and vague dates
 | the memory | an inference is stored apart from facts, with its premises and a confidence |
 | charter principle P8 | rule 1 and the rule to mark what is assumed |
 | the visual engine | rule 9 |
+| `corporate-architect-practice` | rules 1, 2 and 5: a recommendation before its reasons, a motive treated as a guess, one next step |
+| `corporate-visuals`, narration | rule 9: a page can also be heard, never plays by itself, and its text is complete without the sound |
 
 ## Limits
 

@@ -6,6 +6,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - New skill `corporate-architect-practice`: decision levels and approvers, decision records, review board, weekly rhythm, capability and stakeholder maps, a cross-domain check, influence without authority, the first 90 days.
 - `decision_check.py`: checks a decision record against its level, or suggests a level. English and Portuguese headings; levels and roles can be replaced with your own.
+- Guide for architects ([docs/architect-practice.md](docs/architect-practice.md)), two example records and two figures, on the public page and in both READMEs.
+- Skills reference grouped by purpose, with a sentence to say for each skill.
 - `corporate-visuals`: a guide for pages that can also be heard (`references/narration.md`).
 - Public page in English and Portuguese, with animated figures and a part where you pick a day.
 - README with figures, and its Portuguese version.
