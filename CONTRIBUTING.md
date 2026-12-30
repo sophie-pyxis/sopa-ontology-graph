@@ -20,6 +20,8 @@ python3 server/mcp_smoke.py
 
 This starts the real server in a throwaway folder and calls every tool once.
 
+If you changed the decision levels, run `python3 skills/corporate-architect-practice/scripts/decision_check.py --selftest`.
+
 If you changed a tool's description or a skill's front matter, run `python3 scripts/build_docs.py`. If you changed the demo's facts, run `python3 demo/build_demo.py`; it must report 0 errors.
 
 The public page and its figures are built too: `python3 tools/build_site.py` (Python 3.12 or newer), and `--check` says whether they are current. Every sentence there needs its Portuguese twin, or the build stops.

@@ -119,7 +119,7 @@ Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava
 |---|---|
 | Ferramentas que respondem via MCP | 39 |
 | Tipos de figura que ele desenha | 45 |
-| Skills | 12 |
+| Skills | 13 |
 | Fatos na demonstração, atuais e substituídos | 50 + 5 |
 | Perguntas que a demonstração precisa responder, e responde | 22 / 22 |
 | Erros na checagem da demonstração | 0 |
@@ -143,7 +143,7 @@ Estes documentos estão em inglês.
 | [Ontologia](docs/ontology.md) | Que tipos, relações, camadas e checagens existem? |
 | [Formato dos dados](docs/data-schema.md) | O que há em cada arquivo? |
 | [Ferramentas](docs/tools.md) | O que o servidor faz? |
-| [Skills](docs/skills.md) | O que fazem as 12 skills? |
+| [Skills](docs/skills.md) | O que fazem as 13 skills? |
 | [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
 | [Privacidade](docs/privacy.md) | O que sai do meu computador? |
 | [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |

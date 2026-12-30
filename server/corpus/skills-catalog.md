@@ -4,6 +4,10 @@ updated: 2025-10-17
 ---
 # Skills that ship with SOPA
 
+## corporate-architect-practice
+
+Use when an architect without formal authority needs a way of working - which level a decision has and who approves it, whether a decision record is complete, an architecture review board, a weekly rhythm, a capability map, a stakeholder map, a golden path, a risk register, the first 90 days in a role, or how to handle a technical conflict, a loyalty test, growing scope or the accusation of blocking. Triggers - "what level is this decision", "who approves this", "check this ADR", "prepare the review board", "capability map", "stakeholder map", "how do I say no to this", "they say I am blocking", "I only react to requests", "first weeks in the role", "nível da decisão", "quem aprova", "revisar esse ADR", "mapa de capacidades", "mapa de stakeholders", "como digo não", "estou só reagindo", "primeiros 90 dias".
+
 ## corporate-architecture-diagrams
 
 Use when drawing or reviewing an architecture or data diagram (C4 context, containers, environments, cloud, data flow, lineage, personal-data zones, capability map, sequence) in any artifact, doc or deck. Gives the layout grammar (where each box goes, order, grouping), a dark-theme colour system with clearly distinct kinds, arrow and label rules, and renders the figure with kb_diagram.

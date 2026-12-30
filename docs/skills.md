@@ -15,6 +15,7 @@ A skill is a set of instructions your assistant loads when a request fits. You c
 | `corporate-jira` | name epics and cards with one grammar | `kb_title_check` |
 | `corporate-panel` | build a private daily page: what to do, deadlines, load, the mirror | `dashboard/` builders |
 | `corporate-weekly` | write the weekly brief and the leadership agenda | `dashboard/` builders |
+| `corporate-architect-practice` | find the level and approvers of a decision, check a decision record, run a review board, map capabilities and stakeholders, handle a conflict without taking sides | `decision_check.py`, `kb_people`, `kb_diagram` |
 | `corporate-people-reading` | read a message or a meeting in plain words: what was said, what is probable, what cannot be known | none |
 
 No skill sends a message, changes a ticket or pushes code on its own. Each one prepares, and you decide.

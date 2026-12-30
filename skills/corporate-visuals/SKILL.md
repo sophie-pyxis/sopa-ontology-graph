@@ -106,3 +106,6 @@ Every visual is animated and keeps an endless, quiet loop after its entrance, in
 ## Page standard for HTML artifacts
 Every HTML artifact follows `references/page-skin.md`: opening illustration, an icon and a colour per section by meaning, one family of cards, reading-progress bar, marked menu, one file with nothing from outside, decoration hidden from screen readers and print. Tracking pages get it from `dashboard/pgskin.py` (the builders call it); the card board with `python3 dashboard/pgskin.py <in> board <out>`. Check with `pgskin.same_text`: the look changes no text.
 The opening illustration is the artifact's own: it shows what that artifact is for and is never reused from another kind of page (`references/page-skin.md` §2; scenes in `dashboard/oxkit_assets/heroes.js`).
+
+## Narration
+A lesson or a long explanation may also be heard: text for the ear, sound settings, controls and the synthetic-voice notice are in `references/narration.md`. The text on the page stays complete without the sound.
