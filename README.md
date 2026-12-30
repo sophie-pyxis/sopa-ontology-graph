@@ -119,7 +119,7 @@ Measured on the demo by `python3 tools/build_site.py --measure`, which writes [d
 |---|---|
 | Tools that answer over MCP | 39 |
 | Kinds of figure it can draw | 45 |
-| Skills | 12 |
+| Skills | 13 |
 | Facts in the demo, current and replaced | 50 + 5 |
 | Questions the demo must answer, and does | 22 / 22 |
 | Errors in the check of the demo | 0 |
@@ -141,7 +141,7 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 | [Ontology](docs/ontology.md) | Which types, relations, layers and checks are there? |
 | [Data schema](docs/data-schema.md) | What is in each file? |
 | [Tools](docs/tools.md) | What can the server do? |
-| [Skills](docs/skills.md) | What do the 12 skills do? |
+| [Skills](docs/skills.md) | What do the 13 skills do? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |
 | [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How do I change it, or report a problem? |
