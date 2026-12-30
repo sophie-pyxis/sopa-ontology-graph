@@ -14,7 +14,7 @@ Algumas pessoas pensam melhor ouvindo. Este guia transforma uma página que voc�
 
 ## Teste em cinco minutos
 
-Você precisa de Python 3.10 ou mais novo e do ffmpeg. A primeira vez baixa cerca de 350 MB.
+Você precisa de Python 3.10 ou mais novo e do ffmpeg. A primeira vez baixa cerca de 350 MB (Kokoro). Um arquivo de voz com Supertonic baixa mais 145 MB.
 
 ```bash
 S=skills/corporate-podcast
@@ -34,7 +34,9 @@ Diga: "Faça o episódio de hoje do meu painel." Ele escreve o roteiro, conta qu
 
 ## Para gravar em português
 
-Troque as línguas no arquivo de voz: `"main": "pt-br"` e `"second": "en-gb"`. Em `voices`, use `pf_dora` como voz principal e `bf_emma` em `second`. As palavras inglesas do seu trabalho, como "merge", entram em `keep`: a voz brasileira passa a falar cada uma com o som do inglês.
+Use os exemplos prontos: [say.pt-BR.json](../../skills/corporate-podcast/examples/say.pt-BR.json) e [demo.pt-BR.md](../../skills/corporate-podcast/examples/demo.pt-BR.md). O português sai com o Supertonic 3 (`{"supertonic": 3}`) e as frases inteiras em inglês, com a Emma, do Kokoro (`[["bf_emma", 1]]`).
+
+A regra: nunca trocar de idioma no meio da frase. Cada troca deixa um buraco no som. Escreva a palavra inglesa do jeito que ela soa, em `respell`: `"merge": "mârge"`. Assim a frase sai de uma vez. Só coloque ali o que sai errado: muitas palavras já saem certas.
 
 ## Página e áudio nunca discordam
 
@@ -44,6 +46,6 @@ Troque as línguas no arquivo de voz: `"main": "pt-br"` e `"second": "en-gb"`. E
 
 - **Ele não se ouve.** Um nome pode sair errado. Escreva no arquivo de voz como deve soar e grave de novo: só as frases que mudaram são gravadas.
 - **Não é rápido em todo computador.** Uma hora de áudio leva de vinte minutos a mais de uma hora.
-- **Não é uma pessoa.** A voz em português é mais simples do que as britânicas.
+- **Não é uma pessoa.** Ouça um trecho curto em várias vozes antes de escolher.
 
-Modelo de voz: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, por meio do [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT.
+Modelos de voz: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, por meio do [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT; [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), OpenRAIL-M, por meio do [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0. A licença OpenRAIL-M lista usos que não são permitidos: leia antes de publicar.

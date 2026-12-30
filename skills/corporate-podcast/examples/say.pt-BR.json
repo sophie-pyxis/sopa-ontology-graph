@@ -1,0 +1,12 @@
+{
+  "main": "pt-br",
+  "second": "en-gb",
+  "voices": {
+    "host": {"supertonic": 3},
+    "guest": {"supertonic": 3},
+    "second": [["bf_emma", 1]]
+  },
+  "speed": {"main": 1.0, "second": 0.85},
+  "replace": [["\\bRSS\\b", "érre ésse ésse"], ["\\bADR\\b", "á dê érre"]],
+  "respell": {"merge": "mârge", "stage": "stêidj", "release": "rilíss", "lower tier": "lôuâr tírr", "tier": "tíerr", "job": "djóbi", "login": "loguín", "ticket": "tíquete", "changelog": "tchêindj-lóg", "silver": "sílverr", "ingest": "indjést", "huddle": "râdol"}
+}

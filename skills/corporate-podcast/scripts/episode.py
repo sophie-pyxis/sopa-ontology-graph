@@ -8,7 +8,9 @@
 
 Script: '# id | title | voice' opens a part; '@ #figure' ties what follows to a figure of the page; 'voice> text' changes the voice
 for one paragraph; [[...]] is read in the second language; '{{pause:8}}' leaves silence to think or repeat.
-Speech: Kokoro (Apache 2.0) through kokoro-onnx, on this computer. The first run downloads about 350 MB from GitHub.
+Speech, on this computer: Kokoro (Apache 2.0, best British English) and Supertonic 3 (OpenRAIL-M, 31 languages, best Portuguese).
+A voice is a Kokoro blend [["bf_emma", 1]] or a Supertonic speaker {"supertonic": 3}. The first run downloads what the say file uses:
+about 350 MB for Kokoro, 145 MB for Supertonic.
 'sign' and 'check' need Playwright. ffmpeg must be installed."""
 import argparse
 import datetime as dt
@@ -22,13 +24,17 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+NPM = "https://registry.npmjs.org/@3sln/"
+PACKS = ["donki-lle-voice-multi", "donki-lle-voice-multi-2", "donki-lle-voice-multi-3"]
 SR = 24000
 # A voice is a blend of open voices. Change them in the say file: {"voices": {...}, "main": "pt-br", "second": "en-gb", ...}
 SAY = {"main": "en-gb", "second": "pt-br",
        "voices": {"host": [["bf_emma", 1]], "guest": [["bf_isabella", 1]], "other": [["bm_george", 1]], "second": [["pf_dora", 1]]},
        "speed": {"main": 0.9, "second": 0.87},
        "replace": [],            # [[regular expression, text]], applied before reading, main language
-       "keep": []}               # words of the second language inside a sentence of the main one: ["merge", "release"]
+       "respell": {},            # Supertonic: how a foreign word is written so that it sounds right: {"merge": "mârge"}
+       "keep": []}               # Kokoro: words of the second language inside a sentence of the main one: ["merge", "release"]
+SUPER = lambda voice: isinstance(voice, dict)
 SPLIT = re.compile(r'([.!?…]["”)]*) (?=["“(]*[A-ZÀ-Ú0-9])')
 ABBR = re.compile(r"(?:\b(?:e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|vs|Sr|Sra|No|p)|\b[A-Z])\.$")
 
@@ -68,29 +74,77 @@ def read(path, say):
             m = re.match(rf"^({names})> (.*)", line)
             who, line = (m[1], m[2]) if m else (voice, line)
             first = True
+            if SUPER(say["voices"][who]):  # up to three foreign words stay inside the sentence: changing language there leaves a gap
+                line = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m[1] if len(m[1].split()) <= 3 and m[0] != line else m[0], line)
             for seg in re.split(r"(\[\[.+?\]\])", line):
                 two = seg.startswith("[[")
                 for s in sentences(seg.strip("[]") if two else seg.strip()):
                     if re.search(r"\w", s):
-                        gap = .95 if first else .75 if items and items[-1]["t"].endswith("?") else .24
+                        gap = .95 if first else .75 if items and items[-1]["t"].endswith("?") else .16
                         items.append({"t": s, "l": "second" if two else "main", "v": "second" if two else who, "ref": ref, "gap": gap})
                         first = False
     return parts
 
 
+def spoken(it, say):
+    """The text as Supertonic receives it. A changed respelling changes the key: only the sentences it touches are recorded again."""
+    t = it["t"]
+    if it["l"] == "main":
+        for a, b in say["replace"]:
+            t = re.sub(a, b, t)
+        words = {k.lower(): v for k, v in say["respell"].items()}
+        if words:
+            t = re.sub(r"(?<!\w)(" + "|".join(sorted(map(re.escape, words), key=len, reverse=True)) + r")(?!\w)", lambda m: words[m[0].lower()], t, flags=re.I)
+    return t
+
+
 def key(it, say):
     lang = say[it["l"]]
+    if SUPER(say["voices"][it["v"]]):
+        return hashlib.sha1(json.dumps(["supertonic", lang, say["voices"][it["v"]], say["speed"][it["l"]], spoken(it, say)], ensure_ascii=False).encode()).hexdigest()[:20]
     rules = [say["replace"], say["keep"]] if it["l"] == "main" else []
     return hashlib.sha1(json.dumps([lang, say["voices"][it["v"]], say["speed"][it["l"]], it["t"], rules], ensure_ascii=False).encode()).hexdigest()[:20]
 
 
-def install(cache):
+def supertonic(cache):
+    """The voice files, from the public npm registry; the size of each one is checked."""
+    import base64
+    import io
+    import tarfile
+    import urllib.request
+    dst = os.path.join(cache, "supertonic")
+    if os.path.exists(os.path.join(dst, "ok")):
+        return
+    os.makedirs(dst, exist_ok=True)
+    got = {}
+    for p in PACKS:
+        with tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(f"{NPM}{p}/-/{p}-0.1.1.tgz").read())) as t:
+            for m in t.getmembers():
+                if m.isfile():
+                    got[f"{p}/{m.name.split('/', 1)[1]}"] = t.extractfile(m).read().decode()
+    v = got[PACKS[0] + "/voice.js"]
+    for n, f in json.loads(v[v.index("export default") + 14:].strip().rstrip(";"))["files"].items():
+        chunks = [got[re.sub(r"^@3sln/(.+?)@[\d.]+/", r"\1/", q)] for q in f["parts"]]
+        b = b"".join(base64.b64decode(x[x.index('"') + 1:x.rindex('"')]) for x in chunks)
+        if len(b) != f["size"]:
+            sys.exit("voice file incomplete: " + n)
+        with open(os.path.join(dst, os.path.basename(n)), "wb") as o:
+            o.write(b)
+    open(os.path.join(dst, "ok"), "w").close()
+
+
+def install(cache, kokoro=True, super3=False):
     os.makedirs(os.path.join(cache, "clips"), exist_ok=True)
     py = os.path.join(cache, "venv", "Scripts" if os.name == "nt" else "bin", "python")
     if not os.path.exists(py):
         subprocess.check_call([sys.executable, "-m", "venv", os.path.join(cache, "venv")])
-        subprocess.check_call([py, "-m", "pip", "install", "-q", "kokoro-onnx", "openvino"])
-    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+    need = [("numpy", ["numpy"])] + ([("kokoro_onnx", ["kokoro-onnx", "openvino"])] if kokoro else []) + ([("sherpa_onnx", ["sherpa-onnx"])] if super3 else [])
+    for mod, pk in need:
+        if subprocess.run([py, "-c", "import " + mod], capture_output=True).returncode:
+            subprocess.check_call([py, "-m", "pip", "install", "-q", *pk])
+    if super3:
+        supertonic(cache)
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin") if kokoro else ():
         p = os.path.join(cache, f)
         if not os.path.exists(p):
             subprocess.check_call(["curl", "-fsSL", "-o", p + ".part", REL + f])
@@ -98,12 +152,9 @@ def install(cache):
     return py
 
 
-def worker(cache, job):
-    """Runs inside the recorder's own environment."""
-    import numpy as np
+def kokoro_voice(cache, say):
     import onnxruntime as ort
     from kokoro_onnx import Kokoro
-    say, items = json.load(open(job, encoding="utf-8"))
     model = os.path.join(cache, "kokoro-v1.0.onnx")
     plain = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
     session = plain
@@ -123,7 +174,7 @@ def worker(cache, job):
     except Exception as e:  # the plain engine still works
         print("OpenVINO not used:", str(e)[:100])
     k = Kokoro.from_session(session, os.path.join(cache, "voices-v1.0.bin"))
-    style = {n: sum(k.get_voice_style(v) * w for v, w in mix) for n, mix in say["voices"].items()}
+    style = {n: sum(k.get_voice_style(v) * w for v, w in mix) for n, mix in say["voices"].items() if not SUPER(mix)}
     kept = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, say["keep"]), key=len, reverse=True)) + r")(?!\w)") if say["keep"] else None
 
     def phonemes(it):
@@ -142,9 +193,39 @@ def worker(cache, job):
             lead, tail = seg[:1] == " ", seg[-1:] == " "
             out += (" " if lead else "") + k.tokenizer.phonemize(seg.strip(), say["second" if n % 2 else "main"]).strip() + (" " if tail else "")
         return out
+    return lambda it: k.create(phonemes(it), voice=style[it["v"]], speed=say["speed"][it["l"]], is_phonemes=True)[0]
+
+
+def super_voice(cache, say):
+    import numpy as np
+    import sherpa_onnx as sh
+    f = lambda n: os.path.join(cache, "supertonic", n)
+    tts = sh.OfflineTts(sh.OfflineTtsConfig(model=sh.OfflineTtsModelConfig(num_threads=max(1, min(4, os.cpu_count() or 1)), supertonic=sh.OfflineTtsSupertonicModelConfig(
+        duration_predictor=f("duration_predictor.onnx"), text_encoder=f("text_encoder.onnx"), vector_estimator=f("vector_estimator.onnx"), vocoder=f("vocoder.onnx"),
+        tts_json=f("tts.json"), unicode_indexer=f("unicode_indexer.bin"), voice_style=f("voice.bin")))))
+
+    def say_it(it):
+        c = sh.GenerationConfig()
+        v = say["voices"][it["v"]]
+        c.sid, c.num_steps, c.speed, c.extra = v["supertonic"], v.get("steps", 12), say["speed"][it["l"]], {"lang": say[it["l"]][:2]}
+        r = tts.generate(spoken(it, say), c)
+        a, up = np.array(r.samples, "float32"), r.sample_rate / SR
+        w = np.sinc(np.arange(-32, 33) / up) * np.hamming(65)  # low-pass, then to the rate of the episode
+        return np.interp(np.arange(int(len(a) / up)) * up, np.arange(len(a)), np.convolve(a, w / w.sum(), "same")).astype("float32")
+    return say_it
+
+
+def worker(cache, job):
+    """Runs inside the recorder's own environment."""
+    import numpy as np
+    say, items = json.load(open(job, encoding="utf-8"))
+    engine = {}
     for it in items:
         f = os.path.join(cache, "clips", key(it, say) + ".npy")
-        s, _ = k.create(phonemes(it), voice=style[it["v"]], speed=say["speed"][it["l"]], is_phonemes=True)
+        two = SUPER(say["voices"][it["v"]])
+        if two not in engine:
+            engine[two] = (super_voice if two else kokoro_voice)(cache, say)
+        s = engine[two](it)
         loud = np.flatnonzero(np.abs(s) > .012)
         s = s[max(0, loud[0] - 480):loud[-1] + 1400] if len(loud) else s
         np.save(f + ".tmp.npy", (np.clip(s, -1, 1) * 32000).astype("int16"))
@@ -159,7 +240,8 @@ def record(a):
     print(f"{len(parts)} parts, {len(said)} sentences, {words} words, about {words / 160 + sum(i['gap'] for p in parts for i in p['items']) / 60:.0f} min", flush=True)
     if a.count:
         return
-    py = install(a.cache)
+    used = [SUPER(say["voices"][i["v"]]) for i in said]
+    py = install(a.cache, kokoro=False in used, super3=True in used)
     clip = lambda i: os.path.join(a.cache, "clips", key(i, say) + ".npy")
     todo = list({key(i, say): i for i in said if not os.path.exists(clip(i))}.values())
     print(f"to record: {len(todo)}", flush=True)

@@ -51,11 +51,25 @@ python3 $S add site/index.html --after "h1" --name "My panel"                   
 python3 $S index site && python3 $S sign site 2026-01-15 && python3 $S check site 2026-01-15
 ```
 - **`check` before every publish.** It fails when a figure changed after the recording. Then rewrite what speaks of it and record again: only new sentences are recorded.
-- Needs Python 3.10 or newer, ffmpeg, and Playwright for `sign` and `check`. The first run downloads the open model, about 350 MB. After that, nothing leaves the computer.
+- Needs Python 3.10 or newer, ffmpeg, and Playwright for `sign` and `check`. The first run downloads the open models that the say file uses: about 350 MB for Kokoro, 145 MB for Supertonic. After that, nothing leaves the computer.
 - Ninety minutes take from half an hour to two hours to record, by processor. It continues where it stopped.
 - Never delete old `ep/` folders without asking: they are the archive. About 11 MB per hour.
 - Recorder down: keep yesterday's page with yesterday's sound, and say so.
-- You cannot hear the result. Ask the listener for words that came out wrong, and fix them in the say file (`replace`, `keep`).
+- You cannot hear the result. Ask the listener for words that came out wrong, and fix them in the say file (`respell` for Supertonic; `replace` and `keep` for Kokoro).
 
 ## Voices
-`say.json` sets the languages, speeds and blends. Kokoro has British, American, Brazilian and other voices; two voices may be blended to give each speaker their own (`[["bf_emma", 0.6], ["bf_isabella", 0.4]]`). Ask which voices the listener likes before the first episode. More on sound and on the page: `corporate-visuals/references/narration.md`.
+`say.json` sets the languages, speeds and voices. Two open engines, chosen voice by voice, both on this computer, with no account and no quota:
+
+| Engine | In the say file | Best for |
+|---|---|---|
+| Kokoro (Apache 2.0) | a blend: `[["bf_emma", 0.6], ["bf_isabella", 0.4]]` | British and American English |
+| Supertonic 3 (OpenRAIL-M) | a speaker, 0 to 9: `{"supertonic": 3}` | Portuguese and 30 other languages |
+
+- **Never change language inside a sentence.** Two recordings joined in the middle leave a gap the ear notices. A foreign word stays in the sentence and is written as it sounds, in `respell`: `"merge": "mârge"`. Up to three words in `[[...]]` do the same by themselves; a full sentence changes voice.
+- Put in `respell` only what comes out wrong. Test each spelling in four different sentences and let a speech recogniser (Whisper, for example) write what it heard: a spelling can be right in one sentence and turn into another word, even a rude one, in the next. Many words need nothing.
+- **Generate nothing twice.** Every recorded sentence stays in the cache folder (`~/.cache/corporate-podcast/clips`): keep it, and pass another place with `--cache` if that disk is not permanent. Keep the tested spellings in the say file, with a note of the ones that failed.
+- Portuguese with English terms: start from `examples/say.pt-BR.json` and `examples/demo.pt-BR.md`.
+- Ask which voices the listener likes before the first episode, with the same short passage in each. A good score from a recogniser does not mean a pleasant voice.
+- A voice live in the page: the Supertonic files are also JavaScript modules on npm, so a page can load them (145 MB, once per browser) and speak without a recording. Use it for short text the reader types; a long class stays recorded.
+
+More on sound and on the page: `corporate-visuals/references/narration.md`.

@@ -31,5 +31,7 @@ One voice for lessons. A second voice only for the other speaker of a dialogue.
 ## A model that runs on your own computer
 Kokoro-82M (Apache 2.0) records British and American English locally, with no cost per use. One support program it often uses, espeak-ng, is under the GPL: this does not reach the recordings, but it does apply if you distribute that program. This plugin ships neither.
 
+Supertonic 3 (OpenRAIL-M) records 31 languages, Brazilian Portuguese included, and does not use espeak-ng. Do not join two languages inside one sentence: write the foreign word as it sounds and record the sentence whole (`corporate-podcast`, `respell`).
+
 ## Honesty
 The voice is synthetic: say so where it is published, with the model and its licence. Never present it as a real person, and never imitate someone's voice.

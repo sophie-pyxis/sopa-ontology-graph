@@ -24,6 +24,10 @@ ICONS NOT SHIPPED
   from the package AWS publishes and keeps them on your machine, under the terms AWS sets:
   https://aws.amazon.com/architecture/icons/
 
+VOICE MODELS, NOT SHIPPED
+  Kokoro-82M, Apache 2.0, and Supertonic 3 by Supertone Inc., OpenRAIL-M. corporate-podcast downloads them at the first recording;
+  the Supertonic files come from the npm packages @3sln/donki-lle-voice-multi. OpenRAIL-M restricts some uses: read it.
+
 EMBEDDING MODEL, NOT SHIPPED
   sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0. Downloaded by fastembed at the first start.
 

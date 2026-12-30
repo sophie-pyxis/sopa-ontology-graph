@@ -14,7 +14,7 @@ Some people think better when they listen. This guide turns a page you already h
 
 ## Try it in five minutes
 
-You need Python 3.10 or newer and ffmpeg. The first run downloads about 350 MB.
+You need Python 3.10 or newer and ffmpeg. The first run downloads about 350 MB (Kokoro). A say file with a Supertonic voice adds 145 MB.
 
 ```bash
 S=skills/corporate-podcast
@@ -32,6 +32,12 @@ Open `http://localhost:8000` and press **Listen to all**.
 
 Say: "Make today's episode of my panel." It writes the script, tells you how many minutes it has, records it and checks it. The rules it follows are in [the skill](../skills/corporate-podcast/SKILL.md).
 
+## Two engines, one rule
+
+Kokoro is best for British English. Supertonic 3 is best for Portuguese, and speaks 31 languages. You choose voice by voice in the say file: `[["bf_emma", 1]]` or `{"supertonic": 3}`.
+
+The rule: never change language in the middle of a sentence. Each change leaves a gap. Write the foreign word as it sounds instead, in `respell`, and the sentence comes out in one breath. For Portuguese with English terms, use [say.pt-BR.json](../skills/corporate-podcast/examples/say.pt-BR.json) and [demo.pt-BR.md](../skills/corporate-podcast/examples/demo.pt-BR.md).
+
 ## Page and sound never disagree
 
 `episode.py sign` stores what each figure said on the day of the recording. `episode.py check` compares again before you publish. When a figure changed, it names it and stops. The page also tells the listener.
@@ -40,6 +46,6 @@ Say: "Make today's episode of my panel." It writes the script, tells you how man
 
 - **It cannot hear itself.** A name may come out wrong. Write how it should sound in the say file and record again: only the sentences that changed are recorded.
 - **It is not fast on every computer.** An hour of sound takes from twenty minutes to more than an hour.
-- **It is not a person.** The Portuguese voice is plainer than the British ones.
+- **It is not a person.** Listen to a short passage in several voices before you choose.
 
-Speech model: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT.
+Speech models: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT; [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), OpenRAIL-M, through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0. The OpenRAIL-M licence lists uses that are not allowed: read it before you publish.
