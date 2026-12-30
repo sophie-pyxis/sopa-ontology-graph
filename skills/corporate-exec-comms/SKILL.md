@@ -67,6 +67,10 @@ Templates, moves and examples for each: `references/formats.md`. Recap house sty
 - Precise, not ornate. Keep the exact term; when two words are equally exact, use the shorter. Needlessly long words lower the reader's estimate of the writer.
 - International readers first. Work threads often mix native and non-native English: clarity and content outrank native-like style. Nothing that matters rests on understatement or idiom; each sentence has one reading.
 - A likelihood word carries a number: "likely (about 70%)". Readers attach very different probabilities to the same word.
+- A forecast is a range, not one number: the low, the middle and the high case, with what would move it.
+- A rate stands beside its baseline: "99.5% right" says nothing when doing nothing is right 99.5% of the time.
+- A target names the goal it stands for. When a team can reach the target and miss the goal, say so and add the second measure.
+- For readers outside the subject, two or three scenarios they care about beat the full analysis. Keep the rest for whoever asks.
 - Status is evidence, not mood. Each RAG colour names its criterion and the measure behind it, and says what would turn it red. Status reports skew optimistic about twice as often as pessimistic.
 
 ## Quality bar (self-review before handing over)

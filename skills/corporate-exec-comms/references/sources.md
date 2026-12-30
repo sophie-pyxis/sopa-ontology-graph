@@ -56,6 +56,12 @@ GOV.UK A to Z (dates, times, numbers); UK council style guides (Oxford comma, da
 - **Snow, Keil & Wallace (2007)**, Information & Management 44(2):130-141, and **Keil, Smith, Iacovou & Thompson (2014)**, MIT Sloan Management Review, "The Pitfalls of Project Status Reporting": in the records of 56 experienced software project managers, reports were biased about 60% of the time, and optimistic bias was more than twice as common as pessimistic. https://sloanreview.mit.edu/article/the-pitfalls-of-project-status-reporting
 - How this fits non-negotiable 2 ("do not simplify the language"): the rule stays; the evidence above narrows it to "exact, never ornate" and gives international readers priority over British understatement.
 
+## Numbers for people who decide
+- **Bruce & Bruce (2017)**, *Practical Statistics for Data Scientists* (O'Reilly), chapter 2: people trust one estimate too much; a range is more honest.
+- **Provost & Fawcett (2013)**, *Data Science for Business* (O'Reilly), p. 97 and 115: the base rate. Compare a model with the laziest one possible.
+- **Sutton & Barto (2018)**, *Reinforcement Learning*, 2nd ed. (MIT Press), section 3.2: a program that is paid for steps learns to collect steps. The step from programs to teams is ours, not the book's.
+- **Ford, Richards, Sadalage & Dehghani (2022)**, *Software Architecture: The Hard Parts* (O'Reilly), p. 410-413: show decision makers the few scenarios that matter to them.
+
 ## Leadership updates, progress and recognition
 - **Amabile & Kramer (2011)**, The Progress Principle (Harvard Business Review Press); diary study of 238 professionals, about 12,000 entries: of the events that lift a working day, progress in meaningful work is the strongest, and small wins count. -> show delivered work first, and as progress. https://www.library.hbs.edu/working-knowledge/how-small-wins-unleash-creativity
 - **Progress, plans, problems (PPP)**: recurring status in three parts; plans of one period should become the progress of the next. -> "we said, we did".

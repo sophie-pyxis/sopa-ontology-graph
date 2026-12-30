@@ -130,7 +130,7 @@ MISSING  options: name at least two, each with the reason it was not chosen
 MISSING  cost: a cost estimate
 ```
 
-Aqui faltam a segunda opção e a estimativa de custo. Os níveis e os papéis podem ser os seus. O [guia para arquitetura](docs/architect-practice.md), em inglês, tem o resto, com exemplos.
+Aqui faltam a segunda opção e a estimativa de custo. Os níveis e os papéis podem ser os seus. O [guia para arquitetura](docs/pt/architect-practice.md) tem o resto, com exemplos.
 
 ![Uma decisão ligada a integração, dados, nuvem, IA, segurança e custo, cada um com uma pergunta](docs/img/pt/domains.svg)
 
@@ -147,7 +147,7 @@ Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava
 | Perguntas que a demonstração precisa responder, e responde | 22 / 22 |
 | Erros na checagem da demonstração | 0 |
 | Autoteste, checagens aprovadas | 24 / 24 |
-| Checagem de decisões, testes dela aprovados | 17 / 17 |
+| Checagem de decisões, testes dela aprovados | 23 / 23 |
 
 Uma busca ordenada no grafo levou 0,46 ms, mediana de 110 buscas, em um computador Apple. A demonstração é pequena: leia isso como "rápido o bastante para perguntar sempre", e não como um benchmark.
 
@@ -160,7 +160,7 @@ Uma busca ordenada no grafo levou 0,46 ms, mediana de 110 buscas, em um computad
 
 ## Para saber mais
 
-Estes documentos estão em inglês.
+Estes documentos estão em inglês, menos os marcados.
 
 | Documento | Responde |
 |---|---|
@@ -168,10 +168,11 @@ Estes documentos estão em inglês.
 | [Formato dos dados](docs/data-schema.md) | O que há em cada arquivo? |
 | [Ferramentas](docs/tools.md) | O que o servidor faz? |
 | [Skills](docs/skills.md) | O que fazem as 13 skills? |
-| [Guia para arquitetura](docs/architect-practice.md) | Quem aprova uma decisão, e o registro está completo? |
+| [Guia para arquitetura](docs/pt/architect-practice.md), em português | Quem aprova uma decisão, e o registro está completo? |
+| [Livros de base](docs/pt/books.md), em português | Que livro, que páginas, e do que duvidar? |
 | [Páginas com voz](skills/corporate-visuals/references/narration.md) | Como coloco voz em uma página? |
 | [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
-| [Privacidade](docs/privacy.md) | O que sai do meu computador? |
+| [Privacidade](docs/pt/privacy.md), em português | O que sai do meu computador? |
 | [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |
 
 <!-- portfolio:bottom -->

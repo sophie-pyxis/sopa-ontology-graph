@@ -40,6 +40,10 @@ Three blocks, short, sent without being asked: **what I saw / the risk / the nex
 | 10 min | read the decisions aloud: approved, not approved with the reason, postponed with the criterion |
 | within 24 hours | minutes: decision, approvers by role, owner and date of each action |
 
+**Show people outside technology two or three scenarios they care about,** with what gets better and worse in each, not the whole analysis. [B2]
+
+**Exceptions are part of the governance,** not a failure of it: a known way to ask, a role that allows, an end date. [B5]
+
 ## Risk register
 One line each: **cause -> event -> effect**, likelihood, impact, owner by role, what is done about it, next review. Write the effect in business terms. A risk without an owner is a worry, not an entry.
 
@@ -48,11 +52,14 @@ Order: legal or regulatory, then business, then technical, then a chance to save
 ## Golden path
 A golden path is the approved way made easier than any other: a template, a working example, checks that run by themselves.
 
-1. Build one when the same need shows up in three teams, not before.
+1. Build one when the same need shows up in three teams, not before. The first version may be one page that lists the services which work. [B8]
 2. Start from the most active team and its most annoying step.
 3. Put the rule inside the template, so that following it costs nothing.
 4. Measure it by voluntary use. Teams asking for exceptions means the path is wrong before it means the teams are.
 5. Name its owner and keep it working. A stale template is worse than none.
+6. Share code only when it changes slowly. A library that changes every week sends each change to every team. [B2]
+
+**Stay near the code, off its critical path.** An architect who writes the part everybody waits for becomes the reason to wait. Take a business feature that is needed later. [B1]
 
 ## From TOGAF, only what pays
 | Use | Adapt | Keep light |
@@ -60,3 +67,5 @@ A golden path is the approved way made easier than any other: a template, a work
 | principles, vision, business, data, application and technology views | gap analysis -> roadmap and risk register; compliance -> records and review board | change management -> the quarterly roadmap review |
 
 Every diagram carries its date and its owner. A diagram known to be out of date says so on its face.
+
+*[B…]: the book and the pages are in [books.md](books.md).*

@@ -34,6 +34,11 @@ Adapt them. Say only what is true.
 - **Misquoted:** "For accuracy: what I recommended was X, in [record]." In writing, the same day, to the same people.
 - **Opening a first meeting:** "I brought three points: your hardest technical problems, where architecture can remove friction, and how to work together without adding overhead. Which first?"
 
+## Before a hard meeting
+1. Write three questions that you ask to learn something. Ask them before you give your opinion. [B7]
+2. Offer to take the notes. It frees somebody else to speak, and the record is right. [B7]
+3. Know what the meeting must decide. If the room is not ready, name what is missing and its date.
+
 ## Write it as a recommendation
 "I recommend X", not "would X be adequate?". Remove apologies that apologise for nothing. Keep real doubt, and give it a size: "medium confidence; a two-day trial would settle it".
 
@@ -48,7 +53,8 @@ Work beyond the role is written down when it happens: what, effect, date.
 ## What lasts
 - Decisions are written, so knowledge stays when people leave, the architect included.
 - Nobody is the only one who understands something critical. Teach, and hand over.
-- Impact carries a number, with its source and its date.
+- Impact carries a number, with its source and its date. Good work alone is seen less often than people hope, so ask the sponsor which results count, and report those. [B11]
+- A technical strategy grows from what several written decisions have in common, not from one bright idea. [B7]
 - Credit is given by role and by name, in the open.
 
 ## Signs to watch
@@ -64,3 +70,5 @@ Work beyond the role is written down when it happens: what, effect, date.
 | This week | two weeks without sharing anything | share a one-page draft |
 
 One sign is one data point. Read it with `corporate-people-reading` before acting on it.
+
+*[B…]: the book and the pages are in [books.md](books.md).*

@@ -13,6 +13,12 @@ Draw it with `kb_diagram` (layout `tiles`; see `corporate-visuals`). Colour mean
 
 **Example (demo company).** The capability "tell a shipper when a berth changes" exists whatever system does it. Evidence: a published page, no service target, no tested recovery. Rating: 2. The gap goes to the risk register: "planner outage -> no berth changes shown -> shippers send lorries at the wrong time".
 
+**One page for the directors.** The main processes, the shared data, the key technology. Its use is the debate it starts, so bring it unfinished. [B5]
+
+**Do not plan to skip a stage.** Companies that jumped with one large system often stopped: the people could not take in so much change. Next to each gap write what it asks people to do differently. [B5]
+
+**Look for what is kept because it was good.** Past success is a strong reason to stay still, for a team and for its supplier. [B9]
+
 ## Stakeholder map
 It says who needs what from the user, and how to work with them. It is a private tool: never published, never in the graph.
 
@@ -29,6 +35,8 @@ It says who needs what from the user, and how to work with them. It is a private
 | **High influence** | consult before deciding; involve in the standard itself | keep informed with cost, risk and roadmap |
 | **Low influence** | work with them; they use the standards and know where they hurt | usual channels |
 
+**Who really has to say yes?** Even in a large company it is often a small group. Name the roles before you prepare the case, and make the case for the whole company, not for the group. [B10]
+
 For each person of the first row: what they have said they want, what they answer for, what helps them, what to avoid. "What they answer for" comes from their role, not from a guess about character.
 
 **Keep it alive.** Look again once a month, and when: an unexpected invitation arrives; an expected one does not; someone changes role. Do not rest on one sponsor: at least two other areas should know the work directly.
@@ -41,3 +49,5 @@ For each person of the first row: what they have said they want, what they answe
 | Product | the user's journey, the next step | what the design makes possible, and when |
 | Operations | stability | load, failure modes, who is called |
 | Security and legal | exposure | data, access, evidence |
+
+*[B…]: the book and the pages are in [books.md](books.md).*

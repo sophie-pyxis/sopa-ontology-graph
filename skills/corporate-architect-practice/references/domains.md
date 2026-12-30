@@ -13,6 +13,10 @@ Each team sees its own part. The architect's use is to see the parts together. R
 
 Give each open question an owner by role. The architect asks it; the domain's owner answers it.
 
+## Two checks on data
+- **One word, two meanings.** A "customer" of sales and one of support can be two things. Do not force one definition. Keep each meaning in its own area, with a clear border, and say which one a report uses. [B4]
+- **Who owns this table?** As a rule of thumb, the service that writes to it. More than one writer means that nobody owns it yet. [B2]
+
 ## Replacing an old system
 Put a contract around it, move one use at a time, and remove the old part when nothing calls it. New services never depend on behaviour of the old system that nobody wrote down.
 
@@ -32,3 +36,5 @@ Put a contract around it, move one use at a time, and remove the old part when n
 | **AI inside a product** | suggestions, drafts, sorting | a person confirms anything that affects someone's health, money or rights |
 
 Start with the simplest pattern that fits. Fine-tuning rarely comes first. Treat a wrong answer as an expected failure to design for, not as a surprise.
+
+*[B…]: the book and the pages are in [books.md](books.md).*

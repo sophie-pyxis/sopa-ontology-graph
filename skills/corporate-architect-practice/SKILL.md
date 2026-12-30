@@ -22,6 +22,8 @@ The charter, then accepted decision records and platform standards, then the wor
 | **Wide view** | what is this decision missing, where does AI fit | `references/domains.md` | the questions no single team is asking, each with an owner by role |
 | **New role** | first weeks, first 90 days | `references/new-role.md` | the current phase, its one next artifact |
 
+| **Read more** | where does this come from, which book | `references/books.md` | one book, the pages, and what to doubt in it |
+
 One mode per answer unless the user asks for more. End with one next step and what to do in its first two minutes.
 
 ## 2. Before you answer
@@ -34,7 +36,7 @@ One mode per answer unless the user asks for more. End with one next step and wh
 python3 <this skill>/scripts/decision_check.py record.md
 python3 <this skill>/scripts/decision_check.py --suggest --scope platform --cost --personal-data
 ```
-The first line checks a Markdown record (English or Portuguese headings) against its level. The second suggests a level. `--rules file.json` replaces the levels and approver roles with the company's own. `examples/` holds a complete record and one with two gaps. Exit code 1 means something required is missing. The script reads structure, not quality: read the record yourself and say whether the reasons hold.
+The first line checks a Markdown record (English or Portuguese headings) against its level. The second suggests a level. `--rules file.json` replaces the levels and approver roles with the company's own. `examples/` holds a complete record and one with two gaps. Exit code 1 means something required is missing. `LOOK AT` lines are advice: a decision that hedges, a reason with no business side, a request for comments without a closing date, personal data in the text. The script reads structure, not quality: read the record yourself and say whether the reasons hold.
 
 ## 4. Eight working rules
 1. **The process decides, the architect runs it.** Both options, their consequences and the criterion go in the record. The approvers decide.

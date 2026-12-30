@@ -60,6 +60,7 @@ Need: "Which data product stops when a source stops?" Expected answer for Berth 
 
 ## Pitfalls to look for (the check finds the ones in italics)
 - Two entities for one thing (a synonym) -> one entity, the other name as an alias. *alias that names two entities*
+- One word, two meanings: two areas use one name for different things, and both are right -> two entities, each with its area in the name and in `about` ("lead, marketing", "lead, sales"). Never one entity with a definition that fits neither, and never the bare word as an alias of both. When a question uses the bare word, ask which area it means, or answer for both. Source: Khononov (2022), *Learning Domain-Driven Design*, p. 34-35.
 - A type with one instance and no question that needs it -> an entity of an existing type.
 - A link whose ends accept anything -> name the supertypes on each side. *unknown type in a link*
 - A loop in `part_of`, `depends_on` or `reports_to`. *loop*

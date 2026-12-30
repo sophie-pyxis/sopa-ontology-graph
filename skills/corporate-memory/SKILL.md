@@ -117,5 +117,6 @@ The server runs on the user's machine, started by their client. No `kb_*` tool -
 - One fact per line, self-contained: subject, value and date inside the line, so it still makes sense when retrieved alone. Fine-grained units retrieve better than passages.
 - Two dates: `as_of` is when the fact became true; the graph stamps when it was recorded by itself. "As of" questions use the first (`at=`); "what changed" questions use the second (`kb_recent`).
 - Supersede, never delete: a replaced fact keeps its text, the day it stopped holding and the id that replaced it, so point-in-time questions still work.
+- Never delete has one exception: personal data or a secret saved by mistake. Closing the fact is not enough, because the text stays in every copy. Tell the user at once, and follow "Delete" in the plugin's `docs/privacy.md`, which lists the copies. Do it only when they say yes.
 - Before a fact goes into team-facing text, re-read its source line and cite the id. Do not restate it from an earlier answer in the same chat.
 - Agreement is not evidence: when the user's message and the memory disagree, show both lines and say which is newer and which has higher authority. Do not side with the message by default.

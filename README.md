@@ -147,7 +147,7 @@ Measured on the demo by `python3 tools/build_site.py --measure`, which writes [d
 | Questions the demo must answer, and does | 22 / 22 |
 | Errors in the check of the demo | 0 |
 | Self-test, checks passed | 24 / 24 |
-| Decision check, its own tests passed | 17 / 17 |
+| Decision check, its own tests passed | 23 / 23 |
 
 A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple computer. The demo is small, so read that as "fast enough to ask often", not as a benchmark.
 
@@ -167,6 +167,7 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 | [Tools](docs/tools.md) | What can the server do? |
 | [Skills](docs/skills.md) | What do the 13 skills do? |
 | [Guide for architects](docs/architect-practice.md) | Who approves a decision, and is its record complete? |
+| [Base books](skills/corporate-architect-practice/references/books.md) | Which book, which pages, and what to doubt? |
 | [Pages that can be heard](skills/corporate-visuals/references/narration.md) | How do I add a voice to a page? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |
