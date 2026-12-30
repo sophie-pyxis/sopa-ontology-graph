@@ -1,3 +1,5 @@
+**English** | [Português](docs/pt/changelog.md)
+
 # Changelog
 
 This project follows [Semantic Versioning](https://semver.org).
@@ -10,7 +12,8 @@ This project follows [Semantic Versioning](https://semver.org).
 - Eleven base books with pages, use and doubt, cited by the architect skill (`references/books.md`), and in Portuguese (`docs/pt/books.md`).
 - `corporate-ontology`: one word with two meanings. `corporate-exec-comms`: ranges, baselines, targets and few scenarios.
 - Privacy: the full list of places that keep a copy, for removing one thing. The earlier text missed the backups, the notes and the sources.
-- The guide for architects and the privacy page are also in Portuguese.
+- Every guide in English and in Portuguese: ontology, data schema, tools, skills, neuroinclusive design, dashboards, charter, security, contributing and this changelog, in `docs/pt/`.
+- Links between SOPA and the other repositories that show the same idea.
 - Guide for architects ([docs/architect-practice.md](docs/architect-practice.md)), two example records and two figures, on the public page and in both READMEs.
 - Skills reference grouped by purpose, with a sentence to say for each skill.
 - `corporate-visuals`: a guide for pages that can also be heard (`references/narration.md`).

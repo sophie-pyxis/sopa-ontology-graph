@@ -4,6 +4,8 @@ version: 1.0.0
 ---
 # The charter
 
+[Em português](../docs/pt/charter.md)
+
 A small set of rules for designing data work. It ships with SOPA as a working example and as a sensible default. Replace it with your own: set `charter.path` in your house profile, or `SOPA_CHARTER`, to any folder with the same three parts.
 
 | Part | What it holds |

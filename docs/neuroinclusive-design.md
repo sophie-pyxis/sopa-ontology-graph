@@ -1,3 +1,5 @@
+**English** | [Português](pt/neuroinclusive-design.md)
+
 # Neuroinclusive design
 
 Much workplace writing hides its meaning in hints, soft requests and vague dates. Some readers decode this without effort. Many do not: people who read literally, people working in a second language, people who are new, people who are tired. SOPA writes for all of them. What helps one group rarely costs the others anything.

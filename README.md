@@ -160,6 +160,8 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 
 ## Read more
 
+Each page has a Portuguese version, linked at its top.
+
 | Document | Answers |
 |---|---|
 | [Ontology](docs/ontology.md) | Which types, relations, layers and checks are there? |
@@ -168,10 +170,24 @@ A ranked search in the graph took 0.46 ms, median of 110 searches, on an Apple c
 | [Skills](docs/skills.md) | What do the 13 skills do? |
 | [Guide for architects](docs/architect-practice.md) | Who approves a decision, and is its record complete? |
 | [Base books](skills/corporate-architect-practice/references/books.md) | Which book, which pages, and what to doubt? |
+| [Dashboards](dashboard/README.md) and [demo pages](demo/dashboard/README.md) | How do I build the three pages, and what do they read? |
+| [The charter](charter/README.md) | Which eight rules outrank all others? |
 | [Pages that can be heard](skills/corporate-visuals/references/narration.md) | How do I add a voice to a page? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |
 | [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How do I change it, or report a problem? |
+| [Changelog](CHANGELOG.md) | What is new? |
+
+### The same idea in other repositories
+
+| Idea | Here | There |
+|---|---|---|
+| When it held is not when it was written | [Two clocks](docs/data-schema.md#two-clocks) | [ADR Hub: approval and effect are two dates](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/adr/0008-two-dates.md) |
+| The approver depends on the reach | [Guide for architects](docs/architect-practice.md) | [ADR Hub: decision guide](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/decision-guide.md) |
+| One word, one meaning | [Principle P3](charter/principles/P3-one-meaning.md) | [Azure: one definition and a dated copy](https://github.com/sophie-pyxis/azure-architecture-reference/blob/main/docs/adr/0007-one-definition-and-a-dated-copy.md) |
+| Keep the least data | [Principle P4](charter/principles/P4-least-data.md) | [Credit score: store the score, not the person](https://github.com/sophie-pyxis/case-ml-scoring-api/blob/main/docs/adr/0004-little-personal-data.md) |
+
+The free course [Sopa Architecture Formation](https://sophie-pyxis.github.io/sopa-architecture-formation/#casos) lists the lessons that use this project.
 
 <!-- portfolio:bottom -->
 ## More from this portfolio

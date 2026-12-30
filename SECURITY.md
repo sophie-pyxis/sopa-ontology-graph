@@ -1,3 +1,5 @@
+**English** | [Português](docs/pt/security.md)
+
 # Security
 
 ## Report a problem

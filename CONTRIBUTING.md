@@ -1,3 +1,5 @@
+**English** | [Português](docs/pt/contributing.md)
+
 # Contributing
 
 Thank you for helping. Small, clear changes are the easiest to accept.
@@ -27,6 +29,8 @@ If you changed a tool's description or a skill's front matter, run `python3 scri
 The public page and its figures are built too: `python3 tools/build_site.py` (Python 3.12 or newer), and `--check` says whether they are current. Every sentence there needs its Portuguese twin, or the build stops.
 
 If you changed a figure, open the page in a browser and run `window.SOPAQA()` in the console. It lists overlaps, small text and weak contrast.
+
+If you changed a guide, change its twin too: `docs/pt/` holds the Portuguese version of each one. `docs/pt/tools.md` is written by hand.
 
 ## House rules
 

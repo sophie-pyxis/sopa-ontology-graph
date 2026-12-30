@@ -1,3 +1,5 @@
+**English** | [Português](pt/tools.md)
+
 # Tools reference
 
 The server has 39 tools. This page is written by `scripts/build_docs.py` from the descriptions in `server/kb.py`; do not edit it by hand.

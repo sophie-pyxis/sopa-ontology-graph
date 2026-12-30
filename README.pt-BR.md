@@ -108,7 +108,7 @@ uv run --script server/kb.py init --empty
 
 Muito texto de trabalho esconde o sentido em indiretas. Algumas pessoas decifram sem esforço. Muitas não: quem lê ao pé da letra, quem trabalha em outra língua, quem está cansado.
 
-Por isso, o SOPA diz o pedido primeiro, dá nome ao que é ambíguo, usa datas completas, dá um próximo passo e marca palpite como palpite. As [nove regras](docs/neuroinclusive-design.md) estão escritas, em inglês.
+Por isso, o SOPA diz o pedido primeiro, dá nome ao que é ambíguo, usa datas completas, dá um próximo passo e marca palpite como palpite. As [nove regras](docs/pt/neuroinclusive-design.md) estão escritas.
 
 ![Um pedido vago com três dúvidas ao lado de um literal, com o pedido, a data e o motivo](docs/img/pt/literal.svg)
 
@@ -160,20 +160,34 @@ Uma busca ordenada no grafo levou 0,46 ms, mediana de 110 buscas, em um computad
 
 ## Para saber mais
 
-Estes documentos estão em inglês, menos os marcados.
+Todos em português, com a versão em inglês no topo de cada página.
 
 | Documento | Responde |
 |---|---|
-| [Ontologia](docs/ontology.md) | Que tipos, relações, camadas e checagens existem? |
-| [Formato dos dados](docs/data-schema.md) | O que há em cada arquivo? |
-| [Ferramentas](docs/tools.md) | O que o servidor faz? |
-| [Skills](docs/skills.md) | O que fazem as 13 skills? |
-| [Guia para arquitetura](docs/pt/architect-practice.md), em português | Quem aprova uma decisão, e o registro está completo? |
-| [Livros de base](docs/pt/books.md), em português | Que livro, que páginas, e do que duvidar? |
-| [Páginas com voz](skills/corporate-visuals/references/narration.md) | Como coloco voz em uma página? |
-| [Design neuroinclusivo](docs/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
-| [Privacidade](docs/pt/privacy.md), em português | O que sai do meu computador? |
-| [Contribuir](CONTRIBUTING.md) e [segurança](SECURITY.md) | Como mudo algo ou relato um problema? |
+| [Ontologia](docs/pt/ontology.md) | Que tipos, relações, camadas e checagens existem? |
+| [Formato dos dados](docs/pt/data-schema.md) | O que há em cada arquivo? |
+| [Ferramentas](docs/pt/tools.md) | O que o servidor faz? |
+| [Skills](docs/pt/skills.md) | O que fazem as 13 skills? |
+| [Guia para arquitetura](docs/pt/architect-practice.md) | Quem aprova uma decisão, e o registro está completo? |
+| [Livros de base](docs/pt/books.md) | Que livro, que páginas, e do que duvidar? |
+| [Painéis](docs/pt/dashboard.md) e [páginas da demonstração](docs/pt/demo-pages.md) | Como monto as três páginas, e que dados elas leem? |
+| [A carta](docs/pt/charter.md) | Que oito regras valem mais que todas as outras? |
+| [Páginas com voz](skills/corporate-visuals/references/narration.md), em inglês | Como coloco voz em uma página? |
+| [Design neuroinclusivo](docs/pt/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
+| [Privacidade](docs/pt/privacy.md) | O que sai do meu computador? |
+| [Contribuir](docs/pt/contributing.md) e [segurança](docs/pt/security.md) | Como mudo algo ou relato um problema? |
+| [Histórico de mudanças](docs/pt/changelog.md) | O que é novo? |
+
+### A mesma ideia em outros repositórios
+
+| Ideia | Aqui | Lá |
+|---|---|---|
+| Quando valeu não é quando foi escrito | [Dois relógios](docs/pt/data-schema.md#dois-relógios) | [ADR Hub: aprovação e efeito são duas datas](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/pt-BR/adr/0008-two-dates.md) |
+| Quem aprova depende do alcance | [Guia para arquitetura](docs/pt/architect-practice.md) | [ADR Hub: guia de decisão](https://github.com/sophie-pyxis/adr_hub/blob/main/docs/pt-BR/decision-guide.md) |
+| Uma palavra, um sentido | [Princípio P3](docs/pt/charter.md#p3-uma-palavra-um-sentido) | [Azure: uma definição e uma cópia com data](https://github.com/sophie-pyxis/azure-architecture-reference/blob/main/docs/pt-BR/adr/0007-one-definition-and-a-dated-copy.md) |
+| Guardar o mínimo de dados | [Princípio P4](docs/pt/charter.md#p4-colete-o-mínimo-de-dados-que-responde-à-pergunta) | [Escore de crédito: guardar o escore, não a pessoa](https://github.com/sophie-pyxis/case-ml-scoring-api/blob/main/docs/pt-BR/adr/0004-little-personal-data.md) |
+
+O curso gratuito [Sopa Architecture Formation](https://sophie-pyxis.github.io/sopa-architecture-formation/pt/#casos) mostra as aulas que usam este projeto.
 
 <!-- portfolio:bottom -->
 ## Mais deste portfólio

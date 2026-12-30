@@ -1,3 +1,5 @@
+**English** | [Português](../../docs/pt/demo-pages.md)
+
 # Demo pages
 
 Everything here is invented: the company, the people, the words and the numbers. The day is Friday 17 October 2025.

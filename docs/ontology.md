@@ -1,3 +1,5 @@
+**English** | [Português](pt/ontology.md)
+
 # Ontology
 
 The ontology is the vocabulary of the memory: which kinds of thing exist, how they may relate, and what must hold. It lives in `_graph/ontology.json` in your workspace. A new workspace gets a copy of `server/ontology.default.json`, with your names filled in from the house profile.

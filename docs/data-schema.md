@@ -1,3 +1,5 @@
+**English** | [Português](pt/data-schema.md)
+
 # Data schema
 
 Everything is a plain file. You can read it, copy it and keep it in version control.

@@ -1,3 +1,5 @@
+**English** | [Português](../docs/pt/dashboard.md)
+
 # Dashboard: three pages from data files
 
 | Page | For whom | Built by |
@@ -8,7 +10,7 @@
 
 Each page is one HTML file with its data beside it. Python 3.11 or later, standard library only. The hook (`guard.py`) also runs on Python 3.9. Names come from the house profile (`server/house.default.json`, overridden by `~/.sopa/house.json`).
 
-To see all three with invented data, follow `demo/dashboard/README.md`.
+To see all three with invented data, follow [the demo pages](../demo/dashboard/README.md).
 
 ## Files
 

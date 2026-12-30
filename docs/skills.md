@@ -1,3 +1,5 @@
+**English** | [Português](pt/skills.md)
+
 # Skills reference
 
 A skill is a set of instructions your assistant loads when a request fits. You can also call one by name. All of them read names from the house profile.

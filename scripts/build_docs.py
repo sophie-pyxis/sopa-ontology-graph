@@ -33,7 +33,7 @@ def tools() -> dict:
 def main():
     have, listed = tools(), [t for _, _, ts in GROUPS for t in ts]
     assert set(have) == set(listed), sorted(set(have) ^ set(listed))
-    md = ["# Tools reference", "", f"The server has {len(have)} tools. This page is written by `scripts/build_docs.py` from the descriptions in `server/kb.py`; do not edit it by hand.", "",
+    md = ["**English** | [Português](pt/tools.md)", "", "# Tools reference", "", f"The server has {len(have)} tools. This page is written by `scripts/build_docs.py` from the descriptions in `server/kb.py`; do not edit it by hand.", "",
           "An argument with `=` is optional and shows its default."]
     for title, about, ts in GROUPS:
         md += ["", f"## {title}", "", about]
