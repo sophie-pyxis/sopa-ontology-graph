@@ -142,7 +142,7 @@ Measured on the demo by `python3 tools/build_site.py --measure`, which writes [d
 |---|---|
 | Tools that answer over MCP | 39 |
 | Kinds of figure it can draw | 45 |
-| Skills | 13 |
+| Skills | 14 |
 | Facts in the demo, current and replaced | 50 + 5 |
 | Questions the demo must answer, and does | 22 / 22 |
 | Errors in the check of the demo | 0 |
@@ -167,11 +167,12 @@ Each page has a Portuguese version, linked at its top.
 | [Ontology](docs/ontology.md) | Which types, relations, layers and checks are there? |
 | [Data schema](docs/data-schema.md) | What is in each file? |
 | [Tools](docs/tools.md) | What can the server do? |
-| [Skills](docs/skills.md) | What do the 13 skills do? |
+| [Skills](docs/skills.md) | What do the 14 skills do? |
 | [Guide for architects](docs/architect-practice.md) | Who approves a decision, and is its record complete? |
 | [Base books](skills/corporate-architect-practice/references/books.md) | Which book, which pages, and what to doubt? |
 | [Dashboards](dashboard/README.md) and [demo pages](demo/dashboard/README.md) | How do I build the three pages, and what do they read? |
 | [The charter](charter/README.md) | Which eight rules outrank all others? |
+| [A daily podcast for a page](docs/podcast.md) | How do I turn a page into a class I can hear? |
 | [Pages that can be heard](skills/corporate-visuals/references/narration.md) | How do I add a voice to a page? |
 | [Neuroinclusive design](docs/neuroinclusive-design.md) | Why does it write the way it does? |
 | [Privacy](docs/privacy.md) | What leaves my computer? |

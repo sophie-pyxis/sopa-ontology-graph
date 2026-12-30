@@ -25,6 +25,7 @@ Não precisa decorar os nomes. Diga o que você quer, como na coluna do meio.
 | Skill | Diga, por exemplo | Ferramentas principais |
 |---|---|---|
 | `corporate-visuals`: escolhe a figura certa para uma pergunta e confere no navegador. Também tem o [guia de páginas que dá para ouvir](../../skills/corporate-visuals/references/narration.md), em inglês | "Mostre em que pé está o piloto." | `kb_visual_pick`, `kb_diagram`, `kb_icons` |
+| `corporate-podcast`: escreve uma aula sobre uma página, grava com vozes abertas no seu computador e guarda um episódio por dia. [Guia](podcast.md) | "Faça o episódio de hoje do meu painel." | `episode.py` |
 | `corporate-architecture-diagrams`: desenha arquitetura com posição, cores e nomes claros | "Desenhe como um manifesto chega ao quadro." | `kb_diagram` |
 | `corporate-artifact-standard`: dá a uma página ou apresentação a aparência e a ordem da casa | "Deixe esta página mais fácil de ler." | `kb_view_set` |
 | `corporate-artifact-to-repo`: transforma uma página de desenho em pasta para um pull request | "Ponha este desenho no repositório." | scripts que vêm junto |

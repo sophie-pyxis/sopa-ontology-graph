@@ -25,6 +25,7 @@ You do not need to learn the names. Say what you want, as in the middle column.
 | Skill | Say, for example | Main tools |
 |---|---|---|
 | `corporate-visuals`: picks the right figure for a question and checks it in a browser. Also holds the [guide for pages that can be heard](../skills/corporate-visuals/references/narration.md) | "Show where the pilot stands." | `kb_visual_pick`, `kb_diagram`, `kb_icons` |
+| `corporate-podcast`: writes a class about a page, records it with open voices on your computer and keeps one episode per day. [Guide](podcast.md) | "Make today's episode of my panel." | `episode.py` |
 | `corporate-architecture-diagrams`: draws architecture with a clear layout, colours and labels | "Draw how a manifest reaches the board." | `kb_diagram` |
 | `corporate-artifact-standard`: gives a page or deck the house look and order | "Make this page easier to read." | `kb_view_set` |
 | `corporate-artifact-to-repo`: turns a design page into a folder for a pull request | "Put this design in the repository." | bundled scripts |

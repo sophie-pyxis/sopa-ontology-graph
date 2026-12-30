@@ -1,0 +1,45 @@
+**English** | [Português](pt/podcast.md)
+
+# A daily podcast for a page
+
+Some people think better when they listen. This guide turns a page you already have, such as a daily panel, into a class you can hear.
+
+## What you get
+
+- One continuous recording, in several parts, with a player on the page.
+- The page scrolls to each figure as the voice explains it. The text of each sentence is on screen.
+- Speed, parts, transcript, and it continues where you stopped.
+- One episode per day. The old ones stay.
+- Voices made by an open model, on your computer. No account and no limit.
+
+## Try it in five minutes
+
+You need Python 3.10 or newer and ffmpeg. The first run downloads about 350 MB.
+
+```bash
+S=skills/corporate-podcast
+mkdir -p site
+echo '<!DOCTYPE html><title>Demo</title><body><h1>Load</h1><p id="load">One week asks for 50 hours. You have 34.</p></body>' > site/index.html
+python3 $S/scripts/episode.py record $S/examples/demo.md site/ep/2026-01-15 --id 2026-01-15 --title "Demo" --say $S/examples/say.json
+python3 $S/scripts/episode.py add site/index.html --after h1
+python3 $S/scripts/episode.py index site
+python3 -m http.server -d site 8000
+```
+
+Open `http://localhost:8000` and press **Listen to all**.
+
+## With your assistant
+
+Say: "Make today's episode of my panel." It writes the script, tells you how many minutes it has, records it and checks it. The rules it follows are in [the skill](../skills/corporate-podcast/SKILL.md).
+
+## Page and sound never disagree
+
+`episode.py sign` stores what each figure said on the day of the recording. `episode.py check` compares again before you publish. When a figure changed, it names it and stops. The page also tells the listener.
+
+## What it cannot do
+
+- **It cannot hear itself.** A name may come out wrong. Write how it should sound in the say file and record again: only the sentences that changed are recorded.
+- **It is not fast on every computer.** An hour of sound takes from twenty minutes to more than an hour.
+- **It is not a person.** The Portuguese voice is plainer than the British ones.
+
+Speech model: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT.

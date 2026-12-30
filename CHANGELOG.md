@@ -6,6 +6,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
+- New skill `corporate-podcast`: a page becomes a class you can hear, with one episode per day. Open voices, recorded on your computer; the page follows the voice; a check refuses a page whose sound is behind it. Guide in [English](docs/podcast.md) and [Portuguese](docs/pt/podcast.md).
 - New skill `corporate-architect-practice`: decision levels and approvers, decision records, review board, weekly rhythm, capability and stakeholder maps, a cross-domain check, influence without authority, the first 90 days.
 - `decision_check.py`: checks a decision record against its level, or suggests a level. English and Portuguese headings; levels and roles can be replaced with your own.
 - `decision_check.py` also advises: a decision that hedges, a reason with no business side, a request for comments without a closing date, personal data in the text. `--security` raises the suggested level.

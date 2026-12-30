@@ -1,0 +1,323 @@
+"""A script in plain text -> an episode a page can play, in open neural voices.
+
+  python3 episode.py record script.md site/ep/2026-12-30 --id 2026-12-30 --title "Title" [--say say.json] [--min 85] [--max 95] [--count]
+  python3 episode.py add site/index.html --after "h1" [--lang pt-BR]      puts the player in the page
+  python3 episode.py index site                                           lists every episode, newest first
+  python3 episode.py sign site 2026-12-30                                 remembers what each figure said on the day
+  python3 episode.py check site 2026-12-30                                fails when a figure changed after the recording
+
+Script: '# id | title | voice' opens a part; '@ #figure' ties what follows to a figure of the page; 'voice> text' changes the voice
+for one paragraph; [[...]] is read in the second language; '{{pause:8}}' leaves silence to think or repeat.
+Speech: Kokoro (Apache 2.0) through kokoro-onnx, on this computer. The first run downloads about 350 MB from GitHub.
+'sign' and 'check' need Playwright. ffmpeg must be installed."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+SR = 24000
+# A voice is a blend of open voices. Change them in the say file: {"voices": {...}, "main": "pt-br", "second": "en-gb", ...}
+SAY = {"main": "en-gb", "second": "pt-br",
+       "voices": {"host": [["bf_emma", 1]], "guest": [["bf_isabella", 1]], "other": [["bm_george", 1]], "second": [["pf_dora", 1]]},
+       "speed": {"main": 0.9, "second": 0.87},
+       "replace": [],            # [[regular expression, text]], applied before reading, main language
+       "keep": []}               # words of the second language inside a sentence of the main one: ["merge", "release"]
+SPLIT = re.compile(r'([.!?…]["”)]*) (?=["“(]*[A-ZÀ-Ú0-9])')
+ABBR = re.compile(r"(?:\b(?:e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|vs|Sr|Sra|No|p)|\b[A-Z])\.$")
+
+
+def sentences(t):
+    out, rest = [], ""
+    for p in SPLIT.sub(r"\1\n", t).split("\n"):
+        rest = f"{rest} {p}".strip()
+        if not ABBR.search(rest):
+            out.append(rest)
+            rest = ""
+    return out + ([rest] if rest else [])
+
+
+def read(path, say):
+    parts, ref, voice = [], "", "host"
+    names = "|".join(map(re.escape, say["voices"]))
+    for block in re.split(r"\n\s*\n", open(path, encoding="utf-8").read()):
+        for line in block.strip().split("\n") if block.lstrip().startswith(("#", "@")) else [" ".join(block.split())]:
+            line = line.strip()
+            if not line or line.startswith("%"):
+                continue
+            if line.startswith("# "):
+                i, title, *v = [x.strip() for x in line[2:].split("|")]
+                voice, ref = (v[0] if v else "host"), ""
+                parts.append({"id": i, "t": title, "items": []})
+                continue
+            if line.startswith("@"):
+                ref = line[1:].strip()
+                continue
+            assert parts, "the script starts with a part: # id | title | voice"
+            items = parts[-1]["items"]
+            m = re.fullmatch(r"\{\{pause:([\d.]+)\}\}", line)
+            if m:
+                items.append({"t": "", "gap": float(m[1])})
+                continue
+            m = re.match(rf"^({names})> (.*)", line)
+            who, line = (m[1], m[2]) if m else (voice, line)
+            first = True
+            for seg in re.split(r"(\[\[.+?\]\])", line):
+                two = seg.startswith("[[")
+                for s in sentences(seg.strip("[]") if two else seg.strip()):
+                    if re.search(r"\w", s):
+                        gap = .95 if first else .75 if items and items[-1]["t"].endswith("?") else .24
+                        items.append({"t": s, "l": "second" if two else "main", "v": "second" if two else who, "ref": ref, "gap": gap})
+                        first = False
+    return parts
+
+
+def key(it, say):
+    lang = say[it["l"]]
+    rules = [say["replace"], say["keep"]] if it["l"] == "main" else []
+    return hashlib.sha1(json.dumps([lang, say["voices"][it["v"]], say["speed"][it["l"]], it["t"], rules], ensure_ascii=False).encode()).hexdigest()[:20]
+
+
+def install(cache):
+    os.makedirs(os.path.join(cache, "clips"), exist_ok=True)
+    py = os.path.join(cache, "venv", "Scripts" if os.name == "nt" else "bin", "python")
+    if not os.path.exists(py):
+        subprocess.check_call([sys.executable, "-m", "venv", os.path.join(cache, "venv")])
+        subprocess.check_call([py, "-m", "pip", "install", "-q", "kokoro-onnx", "openvino"])
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        p = os.path.join(cache, f)
+        if not os.path.exists(p):
+            subprocess.check_call(["curl", "-fsSL", "-o", p + ".part", REL + f])
+            os.replace(p + ".part", p)
+    return py
+
+
+def worker(cache, job):
+    """Runs inside the recorder's own environment."""
+    import numpy as np
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
+    say, items = json.load(open(job, encoding="utf-8"))
+    model = os.path.join(cache, "kokoro-v1.0.onnx")
+    plain = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
+    session = plain
+    try:  # OpenVINO runs the same model about twice as fast on an ordinary processor
+        import openvino as ov
+        core = ov.Core()
+        compiled = core.compile_model(core.read_model(model), "CPU", {"PERFORMANCE_HINT": "LATENCY", "CPU_RUNTIME_CACHE_CAPACITY": "0"})
+
+        class Fast:
+            def __getattr__(self, n):
+                return getattr(plain, n)
+
+            def run(self, _, x):
+                r = compiled(x)
+                return [r[o] for o in compiled.outputs]
+        session = Fast()
+    except Exception as e:  # the plain engine still works
+        print("OpenVINO not used:", str(e)[:100])
+    k = Kokoro.from_session(session, os.path.join(cache, "voices-v1.0.bin"))
+    style = {n: sum(k.get_voice_style(v) * w for v, w in mix) for n, mix in say["voices"].items()}
+    kept = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, say["keep"]), key=len, reverse=True)) + r")(?!\w)") if say["keep"] else None
+
+    def phonemes(it):
+        t = it["t"]
+        if it["l"] == "second":
+            return k.tokenizer.phonemize(t, say["second"])
+        for a, b in say["replace"]:
+            t = re.sub(a, b, t)
+        if not kept:
+            return k.tokenizer.phonemize(t, say["main"])
+        out = ""
+        for n, seg in enumerate(kept.split(t)):
+            if not re.search(r"\w", seg):
+                out += seg
+                continue
+            lead, tail = seg[:1] == " ", seg[-1:] == " "
+            out += (" " if lead else "") + k.tokenizer.phonemize(seg.strip(), say["second" if n % 2 else "main"]).strip() + (" " if tail else "")
+        return out
+    for it in items:
+        f = os.path.join(cache, "clips", key(it, say) + ".npy")
+        s, _ = k.create(phonemes(it), voice=style[it["v"]], speed=say["speed"][it["l"]], is_phonemes=True)
+        loud = np.flatnonzero(np.abs(s) > .012)
+        s = s[max(0, loud[0] - 480):loud[-1] + 1400] if len(loud) else s
+        np.save(f + ".tmp.npy", (np.clip(s, -1, 1) * 32000).astype("int16"))
+        os.replace(f + ".tmp.npy", f)
+
+
+def record(a):
+    say = {**SAY, **(json.load(open(a.say, encoding="utf-8")) if a.say else {})}
+    parts = read(a.script, say)
+    said = [i for p in parts for i in p["items"] if i["t"]]
+    words = sum(len(i["t"].split()) for i in said)
+    print(f"{len(parts)} parts, {len(said)} sentences, {words} words, about {words / 160 + sum(i['gap'] for p in parts for i in p['items']) / 60:.0f} min", flush=True)
+    if a.count:
+        return
+    py = install(a.cache)
+    clip = lambda i: os.path.join(a.cache, "clips", key(i, say) + ".npy")
+    todo = list({key(i, say): i for i in said if not os.path.exists(clip(i))}.values())
+    print(f"to record: {len(todo)}", flush=True)
+    t0 = time.time()
+    for n in range(0, len(todo), 120):  # a fresh worker keeps the memory flat; run again to continue where it stopped
+        job = os.path.join(a.cache, f"job{os.getpid()}.json")
+        json.dump([say, todo[n:n + 120]], open(job, "w", encoding="utf-8"))
+        if subprocess.run([py, os.path.abspath(__file__), "worker", a.cache, job]).returncode:
+            sys.exit("the recorder stopped; run the same command to continue")
+        os.remove(job)
+        print(f"{min(n + 120, len(todo))} of {len(todo)} in {(time.time() - t0) / 60:.0f} min", flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    job = os.path.join(a.cache, f"join{os.getpid()}.json")
+    json.dump({"say": say, "parts": parts, "out": os.path.abspath(a.out), "id": a.id, "title": a.title, "words": words, "kbps": a.kbps}, open(job, "w", encoding="utf-8"))
+    subprocess.check_call([py, os.path.abspath(__file__), "join", a.cache, job])
+    os.remove(job)
+    total = json.load(open(os.path.join(a.out, "ep.json"), encoding="utf-8"))["seg"]
+    print(f"episode {a.id}: {total / 60:.1f} min in {a.out}")
+    if a.min and total < a.min * 60:
+        sys.exit(f"too short: {total / 60:.0f} of {a.min:g} min")
+    if a.max and total > a.max * 60:
+        sys.exit(f"too long: {total / 60:.0f} of {a.max:g} min")
+
+
+def join(cache, job):
+    import numpy as np
+    j = json.load(open(job, encoding="utf-8"))
+    say, short = j["say"], {"en-gb": "en", "en-us": "en", "pt-br": "pt"}
+    ep = {"id": j["id"], "titulo": j["title"], "caps": [], "palavras": j["words"]}
+    total = 0
+    for n, p in enumerate(j["parts"]):
+        buf, lines, pos = [], [], 0
+        for it in p["items"]:
+            buf.append(np.zeros(int(it["gap"] * SR), "int16"))
+            pos += len(buf[-1])
+            if it["t"]:
+                s = np.load(os.path.join(cache, "clips", key(it, say) + ".npy"))
+                lines.append([it["t"], short.get(say[it["l"]], say[it["l"]][:2]), round(pos / SR, 2), round(len(s) / SR, 2), it["ref"]])
+                buf.append(s)
+                pos += len(s)
+        buf.append(np.zeros(SR, "int16"))
+        pos += SR
+        name = f"{n + 1:02d}-{p['id']}.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-17:TP=-2", "-ar", str(SR), "-b:a", j["kbps"] + "k",
+                        os.path.join(j["out"], name)], input=np.concatenate(buf).tobytes(), check=True)
+        ep["caps"].append({"id": p["id"], "t": p["t"], "f": name, "d": round(pos / SR, 2), "l": lines})
+        total += pos / SR
+    ep["seg"] = round(total)
+    json.dump(ep, open(os.path.join(j["out"], "ep.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def index(site):
+    f = os.path.join(site, "ep", "index.json")
+    out = []
+    for n in sorted(os.listdir(os.path.join(site, "ep"))):
+        p = os.path.join(site, "ep", n, "ep.json")
+        if os.path.exists(p):
+            e = json.load(open(p, encoding="utf-8"))
+            try:
+                name = f"{dt.date.fromisoformat(e['id'][:10]):%d %B %Y}"
+            except ValueError:
+                name = e["id"]
+            out.append({"id": e["id"], "dir": f"ep/{n}", "nome": e.get("nome") or name, "seg": e["seg"]})
+    if os.path.exists(f):  # an episode published before and not on this disk stays listed
+        here = {x["id"] for x in out}
+        out += [x for x in json.load(open(f, encoding="utf-8")) if x["id"] not in here]
+    out.sort(key=lambda x: x["id"], reverse=True)
+    json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(out)} episodes listed")
+
+
+def add(page, after, lang, name):
+    h = open(page, encoding="utf-8").read()
+    if 'id="episode-player"' in h:
+        return print("the page already has the player")
+    get = lambda f: open(os.path.join(HERE, f), encoding="utf-8").read()
+    cfg = {"index": "ep/index.json", "after": after, "name": name, "key": "episodes-" + re.sub(r"\W+", "-", name.lower()), "lang": lang}
+    i = h.rindex("</body>")
+    h = h[:i] + f"<style>{get('player.css')}</style><script>window.EPISODES={json.dumps(cfg, ensure_ascii=False)}</script><script id=\"episode-player\">{get('player.js')}</script>" + h[i:]
+    open(page, "w", encoding="utf-8").write(h)
+    print("player added")
+
+
+def figures(site, ep):
+    import functools
+    import http.server
+    import threading
+    from playwright.sync_api import sync_playwright
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=site))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    refs = sorted({x[4] for c in ep["caps"] for x in c["l"] if x[4]})
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        g = b.new_page(viewport={"width": 1440, "height": 900})
+        g.goto(f"http://127.0.0.1:{s.server_port}/index.html", wait_until="load")
+        g.wait_for_timeout(2500)
+        out = g.evaluate("r=>Object.fromEntries(r.map(x=>[x,episodeSign(x)]))", refs)
+        b.close()
+    return out
+
+
+def sign(site, i, only_check):
+    f = os.path.join(site, "ep", i, "ep.json")
+    if not os.path.exists(f):
+        sys.exit(f"no episode {i}: record it before you publish the page")
+    ep = json.load(open(f, encoding="utf-8"))
+    now = figures(site, ep)
+    if not all(now.values()):
+        sys.exit(f"the script points to something the page does not have: {[k for k, v in now.items() if not v]}")
+    if not only_check:
+        ep["sig"] = now
+        json.dump(ep, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        return print(f"{len(now)} figures signed")
+    if not ep.get("sig") and now:
+        sys.exit("the episode is not signed yet")
+    late = [k for k, v in now.items() if ep.get("sig", {}).get(k) != v]
+    if late:
+        sys.exit(f"the sound is behind the page: rewrite and record what speaks of {late}")
+    print("page and sound say the same")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[1] in ("worker", "join"):
+        {"worker": worker, "join": join}[sys.argv[1]](sys.argv[2], sys.argv[3])
+        sys.exit()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="do", required=True)
+    r = s.add_parser("record")
+    r.add_argument("script")
+    r.add_argument("out")
+    r.add_argument("--id", required=True)
+    r.add_argument("--title", default="")
+    r.add_argument("--say", help="voices, speeds and pronunciation, as JSON")
+    r.add_argument("--cache", default=os.path.join(os.path.expanduser("~"), ".cache", "corporate-podcast"))
+    r.add_argument("--kbps", default="24")
+    r.add_argument("--min", type=float, default=0)
+    r.add_argument("--max", type=float, default=0)
+    r.add_argument("--count", action="store_true", help="count the minutes and record nothing")
+    d = s.add_parser("add")
+    d.add_argument("page")
+    d.add_argument("--after", required=True, help="CSS selector: the player goes after this element")
+    d.add_argument("--lang", default="en", choices=["en", "pt-BR"])
+    d.add_argument("--name", default="Podcast")
+    s.add_parser("index").add_argument("site")
+    for n in ("sign", "check"):
+        q = s.add_parser(n)
+        q.add_argument("site")
+        q.add_argument("id")
+    a = p.parse_args()
+    if a.do == "record":
+        record(a)
+    elif a.do == "add":
+        add(a.page, a.after, a.lang, a.name)
+    elif a.do == "index":
+        index(a.site)
+    else:
+        sign(a.site, a.id, a.do == "check")

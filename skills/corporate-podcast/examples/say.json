@@ -1,0 +1,12 @@
+{
+  "main": "en-gb",
+  "second": "pt-br",
+  "voices": {
+    "host": [["bf_emma", 1]],
+    "guest": [["bf_isabella", 0.7], ["bf_emma", 0.3]],
+    "second": [["pf_dora", 1]]
+  },
+  "speed": {"main": 0.9, "second": 0.87},
+  "replace": [["\\bKPI\\b", "K P I"]],
+  "keep": []
+}

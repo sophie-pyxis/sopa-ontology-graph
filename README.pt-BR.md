@@ -142,7 +142,7 @@ Medidos na demonstração por `python3 tools/build_site.py --measure`, que grava
 |---|---|
 | Ferramentas que respondem via MCP | 39 |
 | Tipos de figura que ele desenha | 45 |
-| Skills | 13 |
+| Skills | 14 |
 | Fatos na demonstração, atuais e substituídos | 50 + 5 |
 | Perguntas que a demonstração precisa responder, e responde | 22 / 22 |
 | Erros na checagem da demonstração | 0 |
@@ -167,11 +167,12 @@ Todos em português, com a versão em inglês no topo de cada página.
 | [Ontologia](docs/pt/ontology.md) | Que tipos, relações, camadas e checagens existem? |
 | [Formato dos dados](docs/pt/data-schema.md) | O que há em cada arquivo? |
 | [Ferramentas](docs/pt/tools.md) | O que o servidor faz? |
-| [Skills](docs/pt/skills.md) | O que fazem as 13 skills? |
+| [Skills](docs/pt/skills.md) | O que fazem as 14 skills? |
 | [Guia para arquitetura](docs/pt/architect-practice.md) | Quem aprova uma decisão, e o registro está completo? |
 | [Livros de base](docs/pt/books.md) | Que livro, que páginas, e do que duvidar? |
 | [Painéis](docs/pt/dashboard.md) e [páginas da demonstração](docs/pt/demo-pages.md) | Como monto as três páginas, e que dados elas leem? |
 | [A carta](docs/pt/charter.md) | Que oito regras valem mais que todas as outras? |
+| [Um podcast diário para uma página](docs/pt/podcast.md) | Como transformo uma página em uma aula para ouvir? |
 | [Páginas com voz](skills/corporate-visuals/references/narration.md), em inglês | Como coloco voz em uma página? |
 | [Design neuroinclusivo](docs/pt/neuroinclusive-design.md) | Por que ele escreve desse jeito? |
 | [Privacidade](docs/pt/privacy.md) | O que sai do meu computador? |

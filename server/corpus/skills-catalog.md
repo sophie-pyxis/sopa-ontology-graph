@@ -44,6 +44,10 @@ Use when the user asks to run, refresh, rebuild or check their own daily work re
 
 Use when the user shares or asks about a meeting, thread, message, their own draft or a colleague's behaviour and wants it read explicitly - tone and subtext, what people want, whether it is good or bad for the user, how far to trust someone, their own part, how a draft will land before it is sent, how to protect themselves and how to reply. Triggers - "what did they mean", "what is the tone", "is this good or bad for me", "can I trust", "how should I reply", "how will this sound", "before I send", "make it more direct", "what did I agree to in this meeting", "how do I raise this with", "office politics", "o que ele quis dizer", "qual o tom", "isso é bom ou ruim", "posso confiar", "como responder", "antes de enviar", "como vai soar", "o que ficou pra mim", a pasted chat, ticket or email thread, a meeting transcript.
 
+## corporate-podcast
+
+Use when the user wants a page they can hear - a daily panel, a report, a lesson, a meeting preparation - as one continuous recording, or asks for "the podcast", "the audio", "today's episode", "read this page to me as a class", "o podcast do painel", "a aula do dia", or to update a page that already has a recording. Writes a class about the page (what each figure claims, why, where it misleads, what to do next), records it with open voices on this computer, checks that sound and page say the same, and keeps one episode per day.
+
 ## corporate-standards
 
 Use before writing or reviewing any architecture, design, data pipeline, code, pull request, ticket or technical message, and when someone asks "does this follow our standards", "is this allowed" or "do we need an exception": validates it against the charter (principles P1 to P8), the platform's decision records (ADRs) and the team's working agreement, and proposes an Exception where it differs.

@@ -1,6 +1,6 @@
 # SOPA Ontology Graph: notes for an assistant
 
-This plugin gives you a local memory (`kb_*` tools, MCP server `sopa`) and 13 skills in `skills/`.
+This plugin gives you a local memory (`kb_*` tools, MCP server `sopa`) and 14 skills in `skills/`.
 
 ## Using it
 
