@@ -56,7 +56,7 @@ A regra: nunca trocar de idioma no meio da frase. Cada troca deixa um buraco no 
 ## O que ele não faz
 
 - **Ele não se ouve.** Um nome pode sair errado. Escreva no arquivo de voz como deve soar e grave de novo: só as frases que mudaram são gravadas.
-- **Não é rápido em todo computador.** Uma hora de áudio leva de vinte minutos a mais de uma hora.
+- **É rápido em chips da Apple e mais lento nos outros.** Em um M4, a voz em português fez 52,7 minutos de fala em 172 segundos, no Neural Engine. Nos outros computadores, uma hora de áudio leva de vinte minutos a mais de uma hora.
 - **Não é uma pessoa.** Ouça um trecho curto em várias vozes antes de escolher.
 
 Modelos de voz: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, por meio do [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT; [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), OpenRAIL-M, por meio do [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0. A licença OpenRAIL-M lista usos que não são permitidos: leia antes de publicar.

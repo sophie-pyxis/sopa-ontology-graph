@@ -53,7 +53,7 @@ The rule: never change language in the middle of a sentence. Each change leaves 
 ## What it cannot do
 
 - **It cannot hear itself.** A name may come out wrong. Write how it should sound in the say file and record again: only the sentences that changed are recorded.
-- **It is not fast on every computer.** An hour of sound takes from twenty minutes to more than an hour.
+- **It is fast on Apple chips, and slower elsewhere.** On an M4 the Portuguese voice made 52.7 minutes of speech in 172 seconds, on the Neural Engine. On other computers an hour of sound takes from twenty minutes to more than an hour.
 - **It is not a person.** Listen to a short passage in several voices before you choose.
 
 Speech models: [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT; [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), OpenRAIL-M, through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0. The OpenRAIL-M licence lists uses that are not allowed: read it before you publish.

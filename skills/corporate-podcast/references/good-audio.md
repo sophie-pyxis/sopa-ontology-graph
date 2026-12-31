@@ -54,6 +54,8 @@ In this order:
 5. **Correct only what is wrong.** A new spelling records only the sentences that hold the word.
 6. **Count before recording**: `--count` gives the minutes; the recorder prints how many sentences are new. If a routine day asks for most of them again, the script was reworded without need: fix the script.
 
+7. **Keep the engine warm and near the work.** Loading the models costs more than a sentence. If you put this behind an MCP server, let the server only write orders to a queue and read their state, and let one separate worker hold the models: a server over stdio starts again with every session. Return a job id at once, keep the state in a file, and let the status call wait up to 25 seconds, so that the assistant asks once and not ten times.
+
 ## 5. Check without ears
 1. Cut each sentence out of the finished file and let a speech recogniser write it down. Compare with the script.
 2. Read the differences. Numbers as digits and names with another spelling are fine. A word that became another word is an error.

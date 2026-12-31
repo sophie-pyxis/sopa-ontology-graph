@@ -152,6 +152,15 @@ def install(cache, kokoro=True, super3=False):
             subprocess.check_call([py, "-m", "pip", "install", "-q", *pk])
     if super3:
         supertonic(cache)
+        sys.path.insert(0, HERE)
+        import neural_engine
+        if neural_engine.available():
+            if subprocess.run([py, "-c", "import coremltools"], capture_output=True).returncode:
+                subprocess.call([py, "-m", "pip", "install", "-q", "coremltools", "onnxruntime"])
+            try:
+                neural_engine.download(cache)
+            except Exception as e:  # slower, same result
+                print("Neural Engine files not reached, the CPU does the work:", str(e)[:100])
     for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin") if kokoro else ():
         p = os.path.join(cache, f)
         if not os.path.exists(p):
@@ -233,6 +242,30 @@ def kokoro_voice(cache, say):
 
 
 def super_voice(cache, say):
+    """The Neural Engine of an Apple chip when it is there, the CPU otherwise. Same model, same voice."""
+    sys.path.insert(0, HERE)
+    import neural_engine
+    fast = slow = None
+    if neural_engine.available() and os.path.isdir(os.path.join(cache, "ane")):
+        try:
+            fast = neural_engine.Voice(cache)
+        except Exception as e:
+            print("Neural Engine not used:", str(e)[:100])
+
+    def say_it(it):
+        nonlocal slow
+        v = say["voices"][it["v"]]
+        if fast and "steps" not in v:
+            try:
+                return rate(fast.say(spoken(it, say), v["supertonic"], say[it["l"]][:2], say["speed"][it["l"]]), fast.hz)
+            except neural_engine.TooLong:
+                pass
+        slow = slow or cpu_voice(cache, say)
+        return slow(it)
+    return say_it
+
+
+def cpu_voice(cache, say):
     import numpy as np
     import sherpa_onnx as sh
     f = lambda n: os.path.join(cache, "supertonic", n)
@@ -254,6 +287,7 @@ def worker(cache, job):
     import numpy as np
     say, items = json.load(open(job, encoding="utf-8"))
     engine = {}
+    items.sort(key=lambda i: (i["l"], len(i["t"])))  # one length after another is faster
     for it in items:
         f = os.path.join(cache, "clips", key(it, say) + ".npy")
         two = SUPER(say["voices"][it["v"]])
