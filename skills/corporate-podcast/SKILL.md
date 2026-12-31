@@ -52,9 +52,9 @@ python3 $S add site/index.html --after "h1" --name "My panel"                   
 python3 $S index site && python3 $S sign site 2026-01-15 && python3 $S check site 2026-01-15
 ```
 - **`check` before every publish.** It fails when a figure changed after the recording. Then rewrite what speaks of it and record again: only new sentences are recorded.
-- Needs Python 3.10 or newer, ffmpeg, and Playwright for `sign` and `check`. The first run downloads the open models that the say file uses: about 350 MB for Kokoro, 145 MB for Supertonic. After that, nothing leaves the computer.
+- Needs Python 3.10 or newer, ffmpeg, and Playwright for `sign` and `check`. The first run downloads the open models that the say file uses: about 350 MB for Kokoro, about 500 MB for Supertonic (full model). After that, nothing leaves the computer.
 - Ninety minutes take from half an hour to two hours to record, by processor. It continues where it stopped.
-- Never delete old `ep/` folders without asking: they are the archive. About 11 MB per hour.
+- Never delete old `ep/` folders without asking: they are the archive. About 43 MB per hour at 96 kbps.
 - Recorder down: keep yesterday's page with yesterday's sound, and say so.
 - You cannot hear the result. Ask the listener for words that came out wrong, and fix them in the say file (`respell` for Supertonic; `replace` and `keep` for Kokoro).
 

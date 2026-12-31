@@ -41,6 +41,7 @@ Not every figure needs the eight. The claim, the why and the what to do are neve
 
 ## 3. Sound
 - One voice per role. Never change language inside a sentence: write the foreign word as it sounds (`respell`).
+- **Quality first, size second.** Record at the voice's own rate (44.1 kHz) and at 96 kbps or more; at 24 kbps the treble disappears and the voice sounds muffled (heard and rejected by a listener). Use the full-precision model: 8-bit copies are smaller and rougher. Give every sentence the same loudness, keep the whole word ending, and fade the cuts by a few milliseconds.
 - About 0.4 s between sentences, 1 s between paragraphs. Cut the silence a model leaves at the start and end of each sentence.
 - Numbers, dates, times, currencies and acronyms are written in words for the voice. An open voice reads digits badly in languages other than English: in our test "982" and "1955" came out as something else, and in words every one was right.
 

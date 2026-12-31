@@ -8,6 +8,7 @@ Este projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 - `corporate-podcast`: um segundo motor de voz aberto, o Supertonic 3, para português e mais 30 idiomas. Termos em inglês saem dentro da frase em português, sem buraco no som (`respell`). Exemplos em português: `say.pt-BR.json` e `demo.pt-BR.md`.
 - `corporate-podcast`: regras para um áudio que ensina e fica mais rápido (`references/good-audio.md`): oito passos para uma figura, o que ensinar em cada tipo, frases escritas para serem reaproveitadas, conferência com um transcritor.
+- `corporate-podcast`: som em 44,1 kHz e 96 kbps, modelo Supertonic completo e o mesmo volume em todas as frases. A primeira versão (24 kHz, 24 kbps) soava abafada.
 - Skill nova `corporate-podcast`: uma página vira uma aula para ouvir, com um episódio por dia. Vozes abertas, gravadas no seu computador; a página acompanha a voz; uma checagem recusa a página que tem o áudio atrasado. Guia em [português](podcast.md) e em [inglês](../podcast.md).
 - Skill nova `corporate-architect-practice`: níveis de decisão e quem aprova, registros de decisão, comitê de revisão, ritmo da semana, mapas de capacidades e de pessoas interessadas, uma checagem entre domínios, influência sem autoridade, os primeiros 90 dias.
 - `decision_check.py`: confere um registro de decisão com o nível dele, ou sugere um nível. Aceita títulos em inglês e em português; níveis e papéis podem ser trocados pelos seus.

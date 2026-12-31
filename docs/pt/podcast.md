@@ -14,7 +14,7 @@ Algumas pessoas pensam melhor ouvindo. Este guia transforma uma página que voc�
 
 ## Teste em cinco minutos
 
-Você precisa de Python 3.10 ou mais novo e do ffmpeg. A primeira vez baixa cerca de 350 MB (Kokoro). Um arquivo de voz com Supertonic baixa mais 145 MB.
+Você precisa de Python 3.10 ou mais novo e do ffmpeg. A primeira vez baixa cerca de 350 MB (Kokoro). Um arquivo de voz com Supertonic baixa mais uns 500 MB (o modelo completo).
 
 ```bash
 S=skills/corporate-podcast

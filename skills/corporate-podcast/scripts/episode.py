@@ -10,7 +10,7 @@ Script: '# id | title | voice' opens a part; '@ #figure' ties what follows to a 
 for one paragraph; [[...]] is read in the second language; '{{pause:8}}' leaves silence to think or repeat.
 Speech, on this computer: Kokoro (Apache 2.0, best British English) and Supertonic 3 (OpenRAIL-M, 31 languages, best Portuguese).
 A voice is a Kokoro blend [["bf_emma", 1]] or a Supertonic speaker {"supertonic": 3}. The first run downloads what the say file uses:
-about 350 MB for Kokoro, 145 MB for Supertonic.
+about 350 MB for Kokoro, about 500 MB for Supertonic (the full model).
 'sign' and 'check' need Playwright. ffmpeg must be installed."""
 import argparse
 import datetime as dt
@@ -26,7 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 NPM = "https://registry.npmjs.org/@3sln/"
 PACKS = ["donki-lle-voice-multi", "donki-lle-voice-multi-2", "donki-lle-voice-multi-3"]
-SR = 24000
+HF = "https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/"
+FULL = {"vector_estimator.onnx": 256534781, "vocoder.onnx": 101424195}  # the npm copies of these two are 8-bit
+SR = 44100  # the rate of the Supertonic voices; Kokoro speaks at 24 kHz and is brought up to it
 # A voice is a blend of open voices. Change them in the say file: {"voices": {...}, "main": "pt-br", "second": "en-gb", ...}
 SAY = {"main": "en-gb", "second": "pt-br",
        "voices": {"host": [["bf_emma", 1]], "guest": [["bf_isabella", 1]], "other": [["bm_george", 1]], "second": [["pf_dora", 1]]},
@@ -101,9 +103,9 @@ def spoken(it, say):
 def key(it, say):
     lang = say[it["l"]]
     if SUPER(say["voices"][it["v"]]):
-        return hashlib.sha1(json.dumps(["supertonic", lang, say["voices"][it["v"]], say["speed"][it["l"]], spoken(it, say)], ensure_ascii=False).encode()).hexdigest()[:20]
+        return hashlib.sha1(json.dumps(["supertonic44", lang, say["voices"][it["v"]], say["speed"][it["l"]], spoken(it, say)], ensure_ascii=False).encode()).hexdigest()[:20]
     rules = [say["replace"], say["keep"]] if it["l"] == "main" else []
-    return hashlib.sha1(json.dumps([lang, say["voices"][it["v"]], say["speed"][it["l"]], it["t"], rules], ensure_ascii=False).encode()).hexdigest()[:20]
+    return hashlib.sha1(json.dumps([lang, say["voices"][it["v"]], say["speed"][it["l"]], it["t"], rules, SR], ensure_ascii=False).encode()).hexdigest()[:20]
 
 
 def supertonic(cache):
@@ -130,6 +132,12 @@ def supertonic(cache):
             sys.exit("voice file incomplete: " + n)
         with open(os.path.join(dst, os.path.basename(n)), "wb") as o:
             o.write(b)
+    for f, size in FULL.items():
+        q = os.path.join(dst, f)
+        if subprocess.run(["curl", "-fsSL", "-o", q + ".part", HF + f]).returncode or os.path.getsize(q + ".part") != size:
+            print("full model not reached, the 8-bit copy is used:", f)
+            continue
+        os.replace(q + ".part", q)
     open(os.path.join(dst, "ok"), "w").close()
 
 
@@ -150,6 +158,34 @@ def install(cache, kokoro=True, super3=False):
             subprocess.check_call(["curl", "-fsSL", "-o", p + ".part", REL + f])
             os.replace(p + ".part", p)
     return py
+
+
+def rate(a, hz):
+    """To the rate of the episode."""
+    import numpy as np
+    if hz == SR:
+        return a
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(hz), "-ac", "1", "-i", "-", "-f", "f32le", "-ar", str(SR), "-"], input=np.asarray(a, "float32").tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, "float32").copy()
+
+
+def finish(s):
+    """Every sentence leaves with the same loudness, its whole last word and no click at the cut."""
+    import numpy as np
+    w = SR // 100
+    e = np.array([np.sqrt((s[i:i + w] ** 2).mean()) for i in range(0, max(1, len(s) - w), w)])
+    loud = np.flatnonzero(e > max(.004, e.max() * .02))
+    if len(loud):
+        s = s[max(0, loud[0] * w - SR * 30 // 1000):(loud[-1] + 1) * w + SR * 70 // 1000].copy()
+        v = e[e > e.max() * .12]
+        s = s * min(.105 / np.sqrt((v ** 2).mean()), 6)
+    x = np.abs(s)
+    s = np.where(x > .7, np.sign(s) * (.7 + .22 * np.tanh((x - .7) / .22)), s)
+    k = min(SR // 125, len(s) // 4)
+    if k:
+        s[:k] *= np.linspace(0, 1, k)
+        s[-k:] *= np.linspace(1, 0, k)
+    return s
 
 
 def kokoro_voice(cache, say):
@@ -193,7 +229,7 @@ def kokoro_voice(cache, say):
             lead, tail = seg[:1] == " ", seg[-1:] == " "
             out += (" " if lead else "") + k.tokenizer.phonemize(seg.strip(), say["second" if n % 2 else "main"]).strip() + (" " if tail else "")
         return out
-    return lambda it: k.create(phonemes(it), voice=style[it["v"]], speed=say["speed"][it["l"]], is_phonemes=True)[0]
+    return lambda it: rate(*k.create(phonemes(it), voice=style[it["v"]], speed=say["speed"][it["l"]], is_phonemes=True))
 
 
 def super_voice(cache, say):
@@ -207,11 +243,9 @@ def super_voice(cache, say):
     def say_it(it):
         c = sh.GenerationConfig()
         v = say["voices"][it["v"]]
-        c.sid, c.num_steps, c.speed, c.extra = v["supertonic"], v.get("steps", 12), say["speed"][it["l"]], {"lang": say[it["l"]][:2]}
+        c.sid, c.num_steps, c.speed, c.extra = v["supertonic"], v.get("steps", 24), say["speed"][it["l"]], {"lang": say[it["l"]][:2]}
         r = tts.generate(spoken(it, say), c)
-        a, up = np.array(r.samples, "float32"), r.sample_rate / SR
-        w = np.sinc(np.arange(-32, 33) / up) * np.hamming(65)  # low-pass, then to the rate of the episode
-        return np.interp(np.arange(int(len(a) / up)) * up, np.arange(len(a)), np.convolve(a, w / w.sum(), "same")).astype("float32")
+        return rate(np.array(r.samples, "float32"), r.sample_rate)
     return say_it
 
 
@@ -226,9 +260,7 @@ def worker(cache, job):
         if two not in engine:
             engine[two] = (super_voice if two else kokoro_voice)(cache, say)
         s = engine[two](it)
-        loud = np.flatnonzero(np.abs(s) > .012)
-        s = s[max(0, loud[0] - 480):loud[-1] + 1400] if len(loud) else s
-        np.save(f + ".tmp.npy", (np.clip(s, -1, 1) * 32000).astype("int16"))
+        np.save(f + ".tmp.npy", (finish(s) * 32000).astype("int16"))
         os.replace(f + ".tmp.npy", f)
 
 
@@ -285,7 +317,7 @@ def join(cache, job):
         buf.append(np.zeros(SR, "int16"))
         pos += SR
         name = f"{n + 1:02d}-{p['id']}.mp3"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-17:TP=-2", "-ar", str(SR), "-b:a", j["kbps"] + "k",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "volume=4dB,alimiter=limit=0.89:attack=3:release=60:level=false", "-c:a", "libmp3lame", "-b:a", j["kbps"] + "k",
                         os.path.join(j["out"], name)], input=np.concatenate(buf).tobytes(), check=True)
         ep["caps"].append({"id": p["id"], "t": p["t"], "f": name, "d": round(pos / SR, 2), "l": lines})
         total += pos / SR
@@ -380,7 +412,7 @@ if __name__ == "__main__":
     r.add_argument("--title", default="")
     r.add_argument("--say", help="voices, speeds and pronunciation, as JSON")
     r.add_argument("--cache", default=os.path.join(os.path.expanduser("~"), ".cache", "corporate-podcast"))
-    r.add_argument("--kbps", default="24")
+    r.add_argument("--kbps", default="96")
     r.add_argument("--min", type=float, default=0)
     r.add_argument("--max", type=float, default=0)
     r.add_argument("--count", action="store_true", help="count the minutes and record nothing")

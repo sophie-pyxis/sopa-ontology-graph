@@ -14,7 +14,7 @@ Some people think better when they listen. This guide turns a page you already h
 
 ## Try it in five minutes
 
-You need Python 3.10 or newer and ffmpeg. The first run downloads about 350 MB (Kokoro). A say file with a Supertonic voice adds 145 MB.
+You need Python 3.10 or newer and ffmpeg. The first run downloads about 350 MB (Kokoro). A say file with a Supertonic voice adds about 500 MB (the full model).
 
 ```bash
 S=skills/corporate-podcast
