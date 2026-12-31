@@ -20,6 +20,7 @@ Ninety minutes is a good daily limit: it fits in a working day. Four blocks:
 Rotate the class: Monday engineering, Tuesday leadership, Wednesday architecture, Thursday product and project, Friday a guest. What changes daily is daily; what changes slowly is weekly and deep. For one meeting, make a separate recording of at most thirty minutes: how it should go, the lines to say, the likely questions, what to do after.
 
 ## Writing for the ear
+**Read `references/good-audio.md` first**: an empty description next to a real class, eight moves to teach a visual, what to teach for each kind of figure, and how to write so that tomorrow records less.
 1. At a figure, teach four things: what it claims, why it is true, where it can mislead, what to do differently. Never describe colours, never read labels one by one. A diagram read box by box is noise.
 2. One concept at a time, with its author and year, applied to a dated fact of the listener's work. Cite only what you are sure of. Say when an example is invented.
 3. Every voice works for the listener. What is missing comes with the next step.

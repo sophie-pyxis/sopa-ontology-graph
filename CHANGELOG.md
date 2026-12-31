@@ -7,6 +7,7 @@ This project follows [Semantic Versioning](https://semver.org).
 ## Unreleased
 
 - `corporate-podcast`: a second open voice engine, Supertonic 3, for Portuguese and 30 other languages. English terms are said inside a Portuguese sentence with no gap (`respell`). Portuguese examples: `say.pt-BR.json`, `demo.pt-BR.md`.
+- `corporate-podcast`: rules for audio that teaches and gets faster (`references/good-audio.md`): eight moves for a visual, what to teach for each kind of figure, sentences written to be reused, a check with a speech recogniser.
 - New skill `corporate-podcast`: a page becomes a class you can hear, with one episode per day. Open voices, recorded on your computer; the page follows the voice; a check refuses a page whose sound is behind it. Guide in [English](docs/podcast.md) and [Portuguese](docs/pt/podcast.md).
 - New skill `corporate-architect-practice`: decision levels and approvers, decision records, review board, weekly rhythm, capability and stakeholder maps, a cross-domain check, influence without authority, the first 90 days.
 - `decision_check.py`: checks a decision record against its level, or suggests a level. English and Portuguese headings; levels and roles can be replaced with your own.

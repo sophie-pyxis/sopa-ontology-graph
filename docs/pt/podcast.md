@@ -32,6 +32,17 @@ Abra `http://localhost:8000` e toque em **Ouvir tudo**. O exemplo é em inglês 
 
 Diga: "Faça o episódio de hoje do meu painel." Ele escreve o roteiro, conta quantos minutos tem, grava e confere. As regras que ele segue estão na [skill](../../skills/corporate-podcast/SKILL.md), em inglês.
 
+## O que faz um áudio ser bom
+
+- **Ele ensina, não descreve.** Em cada figura: a pergunta, a afirmação, por que é assim, um exemplo, onde engana, o que fazer. Nunca uma lista de caixas e cores.
+  - Vazio: "Este é um gráfico de barras. A primeira semana tem 32 horas. A segunda tem 51."
+  - Aula: "Três semanas pedem mais horas do que você tem. Perto do limite, a espera explode. Então a pergunta é qual trabalho muda de data."
+- **Ele fica mais rápido a cada dia.** Cada frase é gravada uma vez e guardada. O que muda (datas, números, nomes) fica em frases curtas separadas, e amanhã só elas são gravadas. Uma boa explicação é guardada palavra por palavra e usada de novo.
+- **Longo por ter profundidade.** Motivo, exemplo, limite e prática. Nunca repetição.
+- **É conferido sem ouvidos.** Um transcritor escreve o que ouviu e você compara. Se a voz é agradável, só uma pessoa diz.
+
+As regras completas, com exemplos e uma tabela por tipo de figura, estão em inglês: [good-audio.md](../../skills/corporate-podcast/references/good-audio.md).
+
 ## Para gravar em português
 
 Use os exemplos prontos: [say.pt-BR.json](../../skills/corporate-podcast/examples/say.pt-BR.json) e [demo.pt-BR.md](../../skills/corporate-podcast/examples/demo.pt-BR.md). O português sai com o Supertonic 3 (`{"supertonic": 3}`) e as frases inteiras em inglês, com a Emma, do Kokoro (`[["bf_emma", 1]]`).

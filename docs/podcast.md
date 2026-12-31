@@ -32,6 +32,14 @@ Open `http://localhost:8000` and press **Listen to all**.
 
 Say: "Make today's episode of my panel." It writes the script, tells you how many minutes it has, records it and checks it. The rules it follows are in [the skill](../skills/corporate-podcast/SKILL.md).
 
+## What makes it good
+
+- **It teaches, it does not describe.** At each figure: the question, the claim, why it is so, an example, where it misleads, what to do. Never a list of boxes and colours.
+- **It gets faster.** A sentence is recorded once and kept. Facts that change go in short sentences of their own, so tomorrow only those are recorded. Good explanations are kept word for word and used again.
+- **It is checked without ears.** A speech recogniser writes down what it heard, and you compare.
+
+The full rules, with examples: [good-audio.md](../skills/corporate-podcast/references/good-audio.md).
+
 ## Two engines, one rule
 
 Kokoro is best for British English. Supertonic 3 is best for Portuguese, and speaks 31 languages. You choose voice by voice in the say file: `[["bf_emma", 1]]` or `{"supertonic": 3}`.
