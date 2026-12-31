@@ -19,6 +19,7 @@ ROOT = HERE.parent
 sys.path[:0] = [str(HERE), str(ROOT / "server")]
 import scenes  # noqa: E402
 import words  # noqa: E402
+from plate import key_text, page_style, without_font  # noqa: E402
 from words import pair as P  # noqa: E402
 
 REPO = "https://github.com/sophie-pyxis/sopa-ontology-graph"
@@ -167,7 +168,13 @@ SIM_JS = """(() => {
 })();"""
 
 
+MARK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.6"/>'
+        '<path d="M12 5.6l2 6.4-2 6.4-2-6.4zM5.6 12H10M14 12h4.4"/></svg>')
+
+
 def page(R, Q, figures):
+    key = f"<figcaption>{key_text(figures['hero'])}</figcaption>"
+    figures = {name: without_font(svg) for name, svg in figures.items()}   # the page has the fonts already
     pt = words.current == "pt-BR"
     up = "../" if pt else ""
     doc = lambda f: f"{REPO}/blob/main/docs/{f}"
@@ -201,7 +208,7 @@ def page(R, Q, figures):
     menu = "".join(f'<a href="#{i}">{T(t)}</a>' for i, t, _ in sections)
     other = ("../index.html", "en-GB", "English") if pt else ("pt/index.html", "pt-BR", "Português")
     stop, start = P("Stop motion", "Parar movimento"), P("Start motion", "Iniciar movimento")
-    css, js = (HERE / "page.css").read_text(encoding="utf-8"), (HERE / "page.js").read_text(encoding="utf-8")
+    css, js = page_style(HERE / "page.css"), (HERE / "page.js").read_text(encoding="utf-8")
     here = SITE + ("pt/" if pt else "")
     return "\n".join([
         f'<!doctype html><html lang="{words.current}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -209,8 +216,11 @@ def page(R, Q, figures):
         f'<meta property="og:title" content="{T(TITLE)}"><meta property="og:description" content="{T(LEAD)}"><meta property="og:type" content="website"><meta property="og:url" content="{here}">',
         f"<style>{css}\n.soft {{ color: var(--soft); }}\ntd code {{ overflow-wrap: anywhere; font-size: .92em; }}\n</style></head><body>",
         f'<a class="skip" href="#summary">{T(P("Skip to the content", "Ir para o conteúdo"))}</a><div class="progress" aria-hidden="true"></div>',
-        f'<nav aria-label="{T(P("Sections", "Seções"))}">{menu}<a id="language" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button type="button" id="motion" data-stop="{T(stop)}" data-start="{T(start)}" aria-pressed="false">{T(stop)}</button></nav>',
-        f'<header><h1>{T(TITLE)}</h1><p>{T(LEAD)}</p>{link(REPO, P("Open the repository", "Abrir o repositório"))}{figures["hero"]}</header>',
+        f'<div class="top"><a class="brand" href="https://sophie-pyxis.github.io/{"?lang=pt" if pt else ""}">{MARK}<span>Sophie Pyxis</span></a><nav aria-label="{T(P("Sections", "Seções"))}">{menu}</nav><a id="language" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button type="button" id="motion" data-stop="{T(stop)}" data-start="{T(start)}" aria-pressed="false">{T(stop)}</button></div>',
+        f'<header><div><p class="label">sopa-ontology-graph</p><h1>{T(TITLE)}</h1><p class="lead">{T(LEAD)}</p>'
+        f'<div class="actions"><a class="button main" href="{REPO}">{T(P("Open the repository", "Abrir o repositório"))}</a>'
+        f'<a class="button" href="#simulator">{T(P("Try it: what did it know that day?", "Teste: o que ela sabia naquele dia?"))}</a></div></div>'
+        f'<figure class="cover">{figures["hero"]}{key}</figure></header>',
         "<main>" + "".join(f'<section id="{i}"><h2>{T(t)}</h2>{b}</section>' for i, t, b in sections) + "</main>",
         f'<footer>{T(P("Open-source project by Sophie Pyxis, MIT licence. Quillhaven Logistics, its platform TIDE and every person in the demo are fictional.", "Projeto open source de Sophie Pyxis, licença MIT. A Quillhaven Logistics, a plataforma TIDE e todas as pessoas da demonstração são fictícias."))}</footer>',
         f"<script>{js}</script><script>{SIM_JS}</script></body></html>"]) + "\n"

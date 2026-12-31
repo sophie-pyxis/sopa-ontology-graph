@@ -66,7 +66,7 @@ def hero(res):
     p = "M420 112C470 124 540 130 598 138"
     d.append(f'<path d="{p}" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>' + Figure._dot(p, "#6ee7b7", 3.4))
     d.append('<g class="float" style="animation-delay:-2s"><path d="M614 98H716Q728 98 728 110V166Q728 178 716 178H654L634 198V178H614Q602 178 602 166V110Q602 98 614 98Z" fill="#ecfdf5"/><path d="M618 118H700M618 134H680" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>'
-             '<rect x="616" y="148" width="42" height="18" rx="9" fill="#fb923c"/><rect x="664" y="148" width="50" height="18" rx="9" fill="#38bdf8"/><path d="M627 157h20M676 157h26" stroke="#0b0d0e" stroke-width="3" stroke-linecap="round"/></g></g>')
+             '<rect x="616" y="148" width="42" height="18" rx="9" fill="#fb923c"/><rect x="664" y="148" width="50" height="18" rx="9" fill="#38bdf8"/><path d="M627 157h20M676 157h26" stroke="#0b0a09" stroke-width="3" stroke-linecap="round"/></g></g>')
     f.raw("".join(d))
     return f
 
@@ -118,7 +118,7 @@ def history(h):
                P("Five topics between September and October 2025; each has an older and a newer answer, with the day of the change.", "Cinco assuntos entre setembro e outubro de 2025; cada um tem uma resposta antiga e uma nova, com o dia da mudança."), height=372)
     X = lambda day: 24 + 712 * (day - a).days / (b - a).days
     for day, en, pt in (("2025-09-01", "1 Sep", "1 set"), ("2025-09-15", "15 Sep", "15 set"), ("2025-10-01", "1 Oct", "1 out"), ("2025-10-15", "15 Oct", "15 out")):
-        f.raw(f'<line x1="{X(D(day)):.1f}" y1="24" x2="{X(D(day)):.1f}" y2="330" stroke="#2a3036"/>', True)
+        f.raw(f'<line x1="{X(D(day)):.1f}" y1="24" x2="{X(D(day)):.1f}" y2="330" stroke="#3a302a"/>', True)
         f.text(X(D(day)) + 4, 16, P(en, pt), 13, INK_SOFT)
     asked = X(D("2025-09-20"))
     diff = 0

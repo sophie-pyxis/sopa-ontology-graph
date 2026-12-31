@@ -7,10 +7,12 @@
 Uma memória local e open source para assistentes de IA. Ela sabe dizer de onde veio um fato, desde quando ele vale e o que ele substituiu.
 
 <!-- portfolio:top -->
-[![Página interativa](https://img.shields.io/badge/P%C3%A1gina%20interativa-14181b?style=for-the-badge&logo=html5&logoColor=b8f5d0)](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)
-[![In English](https://img.shields.io/badge/In%20English-14181b?style=for-the-badge&logo=googletranslate&logoColor=8fd3ff)](https://sophie-pyxis.github.io/sopa-ontology-graph/)
-[![Versão](https://img.shields.io/github/v/release/sophie-pyxis/sopa-ontology-graph?style=for-the-badge&label=vers%C3%A3o&labelColor=14181b&color=2f6b4c)](https://github.com/sophie-pyxis/sopa-ontology-graph/releases)
-[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a%20MIT-14181b?style=for-the-badge)](LICENSE)
+[![Página interativa](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/pagina-interativa.svg)](https://sophie-pyxis.github.io/sopa-ontology-graph/pt/)
+[![In English](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/in-english.svg)](https://sophie-pyxis.github.io/sopa-ontology-graph/)
+[![Versão](https://img.shields.io/github/v/release/sophie-pyxis/sopa-ontology-graph?style=for-the-badge&label=vers%C3%A3o&labelColor=0b0a09&color=c2410c)](https://github.com/sophie-pyxis/sopa-ontology-graph/releases)
+[![Licença MIT](https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/licenca-mit.svg)](LICENSE)
+
+<img src="https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/divider.svg" width="100%" alt="">
 <!-- /portfolio:top -->
 
 > **Projeto open source** de Sophie Pyxis. A empresa da demonstração, Quillhaven Logistics, a plataforma TIDE e todas as pessoas são fictícias.
@@ -191,6 +193,8 @@ Todos em português, com a versão em inglês no topo de cada página.
 O curso gratuito [Sopa Architecture Formation](https://sophie-pyxis.github.io/sopa-architecture-formation/pt/#casos) mostra as aulas que usam este projeto.
 
 <!-- portfolio:bottom -->
+<img src="https://raw.githubusercontent.com/sophie-pyxis/sophie-pyxis/main/assets/house/divider.svg" width="100%" alt="">
+
 ## Mais deste portfólio
 
 <table><tr>
