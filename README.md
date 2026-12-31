@@ -199,7 +199,7 @@ The free course [Sopa Architecture Formation](https://sophie-pyxis.github.io/sop
 
 <table><tr>
 <td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/adr_hub"><img src="https://raw.githubusercontent.com/sophie-pyxis/adr_hub/main/docs/img/hero.svg" width="100%" alt="At night, an observatory lights the one card that is in force, above a wall of card drawers"></a><br><b><a href="https://github.com/sophie-pyxis/adr_hub">ADR Hub</a></b></td>
-<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/sopa-architecture-formation"><img src="https://raw.githubusercontent.com/sophie-pyxis/sopa-architecture-formation/main/assets/img/trilha.svg" width="100%" alt="The course path, from first print to architecture"></a><br><b><a href="https://github.com/sophie-pyxis/sopa-architecture-formation">Sopa Architecture Formation</a></b></td>
+<td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/sopa-architecture-formation"><img src="https://raw.githubusercontent.com/sophie-pyxis/sopa-architecture-formation/main/assets/img/trilha.svg" width="100%" alt="A coloured ring with one arc for each of nine career steps, and a staircase from Intern to Director"></a><br><b><a href="https://github.com/sophie-pyxis/sopa-architecture-formation">Sopa Architecture Formation</a></b></td>
 <td width="33%" valign="top"><a href="https://github.com/sophie-pyxis/case-review-rating-nlp"><img src="https://raw.githubusercontent.com/sophie-pyxis/case-review-rating-nlp/main/docs/img/hero.svg" width="100%" alt="Paper lanterns rise from a night market into five constellations, from one star to five"></a><br><b><a href="https://github.com/sophie-pyxis/case-review-rating-nlp">Star rating from review text</a></b></td>
 </tr></table>
 
